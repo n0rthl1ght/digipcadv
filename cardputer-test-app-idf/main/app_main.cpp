@@ -4109,11 +4109,13 @@ void battle_game() {
   // Species names instead of HP percentages: the bars already carry the ratio, and the
   // numbers are still on the lower line. Same halves and the same marquee as the link
   // fight, so a long name cannot run into its neighbour.
+  // The battle frame's top border runs at y=22; at y=19 the names straddled it and the
+  // green line showed through between them. The whole header moved below it.
   const char* player_label = state.species ? state.species : state.battle_player_name;
-  text_marquee(8, 19, 108, player_label, CYAN, false);
-  text_marquee(124, 19, 108, state.battle_enemy_name, CYAN, true);
-  bar(8, 29, 104, static_cast<int>(player_hp_pct), hp_colour(player_hp_pct));
-  bar(128, 29, 104, static_cast<int>(enemy_hp_pct), hp_colour(enemy_hp_pct));
+  text_marquee(8, 24, 108, player_label, CYAN, false);
+  text_marquee(124, 24, 108, state.battle_enemy_name, CYAN, true);
+  bar(8, 33, 104, static_cast<int>(player_hp_pct), hp_colour(player_hp_pct));
+  bar(128, 33, 104, static_cast<int>(enemy_hp_pct), hp_colour(enemy_hp_pct));
 
   const int f = sprite_frame();
   const char* player_sprite_name = state.species ? state.species : state.battle_player_name;
@@ -4204,13 +4206,16 @@ void battle_game() {
     }
     const std::uint32_t impact_ms =
         attacker_command == digiadv::BattleCommand::Skill ? kBattleSkillImpactMs : kBattleImpactMs;
+    // A miss is announced once, when the blow would have landed, and then holds for the
+    // rest of that fighter's turn: flipping the row back to the action caption mid-read
+    // was noise.
+    if (attacker_missed && turn_ms >= impact_ms) show_miss = true;
     if (turn_ms >= impact_ms && turn_ms < kBattleActionMs) {
       if (target_guarding && !attacker_missed) {
         effect_x = target_x;
         show_shield = true;
       } else if (attacker_missed) {
         effect_x = target_x;
-        show_miss = true;
       } else {
         const std::uint16_t damage = player_phase ? state.battle_last_player_damage
                                                   : state.battle_last_enemy_damage;
@@ -4248,9 +4253,9 @@ void battle_game() {
   // Draw the projectile last: at impact it shares the target sprite with the
   // burst, and must stay visible above that effect rather than read as a claw hit.
   if (show_fireball) draw_battle_fireball(fireball_x, 63, fireball_colour, !player_phase);
-  // Centred, in the one feedback row above the fighters. Lower down it sat in the pets'
-  // band, and an attacker finishes its lunge right about there.
-  if (show_miss) text_center(120, 41, "MISS", YELLOW);
+  // One feedback row above the fighters, shared with the action caption: the miss takes
+  // it once and keeps it for the rest of the turn.
+  if (show_miss) text_center(120, 40, "MISS", YELLOW);
   ui.drawFastHLine(8, 94, 224, GREEN);
   textf(8, 106, CYAN, "HP %u/%u DMG %u", shown_player_hp,
         player_form ? digiadv::battle_max_hp(*player_form, state.battle_stat[0]) : 0,
@@ -4276,8 +4281,8 @@ void battle_game() {
           : action == digiadv::BattleCommand::Skill ? "SKILL" : "ATTACK";
       char caption[24];
       snprintf(caption, sizeof(caption), "FOE %s", what);
-      // Its own row under the bars: on the name row it shared a line with the names.
-      text_center(120, 41, caption, PALE);
+      // Under the bars, in the same row the miss uses.
+      text_center(120, 40, caption, PALE);
     }
   } else {
     char skill[18];
@@ -6722,15 +6727,15 @@ void link_draw() {
             ? kBattleSkillImpactMs : kBattleImpactMs;
         const int target_x = local_turn ? peer_x + 16 : my_x + 16;
         impact_x = target_x;
-        // Hit, guard and miss all live in the same short window, as in the local fight:
-        // it opens when the blow lands and closes when the action ends, so nothing
-        // lingers through the reading pause. MISS used to be drawn for the whole
-        // exchange, which is why it read as "shown after the turn".
+        // The hit window opens when the blow lands and closes with the action, so nothing
+        // lingers through the reading pause. A miss, once announced, keeps the feedback
+        // row for the rest of the turn instead of flipping back to the action caption.
+        if (attacker_missed && turn_ms >= impact_ms) show_miss = true;
         if (turn_ms >= impact_ms && turn_ms < kBattleActionMs) {
           if (defender_action == digiadv::BattleCommand::Defend && !attacker_missed) {
             show_shield = true;
           } else if (attacker_missed) {
-            show_miss = true;
+            // The word on the feedback row is the whole signal.
           } else {
             const std::uint16_t damage = host_turn ? link_battle_visual.host_damage
                                                    : link_battle_visual.guest_damage;
