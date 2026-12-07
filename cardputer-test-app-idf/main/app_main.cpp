@@ -4224,7 +4224,24 @@ void battle_game() {
            enemy_form ? digiadv::battle_opponent_max_hp(*enemy_form) : 0,
            shown_enemy_damage);
   text_right(231, 106, foe_hp_damage, PALE);
-  {
+  if (g_battle_visual.animating) {
+    // While the exchange plays the command row has nothing to offer, so it names what
+    // each side actually did: without this the player sees a hit and has to guess
+    // whether the foe attacked, guarded or used a skill.
+    const bool player_turn = player_phase;
+    const auto action = player_turn ? state.battle_last_player_command
+                                    : state.battle_last_enemy_command;
+    const bool missed = player_turn ? state.battle_last_player_missed
+                                    : state.battle_last_enemy_missed;
+    const bool skipped = !player_turn && state.battle_last_enemy_action_skipped;
+    const char* what = skipped ? "DEFEATED"
+        : action == digiadv::BattleCommand::Defend ? "DEFEND"
+        : action == digiadv::BattleCommand::Skill ? "SKILL" : "ATTACK";
+    char caption[32];
+    snprintf(caption, sizeof(caption), "%s %s%s", player_turn ? "YOU" : "FOE", what,
+             missed ? " - MISS" : "");
+    text(8, 84, caption, player_turn ? CYAN : (missed ? YELLOW : PALE));
+  } else {
     char skill[18];
     snprintf(skill, sizeof(skill), "3 SKILL %u/%u", state.skill_charges,
              digiadv::skill_charges_max(state.stage));
@@ -6107,6 +6124,8 @@ struct LinkBattleVisual {
   std::uint16_t guest_hp_before = 0;
   std::uint16_t host_damage = 0;
   std::uint16_t guest_damage = 0;
+  bool host_missed = false;
+  bool guest_missed = false;
   std::uint32_t action_deadline_ms = 0;
   bool animating = false;
   bool guest_action_skipped = false;
@@ -6656,15 +6675,39 @@ void link_draw() {
       draw_battle_fireball(fireball_x, 61, fireball_colour, fireball_moving_left);
     if (show_shield) draw_battle_shield(impact_x, 61);
     if (show_impact) draw_battle_impact(impact_x, 61);
+    // A miss looked exactly like a hit that dealt no damage: the local fight already
+    // says MISS, and a link battle has to say it too.
+    if (link_battle_visual.animating) {
+      const bool host_turn = elapsed < kBattleTurnMs;
+      const bool attacker_missed = host_turn ? link_battle_visual.host_missed
+                                             : link_battle_visual.guest_missed;
+      const auto attacker_action = host_turn ? link_battle_visual.host_action
+                                             : link_battle_visual.guest_action;
+      const bool skipped = !host_turn && link_battle_visual.guest_action_skipped;
+      if (attacker_missed && !skipped &&
+          attacker_action != digiadv::BattleCommand::Defend) {
+        text_center(impact_x, 46, "MISS", YELLOW);
+      }
+    }
 
     ui.drawFastHLine(8, 81, 224, DIM);
     if (link_battle_visual.animating) {
       const bool host_turn = elapsed < kBattleTurnMs;
       const bool local_turn = host_turn == host_left;
-      if (!host_turn && link_battle_visual.guest_action_skipped)
-        text(8, 84, "FOE DEFEATED", YELLOW);
-      else
-        text(8, 84, local_turn ? "YOUR MOVE" : "OPPONENT MOVE", YELLOW);
+      const auto action = host_turn ? link_battle_visual.host_action
+                                    : link_battle_visual.guest_action;
+      const bool missed = host_turn ? link_battle_visual.host_missed
+                                    : link_battle_visual.guest_missed;
+      char caption[32];
+      if (!host_turn && link_battle_visual.guest_action_skipped) {
+        snprintf(caption, sizeof(caption), "FOE DEFEATED");
+      } else {
+        const char* what = action == digiadv::BattleCommand::Defend ? "DEFEND"
+            : action == digiadv::BattleCommand::Skill ? "SKILL" : "ATTACK";
+        snprintf(caption, sizeof(caption), "%s %s%s", local_turn ? "YOU" : "FOE", what,
+                 missed ? " - MISS" : "");
+      }
+      text(8, 84, caption, local_turn ? CYAN : (missed ? YELLOW : PALE));
     } else if (session.skip_request_pending) {
       text(8, 84, "NO RESPONSE - SKIP REQUESTED", YELLOW);
     } else if (session.my_action_ready) {
@@ -6871,6 +6914,13 @@ void link_tick() {
     link_battle_visual.guest_hp_before = battle.last_enemy_hp_before;
     link_battle_visual.host_damage = battle.last_player_damage;
     link_battle_visual.guest_damage = battle.last_enemy_damage;
+    // The model stores the miss of "player" and "enemy"; which of those is the host
+    // depends on the role this device plays in the session.
+    const bool host_is_player = link_ui.session.role == digiadv::LinkRole::Host;
+    link_battle_visual.host_missed = host_is_player ? battle.last_player_missed
+                                                   : battle.last_enemy_missed;
+    link_battle_visual.guest_missed = host_is_player ? battle.last_enemy_missed
+                                                    : battle.last_player_missed;
     link_battle_visual.guest_action_skipped = battle.last_enemy_action_skipped;
     link_battle_visual.host_action = link_ui.session.role == digiadv::LinkRole::Host
         ? link_ui.session.my_action : link_ui.session.peer_action;
@@ -7763,7 +7813,7 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
       ESP_LOGW("digiadv", "bgchk %s: missing", scene.slug);
     } else {
       std::uint8_t hdr[16] = {0};
-      const int got = bf.read(hdr, sizeof(hdr));
+      bf.read(hdr, sizeof(hdr));
       const std::size_t total = bf.size();
       bf.close();
       ESP_LOGI("digiadv", "bgchk %s: size=%u magic=%c%c%c%c w=%u h=%u",

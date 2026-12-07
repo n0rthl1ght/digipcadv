@@ -55,6 +55,10 @@ struct Battle {
   std::uint16_t last_enemy_hp_before = 0;
   std::uint16_t last_player_damage = 0;
   std::uint16_t last_enemy_damage = 0;
+  // Both misses, kept for the battle screens: the local one reads its own copy from the
+  // pet, but a link battle has no LocalState behind it and needs them here.
+  bool last_player_missed = false;
+  bool last_enemy_missed = false;
   bool last_enemy_action_skipped = false;  // the first hit defeated the enemy
   std::uint16_t exchanges = 0;
   bool finished = false;

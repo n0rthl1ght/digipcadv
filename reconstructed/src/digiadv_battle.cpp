@@ -314,6 +314,8 @@ bool battle_exchange(Battle& battle, BattleCommand player_command, std::uint8_t 
                                      enemy_command == BattleCommand::Defend)
       ? 0 : strike(false, enemy_command, enemy_rank, player_guards);
   battle.player_hp = clamp_hp(battle.player_hp, enemy_dealt);
+  battle.last_player_missed = player_missed;
+  battle.last_enemy_missed = enemy_missed;
   battle.last_player_damage = static_cast<std::uint16_t>(
       battle.last_enemy_hp_before - battle.enemy_hp);
   battle.last_enemy_damage = static_cast<std::uint16_t>(

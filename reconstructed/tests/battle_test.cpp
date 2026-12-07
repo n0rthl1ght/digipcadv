@@ -311,5 +311,35 @@ extern "C" int run_tests() {
     check(battle_hit_rate(vir, vac) == base - 5, 72);
   }
 
+  // --- both misses are recorded on the battle itself ----------------------
+  // The local screen reads the pet's copies, but a link battle has no LocalState and
+  // asks the Battle record instead; without these two fields a miss looked exactly like
+  // a hit that dealt nothing.
+  {
+    Battle battle;
+    battle_begin(battle, kAgumon, kGreymon);
+    battle_exchange(battle, BattleCommand::Melee, 0, BattleCommand::Melee, 0, cfg,
+                    true, false, false, false);
+    check(battle.last_player_missed, 73);
+    check(!battle.last_enemy_missed, 74);
+    check(battle.last_player_damage == 0, 75);      // a miss deals nothing
+    check(battle.last_enemy_damage > 0, 76);        // the other side still hits
+    // The mirrored exchange: the foe misses, the pet connects.
+    Battle mirror;
+    battle_begin(mirror, kAgumon, kGreymon);
+    battle_exchange(mirror, BattleCommand::Melee, 0, BattleCommand::Melee, 0, cfg,
+                    false, true, false, false);
+    check(!mirror.last_player_missed, 77);
+    check(mirror.last_enemy_missed, 78);
+    check(mirror.last_enemy_damage == 0, 79);
+    // A clean exchange records neither.
+    Battle clean;
+    battle_begin(clean, kAgumon, kGreymon);
+    battle_exchange(clean, BattleCommand::Melee, 0, BattleCommand::Melee, 0, cfg,
+                    false, false, false, false);
+    check(!clean.last_player_missed && !clean.last_enemy_missed, 80);
+    check(clean.last_player_damage > 0 && clean.last_enemy_damage > 0, 81);
+  }
+
   return failures ? 1 : 0;
 }
