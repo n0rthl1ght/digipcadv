@@ -4106,12 +4106,14 @@ void battle_game() {
   const auto hp_colour = [](unsigned pct) {
     return pct > 50 ? GREEN : (pct > 20 ? YELLOW : RED);
   };
-  textf(9, 25, CYAN, "YOU HP %u%%", player_hp_pct);
-  char enemy_hp_label[24];
-  snprintf(enemy_hp_label, sizeof(enemy_hp_label), "FOE HP %u%%", enemy_hp_pct);
-  text_right(231, 25, enemy_hp_label, CYAN);
-  bar(8, 35, 104, static_cast<int>(player_hp_pct), hp_colour(player_hp_pct));
-  bar(128, 35, 104, static_cast<int>(enemy_hp_pct), hp_colour(enemy_hp_pct));
+  // Species names instead of HP percentages: the bars already carry the ratio, and the
+  // numbers are still on the lower line. Same halves and the same marquee as the link
+  // fight, so a long name cannot run into its neighbour.
+  const char* player_label = state.species ? state.species : state.battle_player_name;
+  text_marquee(8, 19, 108, player_label, CYAN, false);
+  text_marquee(124, 19, 108, state.battle_enemy_name, CYAN, true);
+  bar(8, 29, 104, static_cast<int>(player_hp_pct), hp_colour(player_hp_pct));
+  bar(128, 29, 104, static_cast<int>(enemy_hp_pct), hp_colour(enemy_hp_pct));
 
   const int f = sprite_frame();
   const char* player_sprite_name = state.species ? state.species : state.battle_player_name;
@@ -4246,11 +4248,9 @@ void battle_game() {
   // Draw the projectile last: at impact it shares the target sprite with the
   // burst, and must stay visible above that effect rather than read as a claw hit.
   if (show_fireball) draw_battle_fireball(fireball_x, 63, fireball_colour, !player_phase);
-  // Centred between the fighters, not under the target: at the target's side it sat
-  // under that side's HP reading and was read as part of it. Six rows below the bar's
-  // bottom edge; the pet art starts a few rows into its 32x32 box, so this clears the
-  // heads too.
-  if (show_miss) text_center(120, 45, "MISS", YELLOW);
+  // Centred, in the one feedback row above the fighters. Lower down it sat in the pets'
+  // band, and an attacker finishes its lunge right about there.
+  if (show_miss) text_center(120, 41, "MISS", YELLOW);
   ui.drawFastHLine(8, 94, 224, GREEN);
   textf(8, 106, CYAN, "HP %u/%u DMG %u", shown_player_hp,
         player_form ? digiadv::battle_max_hp(*player_form, state.battle_stat[0]) : 0,
@@ -4268,15 +4268,16 @@ void battle_game() {
     // Centred between the fighters, just under the two health bars: that band is empty in
     // both fights. Only an actual action is named — a defeated foe shows nothing, and a
     // miss is already drawn over the target.
-    if (!player_phase && !state.battle_last_enemy_action_skipped) {
+    // A miss takes the row for its impact window; the caption waits so the two never
+    // print over each other.
+    if (!show_miss && !player_phase && !state.battle_last_enemy_action_skipped) {
       const auto action = state.battle_last_enemy_command;
       const char* what = action == digiadv::BattleCommand::Defend ? "DEFEND"
           : action == digiadv::BattleCommand::Skill ? "SKILL" : "ATTACK";
       char caption[24];
       snprintf(caption, sizeof(caption), "FOE %s", what);
-      // On the HP line, between the two readings: the band is empty there and the
-      // fighters are lower, so the caption never covers a sprite.
-      text_center(120, 25, caption, PALE);
+      // Its own row under the bars: on the name row it shared a line with the names.
+      text_center(120, 41, caption, PALE);
     }
   } else {
     char skill[18];
@@ -6651,9 +6652,11 @@ void link_draw() {
     const std::uint16_t my_hp = host_left ? host_hp : guest_hp;
     const std::uint16_t peer_hp = host_left ? guest_hp : host_hp;
     bar(8, 27, 104, my_hp * 100 / my_max);
-    textf(8, 33, PALE, "%u/%u", my_hp, my_max);
+    textf(8, 36, PALE, "%u/%u", my_hp, my_max);
     bar(128, 27, 104, peer_hp * 100 / peer_max);
-    textf(172, 33, PALE, "%u/%u", peer_hp, peer_max);
+    // Flush with the right edge, under the right-aligned name: at x=172 the reading
+    // floated in the middle of the half.
+    textf_right(232, 36, PALE, "%u/%u", peer_hp, peer_max);
 
     int my_x = 36;
     int peer_x = 172;
@@ -6756,9 +6759,8 @@ void link_draw() {
     if (show_skill_impact) draw_battle_skill_splash(impact_x, 65, fireball_colour);
     // Its own row under the action caption and above the pets, as in the local fight:
     // drawn over a sprite the word was unreadable and looked like a hit marker.
-    // Below the caption row, in the empty band between the two fighters: centred at
-    // x=120 it cannot touch either pet, whose sprites stand at x=36 and x=172.
-    if (show_miss) text_center(120, 52, "MISS", YELLOW);
+    // Same single feedback row as the local fight; a miss takes it and the caption waits.
+    if (show_miss) text_center(120, 41, "MISS", YELLOW);
 
     ui.drawFastHLine(8, 81, 224, DIM);
     if (link_battle_visual.animating) {
@@ -6768,7 +6770,7 @@ void link_draw() {
                                     : link_battle_visual.guest_action;
       // Same rule and the same place as the local fight: the opponent's action only,
       // centred under the bars; nothing for a defeated foe and nothing about the miss.
-      if (!local_turn && !link_battle_visual.guest_action_skipped) {
+      if (!show_miss && !local_turn && !link_battle_visual.guest_action_skipped) {
         const char* what = action == digiadv::BattleCommand::Defend ? "DEFEND"
             : action == digiadv::BattleCommand::Skill ? "SKILL" : "ATTACK";
         char caption[24];
