@@ -6694,8 +6694,6 @@ void link_draw() {
       const bool local_turn = host_turn == host_left;
       const auto action = host_turn ? link_battle_visual.host_action
                                     : link_battle_visual.guest_action;
-      const bool missed = host_turn ? link_battle_visual.host_missed
-                                    : link_battle_visual.guest_missed;
       // Same rule and the same place as the local fight: the opponent's action only,
       // centred under the bars; nothing for a defeated foe and nothing about the miss.
       if (!local_turn && !link_battle_visual.guest_action_skipped) {
@@ -6705,7 +6703,6 @@ void link_draw() {
         snprintf(caption, sizeof(caption), "FOE %s", what);
         text_center(120, 46, caption, PALE);
       }
-      (void)missed;
     } else if (session.skip_request_pending) {
       text(8, 84, "NO RESPONSE - SKIP REQUESTED", YELLOW);
     } else if (session.my_action_ready) {
