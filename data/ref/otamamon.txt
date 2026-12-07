@@ -1,0 +1,27 @@
+Otamamon
+Child | Virus
+power 10
+
+-- evolves to --
+> Tailmon
+  PEN:
+    condition hearts 1+, effort hearts
+    4
+> Starmon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-3
+> Kuwagamon
+  PEN:
+    condition hearts 0, effort hearts
+    2+
+> Gekomon
+  PEN:
+    condition hearts 0, effort hearts
+    0-1
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

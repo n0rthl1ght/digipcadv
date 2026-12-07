@@ -1,0 +1,23 @@
+Siesamon
+Adult | Vaccine
+power 44
+
+-- evolves to --
+> Shishimamon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Darumamon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Karakurumon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

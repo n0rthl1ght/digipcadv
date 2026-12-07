@@ -1,0 +1,29 @@
+Coelamon
+Adult | Data
+power 50
+
+-- evolves to --
+> Megadramon
+  DMC:
+    battles 15+, win ratio roll, 80%+
+    win
+> Anomalocarimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Whamon
+  PEN:
+    jogress with Vaccine Stage IV
+> Mega Seadramon
+  PEN:
+    jogress with Data Stage IV
+> Dagomon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc, humulos-penc

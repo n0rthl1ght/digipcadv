@@ -1,0 +1,25 @@
+Turuiemon
+Adult | Data
+power 32
+
+-- evolves to --
+> Andiramon (Deva)
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Sanzomon
+  PEN:
+    jogress with Vaccine Stage IV
+> Cho-Hakkaimon
+  PEN:
+    jogress with Data Stage IV
+> Gokuwmon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

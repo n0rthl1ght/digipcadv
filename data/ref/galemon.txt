@@ -1,0 +1,23 @@
+Galemon
+Adult | Data
+power 60
+
+-- evolves to --
+> Grand Galemon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+    jogress with Data Stage IV
+> Aero V-dramon
+  PEN:
+    jogress with Vaccine Stage IV
+> Lilimon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

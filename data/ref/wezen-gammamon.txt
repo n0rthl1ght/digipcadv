@@ -1,0 +1,23 @@
+Wezen Gammamon
+Adult | Data
+power 65
+
+-- evolves to --
+> Canoweissmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+    jogress with Vaccine Stage IV
+> Metal Greymon (Vaccine)
+  PEN:
+    jogress with Data Stage IV
+> Regulusmon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,25 @@
+Delumon
+Perfect | Data
+power 84
+
+-- evolves to --
+> Griffomon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Hououmon
+  PEN:
+    jogress with Vaccine Stage V
+> Rosemon
+  PEN:
+    jogress with Data Stage V
+> Pinochimon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

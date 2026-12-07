@@ -1,0 +1,14 @@
+Fukamon
+Baby I | Free
+power 1
+
+-- evolves to --
+> Mococomon
+  PEN:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

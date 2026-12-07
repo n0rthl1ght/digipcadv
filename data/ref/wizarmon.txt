@@ -1,0 +1,25 @@
+Wizarmon
+Adult | Data
+power 48
+
+-- evolves to --
+> Pumpmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Death Meramon
+  PEN:
+    jogress with Data Stage IV
+> Mammon
+  PEN:
+    jogress with Vaccine Stage IV
+> Fantomon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

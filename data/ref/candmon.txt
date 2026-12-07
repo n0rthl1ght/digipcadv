@@ -1,0 +1,27 @@
+Candmon
+Child | Data
+power 15
+
+-- evolves to --
+> Garurumon
+  PEN:
+    condition hearts 1+, effort hearts
+    4
+> Meramon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-3
+> Wizarmon
+  PEN:
+    condition hearts 0, effort hearts
+    4
+> Devimon
+  PEN:
+    condition hearts 0, effort hearts
+    0-3
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

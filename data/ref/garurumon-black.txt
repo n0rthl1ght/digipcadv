@@ -1,0 +1,20 @@
+Garurumon (Black)
+Adult | Virus
+power 48 (derived)
+
+-- evolves to --
+> Were Garurumon (Black)
+  CUR:
+    no requirements
+> Pandamon
+  CUR:
+    no requirements
+> Were Garurumon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

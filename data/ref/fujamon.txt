@@ -1,0 +1,27 @@
+Fujamon
+Child | Virus
+power 25
+
+-- evolves to --
+> Kinkakumon
+  PEN:
+    condition hearts 1+, effort hearts
+    2+
+> Ginkakumon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-1
+> Xiquemon
+  PEN:
+    condition hearts 0, effort hearts
+    1+
+> Gawappamon
+  PEN:
+    condition hearts 0, effort hearts
+    0
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,14 @@
+Choromon
+Baby I | Free
+power 1
+
+-- evolves to --
+> Caprimon
+  PEN:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,214 @@
+{
+ "_comment": "Evolution edges found on OTHER humulos product pages for species whose Pendulum Color card is a stub. NOT imported: each product has its own branches, so these are leads, not Pendulum rules.",
+ "products": {
+  "vbdm": "Vital Bracelet Digital Monster",
+  "vbbe": "Vital Bracelet BE",
+  "penz": "Pendulum Z",
+  "dm20": "Digital Monster 20th",
+  "dac": "Digimon Accel"
+ },
+ "found": {
+  "Bearmon": {
+   "product": "vbdm",
+   "key": "bear",
+   "device": "13",
+   "version": "",
+   "stage": "Stage III (Child)",
+   "evolvesTo": [
+    "Chackmon",
+    "Gryzmon"
+   ],
+   "power": null
+  },
+  "Coronamon": {
+   "product": "vbbe",
+   "key": "corona",
+   "device": "14",
+   "version": "",
+   "stage": "Stage III (Child)",
+   "evolvesTo": [
+    "Firamon",
+    "Gaogamon",
+    "Leomon"
+   ],
+   "power": null
+  },
+  "Lunamon": {
+   "product": "vbbe",
+   "key": "luna",
+   "device": "14",
+   "version": "",
+   "stage": "Stage III (Child)",
+   "evolvesTo": [
+    "Mad Leomon",
+    "Gaogamon",
+    "Lekismon"
+   ],
+   "power": null
+  },
+  "Dobermon": {
+   "product": "vbdm",
+   "key": "dober",
+   "device": "13",
+   "version": "",
+   "stage": "Stage IV (Adult)",
+   "evolvesTo": [
+    "Garummon",
+    "Splashmon",
+    "Beowolfmon",
+    "Calamaramon",
+    "Sirenmon"
+   ],
+   "power": null
+  },
+  "Firamon": {
+   "product": "vbbe",
+   "key": "fira",
+   "device": "14",
+   "version": "",
+   "stage": "Stage IV (Adult)",
+   "evolvesTo": [
+    "Flaremon",
+    "Mach Gaogamon"
+   ],
+   "power": null
+  },
+  "Garurumon (Black)": {
+   "product": "vbdm",
+   "key": "garuru_b",
+   "device": "13",
+   "version": "",
+   "stage": "Stage IV (Adult)",
+   "evolvesTo": [
+    "Were Garurumon (Black)",
+    "Were Garurumon: Saggitarius Mode",
+    "Pandamon",
+    "Were Garurumon (Black)",
+    "Pandamon",
+    "Jaeger Dorulumon",
+    "Were Garurumon"
+   ],
+   "power": null
+  },
+  "Gryzmon": {
+   "product": "vbdm",
+   "key": "gryz",
+   "device": "13",
+   "version": "",
+   "stage": "Stage IV (Adult)",
+   "evolvesTo": [
+    "Astamon",
+    "Panjyamon X",
+    "Daipenmon",
+    "Blizzarmon",
+    "Nanomon"
+   ],
+   "power": null
+  },
+  "Lekismon": {
+   "product": "vbbe",
+   "key": "lekis",
+   "device": "14",
+   "version": "",
+   "stage": "Stage IV (Adult)",
+   "evolvesTo": [
+    "Mach Gaogamon",
+    "Crescemon"
+   ],
+   "power": null
+  },
+  "Cerberumon": {
+   "product": "vbdm",
+   "key": "cerberu",
+   "device": "13",
+   "version": "",
+   "stage": "Stage V (Perfect)",
+   "evolvesTo": [
+    "Metal Garurumon (Black)",
+    "Mercurymon",
+    "Z'd Garurumon",
+    "Omegamon Zwart"
+   ],
+   "power": null
+  },
+  "Crescemon": {
+   "product": "vbdm",
+   "key": "cresce",
+   "device": "13",
+   "version": "",
+   "stage": "Stage V (Perfect)",
+   "evolvesTo": [
+    "Hexeblaumon",
+    "Fros Velgrmon",
+    "Ancient Megatheriumon",
+    "Skull Mammon"
+   ],
+   "power": null
+  },
+  "Flaremon": {
+   "product": "vbdm",
+   "key": "flare",
+   "device": "13",
+   "version": "",
+   "stage": "Stage V (Perfect)",
+   "evolvesTo": [
+    "Ancient Volcamon",
+    "Marsmon",
+    "Cannondramon",
+    "Volcanicdramon"
+   ],
+   "power": null
+  },
+  "Sirenmon": {
+   "product": "vbdm",
+   "key": "siren",
+   "device": "13",
+   "version": "",
+   "stage": "Stage V (Perfect)",
+   "evolvesTo": [
+    "Ancient Mermaimon",
+    "Ancient Garurumon",
+    "Magna Garurumon"
+   ],
+   "power": null
+  },
+  "Were Garurumon (Black)": {
+   "product": "vbdm",
+   "key": "weregaruru_b",
+   "device": "13",
+   "version": "",
+   "stage": "Stage V (Perfect)",
+   "evolvesTo": [
+    "Metal Garurumon (Black)",
+    "Omegamon Zwart",
+    "Mercurymon",
+    "Z'd Garurumon",
+    "Z'd Garurumon",
+    "Metal Garurumon",
+    "Metal Garurumon (Black)"
+   ],
+   "power": null
+  }
+ },
+ "not_found_anywhere": [
+  "Aegiochusmon",
+  "Aegiomon",
+  "Ambromon",
+  "Blimpmon",
+  "Coatlmon",
+  "Corvumon",
+  "Darcmon",
+  "Enbarrmon",
+  "Gagamon",
+  "Great Gryzmon",
+  "Lamiamon",
+  "Luminamon",
+  "Master Blimpmon",
+  "Panoptemon",
+  "Sharkmon",
+  "Skull Seadramon",
+  "Snakemon",
+  "Tylomon",
+  "Vipemon"
+ ]
+}

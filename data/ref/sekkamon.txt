@@ -1,0 +1,22 @@
+Sekkamon
+Perfect | Virus
+power 105
+
+-- evolves to --
+> Yukinamon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Ariemon
+  PEN:
+    jogress with Vaccine Stage V
+> Ryugumon
+  PEN:
+    jogress with Data or Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

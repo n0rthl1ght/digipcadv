@@ -1,0 +1,23 @@
+Gulus Gammamon
+Adult | Virus
+power 92
+
+-- evolves to --
+> Regulusmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Asuramon
+  PEN:
+    jogress with Vaccine Stage IV
+> Holy Angemon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

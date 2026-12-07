@@ -1,0 +1,13 @@
+Ver.2 Digitama
+Digitama | Free
+
+-- evolves to --
+> Punimon
+  HUM:
+    no requirements
+
+-- line --
+humulos-c2
+
+-- sources --
+humulos:c2:digitama

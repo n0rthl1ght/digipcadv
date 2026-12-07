@@ -1,0 +1,31 @@
+Ganimon
+Child | Data
+power 20
+
+-- evolves to --
+> Rukamon
+  PEN:
+    condition hearts 1+, effort hearts
+    3+
+> Seadramon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-2
+> Ebidramon
+  PEN:
+    condition hearts 0, effort hearts
+    4
+> Coelamon
+  PEN:
+    condition hearts 0, effort hearts
+    2-3
+> Gesomon
+  PEN:
+    condition hearts 0, effort hearts
+    0-1
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

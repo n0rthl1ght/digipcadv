@@ -1,0 +1,15 @@
+Cres Garurumon
+Ultimate | Data
+power 150
+
+-- evolves to --
+> Omegamon Alter-S
+  DMC:
+    jogress with Blitz Greymon from
+    Ver.1
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

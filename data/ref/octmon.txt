@@ -1,0 +1,23 @@
+Octmon
+Adult | Virus
+power 44
+
+-- evolves to --
+> Dagomon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Hangyomon
+  PEN:
+    jogress with Vaccine Stage IV
+> Marin Devimon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

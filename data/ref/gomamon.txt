@@ -1,0 +1,31 @@
+Gomamon
+Child | Vaccine
+power 10
+
+-- evolves to --
+> Ikkakumon
+  PEN:
+    condition hearts 1+, effort hearts
+    3+
+> Rukamon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-2
+> Ebidramon
+  PEN:
+    condition hearts 0, effort hearts
+    3+
+> Coelamon
+  PEN:
+    condition hearts 0, effort hearts
+    1-2
+> Octmon
+  PEN:
+    condition hearts 0, effort hearts
+    0
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

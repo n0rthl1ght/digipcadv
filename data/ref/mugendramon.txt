@@ -1,0 +1,21 @@
+Mugendramon
+Ultimate | Virus
+power 170
+
+-- evolves to --
+> Millenniumon
+  DMC:
+    jogress with Chimairamon from
+    Ver.3
+> Chaosdramon
+  DMC:
+    jogress with Darkdramon from Ver.4
+  PEN:
+    jogress with Hi Andromon from the
+    Metal Empire Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc, humulos-penc

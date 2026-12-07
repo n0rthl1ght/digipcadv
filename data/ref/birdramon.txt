@@ -1,0 +1,27 @@
+Birdramon
+Adult | Vaccine
+power 50
+
+-- evolves to --
+> Skull Greymon
+  DMC:
+    battles 15+, win ratio roll, 80%+
+    win
+> Garudamon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Aero V-dramon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Blossomon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc, humulos-penc

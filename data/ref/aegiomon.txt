@@ -1,0 +1,14 @@
+Aegiomon
+Adult | Vaccine
+power 48 (derived)
+
+-- evolves to --
+> Aegiochusmon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

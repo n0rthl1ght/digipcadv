@@ -1,0 +1,23 @@
+Erlangmon
+Ultimate | Vaccine
+power 145
+
+-- evolves to --
+> Shakamon
+  PEN:
+    online battles 20+
+    jogress with Nezhamon from the
+    Saiyu
+    Warriors Pendulum Color
+    jogress with Takutoumon from the
+    Saiyu
+    Warriors Pendulum Color
+> Erlangmon: Blast Mode
+  PEN:
+    mode change
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,14 @@
+Cerberumon
+Perfect | Vaccine
+power 96 (derived)
+
+-- evolves to --
+> Mercurymon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

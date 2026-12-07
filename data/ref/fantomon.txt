@@ -1,0 +1,22 @@
+Fantomon
+Perfect | Virus
+power 80
+
+-- evolves to --
+> Demon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Callismon
+  PEN:
+    jogress with Data or Virus Stage V
+> Noble Pumpmon
+  PEN:
+    jogress with Vaccine Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

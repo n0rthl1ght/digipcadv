@@ -1,0 +1,13 @@
+Ver.3 Digitama
+Digitama | Free
+
+-- evolves to --
+> Poyomon
+  HUM:
+    no requirements
+
+-- line --
+humulos-c3
+
+-- sources --
+humulos:c3:digitama

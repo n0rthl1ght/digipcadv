@@ -1,0 +1,16 @@
+Arcturusmon
+Ultimate | Virus
+power 175
+
+-- evolves to --
+> Proximamon
+  PEN:
+    jogress with Siriusmon from the
+    Virus
+    Busters Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

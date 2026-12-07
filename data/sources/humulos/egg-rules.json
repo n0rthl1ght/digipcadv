@@ -1,0 +1,113 @@
+{
+ "_comment": "Egg and unlock rules recovered from the humulos FAQ and per-version roster notes. Not invented: each value quotes the site.",
+ "_source": "https://humulos.com/digimon/dmc/ and https://humulos.com/digimon/penc/ (FAQ + version notes)",
+ "traitedEgg": {
+  "digitalMonsterColor": {
+   "trigger": "death",
+   "chancePercent": 30,
+   "minStage": 5,
+   "powerBonusByHatchStage": {
+    "3": 5,
+    "4": 8,
+    "5": 15,
+    "6": 25
+   },
+   "quote": "Upon death, there is a 30% chance that you will receive a traited egg if your Digimon at or above Stage V."
+  },
+  "pendulumColor": {
+   "trigger": "death",
+   "minStage": 5,
+   "requirements": [
+    "Digimon is Stage V or higher",
+    "Stage V failed to evolve, or Stage VI/VI+ has been in its current form for at least 48 hours",
+    "current Win Ratio is 60% or higher (number of battles does not matter)"
+   ],
+   "quote": "The requirements are as follows, they must all be fulfilled to receive the traited egg when your Digimon dies."
+  }
+ },
+ "slotUnlock": {
+  "rule": "Battle with any version of the Pendulum Color OTHER than your own to unlock the version's extra slot.",
+  "quote": "This slot is unlocked by battling with any version of the Digimon Pendulum Color other than your own.",
+  "versions": {
+   "NSpC": {
+    "slot": 6,
+    "guest": "Angoramon",
+    "shell": "Original Silver Blue"
+   },
+   "DSaC": {
+    "slot": 6,
+    "guest": "Jellymon",
+    "shell": "Original Blue Orange"
+   },
+   "NSoC": {
+    "slot": 6,
+    "guest": "Loogamon",
+    "shell": "Original Red Black"
+   },
+   "WGuC": {
+    "slot": 7,
+    "guest": "Pteromon",
+    "shell": "Original Green Bronze"
+   },
+   "MEmC": {
+    "slot": 6,
+    "guest": "Commandramon",
+    "shell": "Original Black Red"
+   },
+   "VBuC": {
+    "slot": 6,
+    "guest": "Gammamon",
+    "shell": "Original Pearl White Gold"
+   },
+   "SWaC": {
+    "slot": null,
+    "guest": null,
+    "shell": "Original Red Yellow"
+   },
+   "TBrC": {
+    "slot": null,
+    "guest": null,
+    "shell": "Original White Red"
+   },
+   "CWaC": {
+    "slot": null,
+    "guest": null,
+    "shell": "Olympos Green"
+   },
+   "ASeC": {
+    "slot": null,
+    "guest": null,
+    "shell": "Iliad Blue"
+   }
+  }
+ },
+ "slotGatedEvolutions": {
+  "count": 59,
+  "shape": "each gated edge has two variants: 'Slot N not unlocked' and 'Slot N unlocked', the latter leading to the version's guest Digimon",
+  "examples": [
+   {
+    "from": "Mochimon",
+    "to": "Tentomon",
+    "requirement": "Slot 6 not unlocked, 1+ Condition Hearts, 3+ Effort Hearts"
+   },
+   {
+    "from": "Mochimon",
+    "to": "Angoramon",
+    "requirement": "Slot 6 unlocked, 1+ Condition Hearts, 3+ Effort Hearts"
+   },
+   {
+    "from": "Pyocomon",
+    "to": "Pteromon",
+    "requirement": "Slot 7 unlocked, 1+ Condition Hearts, 4 Effort Hearts"
+   }
+  ]
+ },
+ "digitamaPresence": {
+  "note": "The chart page hides the Digitama image with CSS for exactly two versions, which corroborates those releases shipping without an egg.",
+  "hiddenFor": [
+   "CWaC",
+   "ASeC"
+  ],
+  "cssEvidence": "#cwac_anchor .digitama img { display:none !important; } and the same for #asec_anchor"
+ }
+}

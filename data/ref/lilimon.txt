@@ -1,0 +1,25 @@
+Lilimon
+Perfect | Data
+power 100
+
+-- evolves to --
+> Rosemon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Hououmon
+  PEN:
+    jogress with Vaccine Stage V
+> Rafflesimon
+  PEN:
+    jogress with Data Stage V
+> Hydramon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

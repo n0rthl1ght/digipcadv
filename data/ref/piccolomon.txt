@@ -1,0 +1,30 @@
+Piccolomon
+Perfect | Data
+power 85
+
+-- evolves to --
+> Bloom Lordmon
+  DMC:
+    care mistakes 0-1, battles 15+,
+    win
+    ratio roll, 80%+ win
+> El Doradimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Holydramon
+  PEN:
+    jogress with Vaccine Stage V
+> Saber Leomon
+  PEN:
+    jogress with Data Stage V
+> Gran Kuwagamon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc, humulos-penc

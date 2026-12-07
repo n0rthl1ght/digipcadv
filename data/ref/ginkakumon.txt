@@ -1,0 +1,23 @@
+Ginkakumon
+Adult | Virus
+power 40
+
+-- evolves to --
+> Pandamon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Andiramon (Deva)
+  PEN:
+    jogress with Vaccine Stage IV
+> Xingtianmon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

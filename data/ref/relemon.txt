@@ -1,0 +1,14 @@
+Relemon
+Baby I | Free
+power 1 (derived)
+
+-- evolves to --
+> Moonmon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

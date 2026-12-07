@@ -1,0 +1,13 @@
+Poyomon
+Baby I | Free
+
+-- evolves to --
+> Tokomon
+  DMC:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

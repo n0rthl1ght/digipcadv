@@ -1,0 +1,16 @@
+Metal Seadramon
+Ultimate | Data
+power 165
+
+-- evolves to --
+> Aegisdramon
+  PEN:
+    jogress with Plesiomon from the
+    Deep
+    Savers Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

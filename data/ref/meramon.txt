@@ -1,0 +1,30 @@
+Meramon
+Adult | Data
+power 45
+
+-- evolves to --
+> Mamemon
+  DMC:
+    battles 15+, win ratio roll, 80%+
+    win
+> Death Meramon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Pumpmon
+  PEN:
+    jogress with Data Stage IV
+> Were Garurumon
+  PEN:
+    jogress with Vaccine Stage IV
+> Fantomon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+dmc-v1, digiflip, humulos-dmc,
+humulos-penc

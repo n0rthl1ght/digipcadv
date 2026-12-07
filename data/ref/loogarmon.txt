@@ -1,0 +1,23 @@
+Loogarmon
+Adult | Virus
+power 60
+
+-- evolves to --
+> Soloogarmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Vamdemon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+> Were Garurumon
+  PEN:
+    jogress with Vaccine Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

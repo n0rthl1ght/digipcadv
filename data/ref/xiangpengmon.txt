@@ -1,0 +1,14 @@
+Xiangpengmon
+Ultimate | Vaccine
+power 140
+
+-- evolves to --
+> Shakamon
+  PEN:
+    online battles 20+
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

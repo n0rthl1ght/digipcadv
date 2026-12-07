@@ -1,0 +1,13 @@
+Lekismon
+Adult | Data
+
+-- evolves to --
+> Crescemon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-penc

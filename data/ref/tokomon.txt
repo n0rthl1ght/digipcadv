@@ -1,0 +1,16 @@
+Tokomon
+Baby II | Free
+
+-- evolves to --
+> Patamon
+  DMC:
+    care mistakes 0-3
+> Kunemon
+  DMC:
+    care mistakes 4+
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

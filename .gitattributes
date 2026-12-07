@@ -1,0 +1,25 @@
+# Keep checks out of generated assets and diffs off binary blobs.
+*.bin   binary
+*.png   binary
+*.gif   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.zip   binary
+
+# Text files are normalised; the C++ sources are UTF-8 with a few CJK comments.
+* text=auto eol=lf
+*.cpp  text
+*.h    text
+*.py   text
+*.sh   text eol=lf
+*.md   text
+*.json text
+
+# Generated headers: mark them so GitHub collapses their diffs by default.
+reconstructed/include/digiadv_evolutions.h     linguist-generated=true
+reconstructed/include/digiadv_jogress.h        linguist-generated=true
+reconstructed/include/digiadv_species_catalog.h linguist-generated=true
+reconstructed/include/digiadv_battle_stats.h   linguist-generated=true
+reconstructed/include/digiadv_mode_changes.h   linguist-generated=true
+cardputer-test-app-idf/main/digiadv_backdrops.h linguist-generated=true

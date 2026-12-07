@@ -1,0 +1,15 @@
+Dark Tyranomon
+Adult | Virus
+power 50
+
+-- evolves to --
+> Metal Tyranomon
+  DMC:
+    battles 15+, win ratio roll, 80%+
+    win
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

@@ -1,0 +1,33 @@
+Pyocomon
+Baby II | Free
+power 2
+
+-- evolves to --
+> Piyomon
+  PEN:
+    condition hearts 1+, effort hearts
+    2-3
+    condition hearts 1+, effort hearts
+    4
+> Floramon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-1
+> Palmon
+  PEN:
+    condition hearts 0, effort hearts
+    4
+> Mushmon
+  PEN:
+    condition hearts 0, effort hearts
+    0-3
+> Pteromon
+  PEN:
+    condition hearts 1+, effort hearts
+    4
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

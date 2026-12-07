@@ -1,0 +1,26 @@
+Kuwagamon
+Adult | Virus
+power 45
+
+-- evolves to --
+> Piccolomon
+  DMC:
+    battles 15+, win ratio roll, 80%+
+    win
+  PEN:
+    jogress with Vaccine Stage IV
+> Okuwamon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Tonosama Gekomon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc, humulos-penc

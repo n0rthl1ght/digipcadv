@@ -1,0 +1,36 @@
+Kunemon
+Child | Virus
+power 25
+
+-- evolves to --
+> Shellmon
+  DMC:
+    care mistakes 0-3, training 0-7
+    care mistakes 0-3, training 24-31
+    care mistakes 0-3, training 8-23,
+    overfeed 4+
+    care mistakes 0-3, training 8-23,
+    sleep disturbance 0-2
+> Drimogemon
+  DMC:
+    care mistakes 4+, training 24+,
+    overfeed 4+, sleep disturbance 0-2
+> Ogremon
+  DMC:
+    care mistakes 0-3, training 32+
+> Bakemon
+  DMC:
+    care mistakes 0-3, training 8-23,
+    overfeed 0-3, sleep disturbance 3+
+> Scumon
+  DMC:
+    care mistakes 4+, training 0-23
+    care mistakes 4+, overfeed 0-3
+    care mistakes 4+, sleep
+    disturbance 3+
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

@@ -1,0 +1,15 @@
+Siriusmon
+Ultimate | Vaccine
+power 180
+
+-- evolves to --
+> Proximamon
+  PEN:
+    jogress with Arcturusmon from the
+    Virus Busters Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

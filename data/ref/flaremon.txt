@@ -1,0 +1,16 @@
+Flaremon
+Perfect | Vaccine
+
+-- evolves to --
+> Apollomon
+  CUR:
+    no requirements
+> Marsmon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-penc

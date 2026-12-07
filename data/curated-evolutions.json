@@ -1,0 +1,130 @@
+{
+ "_comment": "Curated evolution edges for species whose Pendulum Color card is a stub. NOT scraped Pendulum data. tier=two-sources means humulos Vital Bracelet plus Digiflip agree; tier=humulos-vb is one humulos product card; tier=line-inference is continuity inside one release and must be reviewed before being trusted. New CWaC/ASeC branches carry no egg stage: chains there may start at Child, and no egg is to be invented.",
+ "edges": [
+  {
+   "from": "Coronamon",
+   "to": "Firamon",
+   "tier": "two-sources"
+  },
+  {
+   "from": "Firamon",
+   "to": "Flaremon",
+   "tier": "two-sources"
+  },
+  {
+   "from": "Flaremon",
+   "to": "Apollomon",
+   "tier": "two-sources"
+  },
+  {
+   "from": "Lunamon",
+   "to": "Lekismon",
+   "tier": "two-sources"
+  },
+  {
+   "from": "Lekismon",
+   "to": "Crescemon",
+   "tier": "two-sources"
+  },
+  {
+   "from": "Crescemon",
+   "to": "Dianamon",
+   "tier": "two-sources"
+  },
+  {
+   "from": "Bearmon",
+   "to": "Gryzmon",
+   "tier": "humulos-vb"
+  },
+  {
+   "from": "Cerberumon",
+   "to": "Mercurymon",
+   "tier": "humulos-vb"
+  },
+  {
+   "from": "Coronamon",
+   "to": "Leomon",
+   "tier": "humulos-vb"
+  },
+  {
+   "from": "Crescemon",
+   "to": "Skull Mammon",
+   "tier": "humulos-vb"
+  },
+  {
+   "from": "Dobermon",
+   "to": "Sirenmon",
+   "tier": "humulos-vb"
+  },
+  {
+   "from": "Flaremon",
+   "to": "Marsmon",
+   "tier": "humulos-vb"
+  },
+  {
+   "from": "Garurumon (Black)",
+   "to": "Were Garurumon (Black)",
+   "tier": "humulos-vb"
+  },
+  {
+   "from": "Garurumon (Black)",
+   "to": "Pandamon",
+   "tier": "humulos-vb"
+  },
+  {
+   "from": "Garurumon (Black)",
+   "to": "Were Garurumon",
+   "tier": "humulos-vb"
+  },
+  {
+   "from": "Gryzmon",
+   "to": "Nanomon",
+   "tier": "humulos-vb"
+  },
+  {
+   "from": "Were Garurumon (Black)",
+   "to": "Mercurymon",
+   "tier": "humulos-vb"
+  },
+  {
+   "from": "Were Garurumon (Black)",
+   "to": "Metal Garurumon",
+   "tier": "humulos-vb"
+  },
+  {
+   "from": "Sunmon",
+   "to": "Coronamon",
+   "tier": "line-inference"
+  },
+  {
+   "from": "Moonmon",
+   "to": "Lunamon",
+   "tier": "line-inference"
+  },
+  {
+   "from": "Aegiomon",
+   "to": "Aegiochusmon",
+   "tier": "line-inference"
+  },
+  {
+   "from": "Blimpmon",
+   "to": "Master Blimpmon",
+   "tier": "line-inference"
+  },
+  {
+   "from": "Gryzmon",
+   "to": "Great Gryzmon",
+   "tier": "line-inference"
+  },
+  {
+   "from": "Mokumon",
+   "to": "Sunmon",
+   "tier": "line-inference"
+  },
+  {
+   "from": "Relemon",
+   "to": "Moonmon",
+   "tier": "line-inference"
+  }
+ ]
+}

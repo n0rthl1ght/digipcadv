@@ -1,0 +1,12 @@
+Chaosdramon
+Super Ultimate | Virus
+power 200
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+humulos-dmc, humulos-penc

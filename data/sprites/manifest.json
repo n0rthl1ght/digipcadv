@@ -1,0 +1,2731 @@
+{
+ "_comment": "RGB565 little-endian, 32x32 per frame, frames concatenated. Transparent pixels use the key 0xF81F.",
+ "size": 32,
+ "frameBytes": 2048,
+ "transparentKey": 63519,
+ "species": {
+  "Astral Sentinel Digitama": {
+   "page": "device",
+   "key": "digi-egg-placeholder",
+   "file": "data/sprites/device/stage-0.bin",
+   "frames": 1,
+   "bytes": 2048,
+   "placeholder": true,
+   "note": "humulos has no Digitama image for this version (HTTP 404); shown with the device egg sprite as a marked stand-in"
+  },
+  "Celestial Walker Digitama": {
+   "page": "device",
+   "key": "digi-egg-placeholder",
+   "file": "data/sprites/device/stage-0.bin",
+   "frames": 1,
+   "bytes": 2048,
+   "placeholder": true,
+   "note": "humulos has no Digitama image for this version (HTTP 404); shown with the device egg sprite as a marked stand-in"
+  },
+  "Deep Savers Digitama": {
+   "page": "penc",
+   "key": "dsac-digitama",
+   "file": "data/sprites/penc/dsac-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Digi-Egg": {
+   "page": "device",
+   "key": "device-0",
+   "file": "data/sprites/device/stage-0.bin",
+   "frames": 1,
+   "bytes": 2048,
+   "note": "exported from the built-in device sprites"
+  },
+  "Metal Empire Digitama": {
+   "page": "penc",
+   "key": "memc-digitama",
+   "file": "data/sprites/penc/memc-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Nature Spirits Digitama": {
+   "page": "penc",
+   "key": "nspc-digitama",
+   "file": "data/sprites/penc/nspc-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Nightmare Soldiers Digitama": {
+   "page": "penc",
+   "key": "nsoc-digitama",
+   "file": "data/sprites/penc/nsoc-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Saiyu Warriors Digitama": {
+   "page": "penc",
+   "key": "swac-digitama",
+   "file": "data/sprites/penc/swac-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Toho Braves Digitama": {
+   "page": "penc",
+   "key": "tbrc-digitama",
+   "file": "data/sprites/penc/tbrc-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Ver.1 Digitama": {
+   "page": "dmc",
+   "key": "c1-digitama",
+   "file": "data/sprites/dmc/c1-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Ver.2 Digitama": {
+   "page": "dmc",
+   "key": "c2-digitama",
+   "file": "data/sprites/dmc/c2-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Ver.3 Digitama": {
+   "page": "dmc",
+   "key": "c3-digitama",
+   "file": "data/sprites/dmc/c3-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Ver.4 Digitama": {
+   "page": "dmc",
+   "key": "c4-digitama",
+   "file": "data/sprites/dmc/c4-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Ver.5 Digitama": {
+   "page": "dmc",
+   "key": "c5-digitama",
+   "file": "data/sprites/dmc/c5-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Virus Busters Digitama": {
+   "page": "penc",
+   "key": "vbuc-digitama",
+   "file": "data/sprites/penc/vbuc-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Wind Guardians Digitama": {
+   "page": "penc",
+   "key": "wguc-digitama",
+   "file": "data/sprites/penc/wguc-digitama.bin",
+   "frames": 1,
+   "bytes": 2048
+  },
+  "Botamon": {
+   "page": "dmc",
+   "key": "bota",
+   "file": "data/sprites/dmc/bota.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Bubbmon": {
+   "page": "penc",
+   "key": "bubb",
+   "file": "data/sprites/penc/bubb.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Choromon": {
+   "page": "penc",
+   "key": "choro",
+   "file": "data/sprites/penc/choro.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Fukamon": {
+   "page": "penc",
+   "key": "fuka",
+   "file": "data/sprites/penc/fuka.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mokumon": {
+   "page": "penc",
+   "key": "moku",
+   "file": "data/sprites/penc/moku.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Nyokimon": {
+   "page": "penc",
+   "key": "nyoki",
+   "file": "data/sprites/penc/nyoki.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Pitchmon": {
+   "page": "penc",
+   "key": "pitch",
+   "file": "data/sprites/penc/pitch.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Poyomon": {
+   "page": "dmc",
+   "key": "poyo",
+   "file": "data/sprites/dmc/poyo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Punimon": {
+   "page": "dmc",
+   "key": "puni",
+   "file": "data/sprites/dmc/puni.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Relemon": {
+   "page": "penc",
+   "key": "rele",
+   "file": "data/sprites/penc/rele.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tomorimon": {
+   "page": "penc",
+   "key": "tomori",
+   "file": "data/sprites/penc/tomori.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Yuramon": {
+   "page": "dmc",
+   "key": "yura",
+   "file": "data/sprites/dmc/yura.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Zurumon": {
+   "page": "dmc",
+   "key": "zuru",
+   "file": "data/sprites/dmc/zuru.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Caprimon": {
+   "page": "penc",
+   "key": "capri",
+   "file": "data/sprites/penc/capri.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Koromon": {
+   "page": "dmc",
+   "key": "koro",
+   "file": "data/sprites/dmc/koro.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mochimon": {
+   "page": "penc",
+   "key": "mochi",
+   "file": "data/sprites/penc/mochi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mococomon": {
+   "page": "penc",
+   "key": "mococo",
+   "file": "data/sprites/penc/mococo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Moonmon": {
+   "page": "penc",
+   "key": "moon",
+   "file": "data/sprites/penc/moon.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Nyaromon": {
+   "page": "penc",
+   "key": "nyaro",
+   "file": "data/sprites/penc/nyaro.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Onibimon": {
+   "page": "penc",
+   "key": "onibi",
+   "file": "data/sprites/penc/onibi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Pagumon": {
+   "page": "dmc",
+   "key": "pagu",
+   "file": "data/sprites/dmc/pagu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Peti Meramon": {
+   "page": "penc",
+   "key": "petimera",
+   "file": "data/sprites/penc/petimera.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Pukamon": {
+   "page": "penc",
+   "key": "puka",
+   "file": "data/sprites/penc/puka.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Pyocomon": {
+   "page": "penc",
+   "key": "pyoco",
+   "file": "data/sprites/penc/pyoco.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Sunmon": {
+   "page": "penc",
+   "key": "sun",
+   "file": "data/sprites/penc/sun.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tanemon": {
+   "page": "dmc",
+   "key": "tane",
+   "file": "data/sprites/dmc/tane.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tokomon": {
+   "page": "dmc",
+   "key": "toko",
+   "file": "data/sprites/dmc/toko.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tsunomon": {
+   "page": "dmc",
+   "key": "tuno",
+   "file": "data/sprites/dmc/tuno.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Agumon": {
+   "page": "penc",
+   "key": "agu",
+   "file": "data/sprites/penc/agu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Angoramon": {
+   "page": "penc",
+   "key": "angora",
+   "file": "data/sprites/penc/angora.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Bakumon": {
+   "page": "penc",
+   "key": "baku",
+   "file": "data/sprites/penc/baku.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Bearmon": {
+   "page": "penc",
+   "key": "bear",
+   "file": "data/sprites/penc/bear.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Betamon": {
+   "page": "dmc",
+   "key": "beta",
+   "file": "data/sprites/dmc/beta.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Candmon": {
+   "page": "penc",
+   "key": "cand",
+   "file": "data/sprites/penc/cand.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Commandramon": {
+   "page": "penc",
+   "key": "commandra",
+   "file": "data/sprites/penc/commandra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Coronamon": {
+   "page": "penc",
+   "key": "corona",
+   "file": "data/sprites/penc/corona.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Elecmon": {
+   "page": "dmc",
+   "key": "elec",
+   "file": "data/sprites/dmc/elec.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Floramon": {
+   "page": "penc",
+   "key": "flora",
+   "file": "data/sprites/penc/flora.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Fujamon": {
+   "page": "penc",
+   "key": "fuja",
+   "file": "data/sprites/penc/fuja.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gabumon": {
+   "page": "dmc",
+   "key": "gabu",
+   "file": "data/sprites/dmc/gabu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gagamon": {
+   "page": "penc",
+   "key": "gaga",
+   "file": "data/sprites/penc/gaga.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gammamon": {
+   "page": "penc",
+   "key": "gamma",
+   "file": "data/sprites/penc/gamma.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ganimon": {
+   "page": "penc",
+   "key": "gani",
+   "file": "data/sprites/penc/gani.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gasamon": {
+   "page": "penc",
+   "key": "gasa",
+   "file": "data/sprites/penc/gasa.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gazimon": {
+   "page": "dmc",
+   "key": "gazi",
+   "file": "data/sprites/dmc/gazi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gizamon": {
+   "page": "dmc",
+   "key": "giza",
+   "file": "data/sprites/dmc/giza.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gomamon": {
+   "page": "penc",
+   "key": "goma",
+   "file": "data/sprites/penc/goma.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gottsumon": {
+   "page": "penc",
+   "key": "gottsu",
+   "file": "data/sprites/penc/gottsu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Hagurumon": {
+   "page": "penc",
+   "key": "haguru",
+   "file": "data/sprites/penc/haguru.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Hanimon": {
+   "page": "penc",
+   "key": "hani",
+   "file": "data/sprites/penc/hani.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Jellymon": {
+   "page": "penc",
+   "key": "jelly",
+   "file": "data/sprites/penc/jelly.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Kakamon": {
+   "page": "penc",
+   "key": "kaka",
+   "file": "data/sprites/penc/kaka.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Kamemon": {
+   "page": "penc",
+   "key": "kame",
+   "file": "data/sprites/penc/kame.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Kokuwamon": {
+   "page": "penc",
+   "key": "kokuwa",
+   "file": "data/sprites/penc/kokuwa.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Kunemon": {
+   "page": "dmc",
+   "key": "kune",
+   "file": "data/sprites/dmc/kune.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Loogamon": {
+   "page": "penc",
+   "key": "looga",
+   "file": "data/sprites/penc/looga.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Lunamon": {
+   "page": "penc",
+   "key": "luna",
+   "file": "data/sprites/penc/luna.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mushmon": {
+   "page": "penc",
+   "key": "mush",
+   "file": "data/sprites/penc/mush.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Otamamon": {
+   "page": "penc",
+   "key": "otama",
+   "file": "data/sprites/penc/otama.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Palmon": {
+   "page": "dmc",
+   "key": "pal",
+   "file": "data/sprites/dmc/pal.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Patamon": {
+   "page": "dmc",
+   "key": "pata",
+   "file": "data/sprites/dmc/pata.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Pico Devimon": {
+   "page": "penc",
+   "key": "picodevi",
+   "file": "data/sprites/penc/picodevi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Piyomon": {
+   "page": "dmc",
+   "key": "piyo",
+   "file": "data/sprites/dmc/piyo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Plotmon": {
+   "page": "penc",
+   "key": "plot",
+   "file": "data/sprites/penc/plot.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Pteromon": {
+   "page": "penc",
+   "key": "ptero",
+   "file": "data/sprites/penc/ptero.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Renamon": {
+   "page": "penc",
+   "key": "rena",
+   "file": "data/sprites/penc/rena.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Shakomon": {
+   "page": "penc",
+   "key": "shako",
+   "file": "data/sprites/penc/shako.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Snakemon": {
+   "page": "penc",
+   "key": "snake",
+   "file": "data/sprites/penc/snake.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Takinmon": {
+   "page": "penc",
+   "key": "takin",
+   "file": "data/sprites/penc/takin.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tentomon": {
+   "page": "penc",
+   "key": "tento",
+   "file": "data/sprites/penc/tento.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Toy Agumon": {
+   "page": "penc",
+   "key": "toyagu",
+   "file": "data/sprites/penc/toyagu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Wankomon": {
+   "page": "penc",
+   "key": "wanko",
+   "file": "data/sprites/penc/wanko.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Aegiomon": {
+   "page": "penc",
+   "key": "aegio",
+   "file": "data/sprites/penc/aegio.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Airdramon": {
+   "page": "dmc",
+   "key": "airdra",
+   "file": "data/sprites/dmc/airdra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Angemon": {
+   "page": "dmc",
+   "key": "ange",
+   "file": "data/sprites/dmc/ange.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Bakemon": {
+   "page": "dmc",
+   "key": "bake",
+   "file": "data/sprites/dmc/bake.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Betel Gammamon": {
+   "page": "penc",
+   "key": "betelgamma",
+   "file": "data/sprites/penc/betelgamma.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Birdramon": {
+   "page": "dmc",
+   "key": "birdra",
+   "file": "data/sprites/dmc/birdra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Blimpmon": {
+   "page": "penc",
+   "key": "blimp",
+   "file": "data/sprites/penc/blimp.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Centaurmon": {
+   "page": "dmc",
+   "key": "cental",
+   "file": "data/sprites/dmc/cental.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Clockmon": {
+   "page": "penc",
+   "key": "clock",
+   "file": "data/sprites/penc/clock.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Coatlmon": {
+   "page": "penc",
+   "key": "coatl",
+   "file": "data/sprites/penc/coatl.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Cockatrimon": {
+   "page": "dmc",
+   "key": "cockatri",
+   "file": "data/sprites/dmc/cockatri.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Coelamon": {
+   "page": "dmc",
+   "key": "coela",
+   "file": "data/sprites/dmc/coela.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Corvumon": {
+   "page": "penc",
+   "key": "corvu",
+   "file": "data/sprites/penc/corvu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Cyclomon": {
+   "page": "dmc",
+   "key": "cyclo",
+   "file": "data/sprites/dmc/cyclo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Darcmon": {
+   "page": "penc",
+   "key": "darc",
+   "file": "data/sprites/penc/darc.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Dark Tyranomon": {
+   "page": "dmc",
+   "key": "darktyrano",
+   "file": "data/sprites/dmc/darktyrano.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Deltamon": {
+   "page": "dmc",
+   "key": "delta",
+   "file": "data/sprites/dmc/delta.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Devidramon": {
+   "page": "dmc",
+   "key": "devidra",
+   "file": "data/sprites/dmc/devidra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Devimon": {
+   "page": "dmc",
+   "key": "devi",
+   "file": "data/sprites/dmc/devi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Dobermon": {
+   "page": "penc",
+   "key": "dober",
+   "file": "data/sprites/penc/dober.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Dokugumon": {
+   "page": "penc",
+   "key": "dokugu",
+   "file": "data/sprites/penc/dokugu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Drimogemon": {
+   "page": "dmc",
+   "key": "drimoge",
+   "file": "data/sprites/dmc/drimoge.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ebidramon": {
+   "page": "penc",
+   "key": "ebidra",
+   "file": "data/sprites/penc/ebidra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Firamon": {
+   "page": "penc",
+   "key": "fira",
+   "file": "data/sprites/penc/fira.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Flymon": {
+   "page": "dmc",
+   "key": "fly",
+   "file": "data/sprites/dmc/fly.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Fugamon": {
+   "page": "penc",
+   "key": "fuga",
+   "file": "data/sprites/penc/fuga.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Galemon": {
+   "page": "penc",
+   "key": "gale",
+   "file": "data/sprites/penc/gale.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Garurumon": {
+   "page": "dmc",
+   "key": "garuru",
+   "file": "data/sprites/dmc/garuru.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Garurumon (Black)": {
+   "page": "penc",
+   "key": "garuru_b",
+   "file": "data/sprites/penc/garuru_b.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gawappamon": {
+   "page": "penc",
+   "key": "gawappa",
+   "file": "data/sprites/penc/gawappa.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gekomon": {
+   "page": "penc",
+   "key": "geko",
+   "file": "data/sprites/penc/geko.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gesomon": {
+   "page": "penc",
+   "key": "geso",
+   "file": "data/sprites/penc/geso.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ginkakumon": {
+   "page": "penc",
+   "key": "ginkaku",
+   "file": "data/sprites/penc/ginkaku.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Greymon": {
+   "page": "penc",
+   "key": "grey",
+   "file": "data/sprites/penc/grey.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gryzmon": {
+   "page": "penc",
+   "key": "gryz",
+   "file": "data/sprites/penc/gryz.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Guardromon": {
+   "page": "penc",
+   "key": "guardro",
+   "file": "data/sprites/penc/guardro.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gulus Gammamon": {
+   "page": "penc",
+   "key": "gulusgamma",
+   "file": "data/sprites/penc/gulusgamma.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Hakubamon": {
+   "page": "penc",
+   "key": "hakuba",
+   "file": "data/sprites/penc/hakuba.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Hanumon": {
+   "page": "penc",
+   "key": "hanu",
+   "file": "data/sprites/penc/hanu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Hi-Commandramon": {
+   "page": "penc",
+   "key": "hicommandra",
+   "file": "data/sprites/penc/hicommandra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Igamon": {
+   "page": "penc",
+   "key": "iga",
+   "file": "data/sprites/penc/iga.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ikkakumon": {
+   "page": "penc",
+   "key": "ikkaku",
+   "file": "data/sprites/penc/ikkaku.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Kabuterimon": {
+   "page": "dmc",
+   "key": "kabuteri",
+   "file": "data/sprites/dmc/kabuteri.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Kaus Gammamon": {
+   "page": "penc",
+   "key": "kausgamma",
+   "file": "data/sprites/penc/kausgamma.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Kinkakumon": {
+   "page": "penc",
+   "key": "kinkaku",
+   "file": "data/sprites/penc/kinkaku.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Kiwimon": {
+   "page": "penc",
+   "key": "kiwi",
+   "file": "data/sprites/penc/kiwi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Kokeshimon": {
+   "page": "penc",
+   "key": "kokeshi",
+   "file": "data/sprites/penc/kokeshi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Kuwagamon": {
+   "page": "dmc",
+   "key": "kuwaga",
+   "file": "data/sprites/dmc/kuwaga.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Lekismon": {
+   "page": "penc",
+   "key": "lekis",
+   "file": "data/sprites/penc/lekis.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Leomon": {
+   "page": "dmc",
+   "key": "leo",
+   "file": "data/sprites/dmc/leo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Lianpumon": {
+   "page": "penc",
+   "key": "lianpu",
+   "file": "data/sprites/penc/lianpu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Loogarmon": {
+   "page": "penc",
+   "key": "loogar",
+   "file": "data/sprites/penc/loogar.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Manekimon": {
+   "page": "penc",
+   "key": "maneki",
+   "file": "data/sprites/penc/maneki.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mechanorimon": {
+   "page": "penc",
+   "key": "mechanori",
+   "file": "data/sprites/penc/mechanori.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Meramon": {
+   "page": "dmc",
+   "key": "mera",
+   "file": "data/sprites/dmc/mera.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mojyamon": {
+   "page": "dmc",
+   "key": "mojya",
+   "file": "data/sprites/dmc/mojya.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Monochromon": {
+   "page": "dmc",
+   "key": "monochro",
+   "file": "data/sprites/dmc/monochro.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Musyamon": {
+   "page": "penc",
+   "key": "musya",
+   "file": "data/sprites/penc/musya.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Nanimon": {
+   "page": "dmc",
+   "key": "nani",
+   "file": "data/sprites/dmc/nani.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Numemon": {
+   "page": "dmc",
+   "key": "nume",
+   "file": "data/sprites/dmc/nume.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Octmon": {
+   "page": "penc",
+   "key": "oct",
+   "file": "data/sprites/penc/oct.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ogremon": {
+   "page": "dmc",
+   "key": "ogre",
+   "file": "data/sprites/dmc/ogre.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Peckmon": {
+   "page": "penc",
+   "key": "peck",
+   "file": "data/sprites/penc/peck.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Raremon": {
+   "page": "dmc",
+   "key": "rare",
+   "file": "data/sprites/dmc/rare.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Red Vegimon": {
+   "page": "penc",
+   "key": "redvegi",
+   "file": "data/sprites/penc/redvegi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Revolmon": {
+   "page": "penc",
+   "key": "revol",
+   "file": "data/sprites/penc/revol.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Rukamon": {
+   "page": "penc",
+   "key": "ruka",
+   "file": "data/sprites/penc/ruka.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Scumon": {
+   "page": "dmc",
+   "key": "scu",
+   "file": "data/sprites/dmc/scu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Seadramon": {
+   "page": "dmc",
+   "key": "seadra",
+   "file": "data/sprites/dmc/seadra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Shellmon": {
+   "page": "dmc",
+   "key": "shell",
+   "file": "data/sprites/dmc/shell.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Siesamon": {
+   "page": "penc",
+   "key": "siesa",
+   "file": "data/sprites/penc/siesa.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Starmon": {
+   "page": "penc",
+   "key": "star",
+   "file": "data/sprites/penc/star.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Symbare Angoramon": {
+   "page": "penc",
+   "key": "symbareangora",
+   "file": "data/sprites/penc/symbareangora.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tailmon": {
+   "page": "penc",
+   "key": "tail",
+   "file": "data/sprites/penc/tail.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tankmon": {
+   "page": "penc",
+   "key": "tank",
+   "file": "data/sprites/penc/tank.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tenkomon": {
+   "page": "penc",
+   "key": "tenko",
+   "file": "data/sprites/penc/tenko.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tesla Jellymon": {
+   "page": "penc",
+   "key": "teslajelly",
+   "file": "data/sprites/penc/teslajelly.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Thunderballmon": {
+   "page": "penc",
+   "key": "thunderball",
+   "file": "data/sprites/penc/thunderball.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Togemon": {
+   "page": "penc",
+   "key": "toge",
+   "file": "data/sprites/penc/toge.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tortamon": {
+   "page": "penc",
+   "key": "torta",
+   "file": "data/sprites/penc/torta.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Turuiemon": {
+   "page": "penc",
+   "key": "turuie",
+   "file": "data/sprites/penc/turuie.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tuskmon": {
+   "page": "dmc",
+   "key": "tusk",
+   "file": "data/sprites/dmc/tusk.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tylomon": {
+   "page": "penc",
+   "key": "tylo",
+   "file": "data/sprites/penc/tylo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tyranomon": {
+   "page": "dmc",
+   "key": "tyrano",
+   "file": "data/sprites/dmc/tyrano.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Unimon": {
+   "page": "dmc",
+   "key": "uni",
+   "file": "data/sprites/dmc/uni.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "V-dramon": {
+   "page": "penc",
+   "key": "vdra",
+   "file": "data/sprites/penc/vdra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Vegimon": {
+   "page": "dmc",
+   "key": "vegi",
+   "file": "data/sprites/dmc/vegi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Vipemon": {
+   "page": "penc",
+   "key": "vipe",
+   "file": "data/sprites/penc/vipe.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Wezen Gammamon": {
+   "page": "penc",
+   "key": "wezengamma",
+   "file": "data/sprites/penc/wezengamma.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Wizarmon": {
+   "page": "penc",
+   "key": "wizar",
+   "file": "data/sprites/penc/wizar.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Woodmon": {
+   "page": "penc",
+   "key": "wood",
+   "file": "data/sprites/penc/wood.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Xiquemon": {
+   "page": "penc",
+   "key": "xique",
+   "file": "data/sprites/penc/xique.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Yukidarumon": {
+   "page": "dmc",
+   "key": "yukidaru",
+   "file": "data/sprites/dmc/yukidaru.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Aegiochusmon": {
+   "page": "penc",
+   "key": "aegiochus",
+   "file": "data/sprites/penc/aegiochus.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Aero V-dramon": {
+   "page": "penc",
+   "key": "aerovdra",
+   "file": "data/sprites/penc/aerovdra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ambromon": {
+   "page": "penc",
+   "key": "ambro",
+   "file": "data/sprites/penc/ambro.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Andiramon (Deva)": {
+   "page": "penc",
+   "key": "andira_d",
+   "file": "data/sprites/penc/andira_d.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Andromon": {
+   "page": "dmc",
+   "key": "andro",
+   "file": "data/sprites/dmc/andro.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Angewomon": {
+   "page": "penc",
+   "key": "angewo",
+   "file": "data/sprites/penc/angewo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Anomalocarimon": {
+   "page": "penc",
+   "key": "anomalocari",
+   "file": "data/sprites/penc/anomalocari.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Asuramon": {
+   "page": "penc",
+   "key": "asura",
+   "file": "data/sprites/penc/asura.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Atlur Kabuterimon": {
+   "page": "penc",
+   "key": "atlurkabuteri",
+   "file": "data/sprites/penc/atlurkabuteri.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Big Mamemon": {
+   "page": "penc",
+   "key": "bigmame",
+   "file": "data/sprites/penc/bigmame.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Blossomon": {
+   "page": "penc",
+   "key": "blosso",
+   "file": "data/sprites/penc/blosso.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Canoweissmon": {
+   "page": "penc",
+   "key": "canoweiss",
+   "file": "data/sprites/penc/canoweiss.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Cargodramon": {
+   "page": "penc",
+   "key": "cargodra",
+   "file": "data/sprites/penc/cargodra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Cerberumon": {
+   "page": "penc",
+   "key": "cerberu",
+   "file": "data/sprites/penc/cerberu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Chimairamon": {
+   "page": "dmc",
+   "key": "chimaira",
+   "file": "data/sprites/dmc/chimaira.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Cho-Hakkaimon": {
+   "page": "penc",
+   "key": "chohakkai",
+   "file": "data/sprites/penc/chohakkai.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Crescemon": {
+   "page": "penc",
+   "key": "cresce",
+   "file": "data/sprites/penc/cresce.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Cyberdramon": {
+   "page": "penc",
+   "key": "cyberdra",
+   "file": "data/sprites/penc/cyberdra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Dagomon": {
+   "page": "penc",
+   "key": "dago",
+   "file": "data/sprites/penc/dago.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Darumamon": {
+   "page": "penc",
+   "key": "daruma",
+   "file": "data/sprites/penc/daruma.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Death Meramon": {
+   "page": "penc",
+   "key": "deathmera",
+   "file": "data/sprites/penc/deathmera.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Delumon": {
+   "page": "penc",
+   "key": "delu",
+   "file": "data/sprites/penc/delu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Digitamamon": {
+   "page": "dmc",
+   "key": "digitama",
+   "file": "data/sprites/dmc/digitama.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Enbarrmon": {
+   "page": "penc",
+   "key": "enbarr",
+   "file": "data/sprites/penc/enbarr.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Etemon": {
+   "page": "dmc",
+   "key": "ete",
+   "file": "data/sprites/dmc/ete.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ex-Tyranomon": {
+   "page": "dmc",
+   "key": "extyrano",
+   "file": "data/sprites/dmc/extyrano.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Fantomon": {
+   "page": "penc",
+   "key": "fanto",
+   "file": "data/sprites/penc/fanto.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Flaremon": {
+   "page": "penc",
+   "key": "flare",
+   "file": "data/sprites/penc/flare.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Garudamon": {
+   "page": "penc",
+   "key": "garuda",
+   "file": "data/sprites/penc/garuda.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gerbemon": {
+   "page": "penc",
+   "key": "gerbe",
+   "file": "data/sprites/penc/gerbe.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Giromon": {
+   "page": "dmc",
+   "key": "giro",
+   "file": "data/sprites/dmc/giro.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gokuwmon": {
+   "page": "penc",
+   "key": "gokuw",
+   "file": "data/sprites/penc/gokuw.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Grand Galemon": {
+   "page": "penc",
+   "key": "grandgale",
+   "file": "data/sprites/penc/grandgale.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Great Gryzmon": {
+   "page": "penc",
+   "key": "greatgryz",
+   "file": "data/sprites/penc/greatgryz.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Hangyomon": {
+   "page": "penc",
+   "key": "hangyo",
+   "file": "data/sprites/penc/hangyo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Holy Angemon": {
+   "page": "penc",
+   "key": "holyange",
+   "file": "data/sprites/penc/holyange.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Huankunmon": {
+   "page": "penc",
+   "key": "huankun",
+   "file": "data/sprites/penc/huankun.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Jyagamon": {
+   "page": "penc",
+   "key": "jyaga",
+   "file": "data/sprites/penc/jyaga.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Jyureimon": {
+   "page": "penc",
+   "key": "jyurei",
+   "file": "data/sprites/penc/jyurei.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Karakurumon": {
+   "page": "penc",
+   "key": "karakuru",
+   "file": "data/sprites/penc/karakuru.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Karatenmon": {
+   "page": "penc",
+   "key": "karaten",
+   "file": "data/sprites/penc/karaten.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Knightmon": {
+   "page": "penc",
+   "key": "knight",
+   "file": "data/sprites/penc/knight.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Lady Devimon": {
+   "page": "penc",
+   "key": "ladydevi",
+   "file": "data/sprites/penc/ladydevi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Lamiamon": {
+   "page": "penc",
+   "key": "lamia",
+   "file": "data/sprites/penc/lamia.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Lamortmon": {
+   "page": "penc",
+   "key": "lamort",
+   "file": "data/sprites/penc/lamort.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Lilimon": {
+   "page": "penc",
+   "key": "lili",
+   "file": "data/sprites/penc/lili.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Luminamon": {
+   "page": "penc",
+   "key": "lumina",
+   "file": "data/sprites/penc/lumina.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mamemon": {
+   "page": "dmc",
+   "key": "mame",
+   "file": "data/sprites/dmc/mame.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mammon": {
+   "page": "penc",
+   "key": "mam",
+   "file": "data/sprites/penc/mam.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Marin Bullmon": {
+   "page": "penc",
+   "key": "marinbull",
+   "file": "data/sprites/penc/marinbull.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Marin Devimon": {
+   "page": "penc",
+   "key": "marindevi",
+   "file": "data/sprites/penc/marindevi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Master Blimpmon": {
+   "page": "penc",
+   "key": "masterblimp",
+   "file": "data/sprites/penc/masterblimp.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mega Seadramon": {
+   "page": "penc",
+   "key": "megaseadra",
+   "file": "data/sprites/penc/megaseadra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Megadramon": {
+   "page": "dmc",
+   "key": "megadra",
+   "file": "data/sprites/dmc/megadra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Metal Greymon (Vaccine)": {
+   "page": "penc",
+   "key": "metalgrey_va",
+   "file": "data/sprites/penc/metalgrey_va.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Metal Greymon (Virus)": {
+   "page": "dmc",
+   "key": "metalgrey_vi",
+   "file": "data/sprites/dmc/metalgrey_vi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Metal Mamemon": {
+   "page": "dmc",
+   "key": "metalmame",
+   "file": "data/sprites/dmc/metalmame.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Metal Tyranomon": {
+   "page": "dmc",
+   "key": "metaltyrano",
+   "file": "data/sprites/dmc/metaltyrano.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Monzaemon": {
+   "page": "dmc",
+   "key": "monzae",
+   "file": "data/sprites/dmc/monzae.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Nanomon": {
+   "page": "dmc",
+   "key": "nano",
+   "file": "data/sprites/dmc/nano.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Oboromon": {
+   "page": "penc",
+   "key": "oboro",
+   "file": "data/sprites/penc/oboro.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Okuwamon": {
+   "page": "penc",
+   "key": "okuwa",
+   "file": "data/sprites/penc/okuwa.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Pandamon": {
+   "page": "penc",
+   "key": "panda",
+   "file": "data/sprites/penc/panda.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Panoptemon": {
+   "page": "penc",
+   "key": "panopte",
+   "file": "data/sprites/penc/panopte.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Piccolomon": {
+   "page": "dmc",
+   "key": "piccolo",
+   "file": "data/sprites/dmc/piccolo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Pumpmon": {
+   "page": "penc",
+   "key": "pump",
+   "file": "data/sprites/penc/pump.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Regulusmon": {
+   "page": "penc",
+   "key": "regulus",
+   "file": "data/sprites/penc/regulus.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Sagomon": {
+   "page": "penc",
+   "key": "sago",
+   "file": "data/sprites/penc/sago.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Sanzomon": {
+   "page": "penc",
+   "key": "sanzo",
+   "file": "data/sprites/penc/sanzo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Sekkamon": {
+   "page": "penc",
+   "key": "sekka",
+   "file": "data/sprites/penc/sekka.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Sharkmon": {
+   "page": "penc",
+   "key": "shark",
+   "file": "data/sprites/penc/shark.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Shishimamon": {
+   "page": "penc",
+   "key": "shishima",
+   "file": "data/sprites/penc/shishima.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Sirenmon": {
+   "page": "penc",
+   "key": "siren",
+   "file": "data/sprites/penc/siren.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Skull Greymon": {
+   "page": "dmc",
+   "key": "skullgrey",
+   "file": "data/sprites/dmc/skullgrey.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Skull Seadramon": {
+   "page": "penc",
+   "key": "skullseadra",
+   "file": "data/sprites/penc/skullseadra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Soloogarmon": {
+   "page": "penc",
+   "key": "soloogar",
+   "file": "data/sprites/penc/soloogar.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Thetismon": {
+   "page": "penc",
+   "key": "thetis",
+   "file": "data/sprites/penc/thetis.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tonosama Gekomon": {
+   "page": "penc",
+   "key": "tonosamageko",
+   "file": "data/sprites/penc/tonosamageko.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Triceramon": {
+   "page": "penc",
+   "key": "tricera",
+   "file": "data/sprites/penc/tricera.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Vademon": {
+   "page": "dmc",
+   "key": "vade",
+   "file": "data/sprites/dmc/vade.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Vamdemon": {
+   "page": "penc",
+   "key": "vamde",
+   "file": "data/sprites/penc/vamde.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Waru Monzaemon": {
+   "page": "penc",
+   "key": "warumonzae",
+   "file": "data/sprites/penc/warumonzae.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Were Garurumon": {
+   "page": "penc",
+   "key": "weregaruru",
+   "file": "data/sprites/penc/weregaruru.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Were Garurumon (Black)": {
+   "page": "penc",
+   "key": "weregaruru_b",
+   "file": "data/sprites/penc/weregaruru_b.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Whamon": {
+   "page": "dmc",
+   "key": "wha",
+   "file": "data/sprites/dmc/wha.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Xingtianmon": {
+   "page": "penc",
+   "key": "xingtian",
+   "file": "data/sprites/penc/xingtian.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Yatagaramon (2006)": {
+   "page": "penc",
+   "key": "yatagara_2006",
+   "file": "data/sprites/penc/yatagara_2006.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Zudomon": {
+   "page": "penc",
+   "key": "zudo",
+   "file": "data/sprites/penc/zudo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Amaterasumon": {
+   "page": "penc",
+   "key": "amaterasu",
+   "file": "data/sprites/penc/amaterasu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Amphimon": {
+   "page": "penc",
+   "key": "amphi",
+   "file": "data/sprites/penc/amphi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Anubimon": {
+   "page": "penc",
+   "key": "anubi",
+   "file": "data/sprites/penc/anubi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Apollomon": {
+   "page": "penc",
+   "key": "apollo",
+   "file": "data/sprites/penc/apollo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Arcturusmon": {
+   "page": "penc",
+   "key": "arcturus",
+   "file": "data/sprites/penc/arcturus.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ariemon": {
+   "page": "penc",
+   "key": "arie",
+   "file": "data/sprites/penc/arie.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Bacchusmon": {
+   "page": "penc",
+   "key": "bacchus",
+   "file": "data/sprites/penc/bacchus.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Bancho Leomon": {
+   "page": "dmc",
+   "key": "bancholeo",
+   "file": "data/sprites/dmc/bancholeo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Bancho Mamemon": {
+   "page": "dmc",
+   "key": "banchomame",
+   "file": "data/sprites/dmc/banchomame.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Blastmon": {
+   "page": "penc",
+   "key": "blast",
+   "file": "data/sprites/penc/blast.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Blitz Greymon": {
+   "page": "dmc",
+   "key": "blitzgrey",
+   "file": "data/sprites/dmc/blitzgrey.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Bloom Lordmon": {
+   "page": "dmc",
+   "key": "bloomlord",
+   "file": "data/sprites/dmc/bloomlord.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Boltmon": {
+   "page": "penc",
+   "key": "bolt",
+   "file": "data/sprites/penc/bolt.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Brigadramon": {
+   "page": "penc",
+   "key": "brigadra",
+   "file": "data/sprites/penc/brigadra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Callismon": {
+   "page": "penc",
+   "key": "callis",
+   "file": "data/sprites/penc/callis.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ceresmon": {
+   "page": "penc",
+   "key": "ceres",
+   "file": "data/sprites/penc/ceres.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Cres Garurumon": {
+   "page": "dmc",
+   "key": "cresgaruru",
+   "file": "data/sprites/dmc/cresgaruru.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Cthyllamon": {
+   "page": "penc",
+   "key": "cthylla",
+   "file": "data/sprites/penc/cthylla.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Darkdramon": {
+   "page": "dmc",
+   "key": "darkdra",
+   "file": "data/sprites/dmc/darkdra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Demon": {
+   "page": "penc",
+   "key": "de",
+   "file": "data/sprites/penc/de.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Dianamon": {
+   "page": "penc",
+   "key": "diana",
+   "file": "data/sprites/penc/diana.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Diarbbitmon": {
+   "page": "penc",
+   "key": "diarbbit",
+   "file": "data/sprites/penc/diarbbit.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Dijiangmon": {
+   "page": "penc",
+   "key": "dijiang",
+   "file": "data/sprites/penc/dijiang.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Dominimon": {
+   "page": "penc",
+   "key": "domini",
+   "file": "data/sprites/penc/domini.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Dullahamon": {
+   "page": "penc",
+   "key": "dullaha",
+   "file": "data/sprites/penc/dullaha.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ebemon": {
+   "page": "dmc",
+   "key": "ebe",
+   "file": "data/sprites/dmc/ebe.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "El Doradimon": {
+   "page": "penc",
+   "key": "eldoradi",
+   "file": "data/sprites/penc/eldoradi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Erlangmon": {
+   "page": "penc",
+   "key": "erlang",
+   "file": "data/sprites/penc/erlang.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Fenriloogamon": {
+   "page": "penc",
+   "key": "fenrilooga",
+   "file": "data/sprites/penc/fenrilooga.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gaioumon": {
+   "page": "dmc",
+   "key": "gaiou",
+   "file": "data/sprites/dmc/gaiou.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gankoomon": {
+   "page": "dmc",
+   "key": "gankoo",
+   "file": "data/sprites/dmc/gankoo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gokumon": {
+   "page": "dmc",
+   "key": "goku",
+   "file": "data/sprites/dmc/goku.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Gran Kuwagamon": {
+   "page": "penc",
+   "key": "grankuwaga",
+   "file": "data/sprites/penc/grankuwaga.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Griffomon": {
+   "page": "penc",
+   "key": "griffo",
+   "file": "data/sprites/penc/griffo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Herakle Kabuterimon": {
+   "page": "penc",
+   "key": "heraklekabuteri",
+   "file": "data/sprites/penc/heraklekabuteri.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Hi Andromon": {
+   "page": "dmc",
+   "key": "hiandro",
+   "file": "data/sprites/dmc/hiandro.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Holydramon": {
+   "page": "penc",
+   "key": "holydra",
+   "file": "data/sprites/penc/holydra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Hououmon": {
+   "page": "penc",
+   "key": "houou",
+   "file": "data/sprites/penc/houou.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Hydramon": {
+   "page": "penc",
+   "key": "hydra",
+   "file": "data/sprites/penc/hydra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Jougamon": {
+   "page": "penc",
+   "key": "jouga",
+   "file": "data/sprites/penc/jouga.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Jumbo Gamemon": {
+   "page": "penc",
+   "key": "jumbogame",
+   "file": "data/sprites/penc/jumbogame.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Junomon": {
+   "page": "penc",
+   "key": "juno",
+   "file": "data/sprites/penc/juno.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Jupitermon": {
+   "page": "penc",
+   "key": "jupiter",
+   "file": "data/sprites/penc/jupiter.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Kaguyamon": {
+   "page": "penc",
+   "key": "kaguya",
+   "file": "data/sprites/penc/kaguya.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "King Whamon": {
+   "page": "penc",
+   "key": "kingwha",
+   "file": "data/sprites/penc/kingwha.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Marin Angemon": {
+   "page": "penc",
+   "key": "marinange",
+   "file": "data/sprites/penc/marinange.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Marsmon": {
+   "page": "penc",
+   "key": "mars",
+   "file": "data/sprites/penc/mars.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mercurymon": {
+   "page": "penc",
+   "key": "mercury",
+   "file": "data/sprites/penc/mercury.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Metal Etemon": {
+   "page": "penc",
+   "key": "metalete",
+   "file": "data/sprites/penc/metalete.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Metal Garurumon": {
+   "page": "penc",
+   "key": "metalgaruru",
+   "file": "data/sprites/penc/metalgaruru.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Metal Seadramon": {
+   "page": "penc",
+   "key": "metalseadra",
+   "file": "data/sprites/penc/metalseadra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Minervamon": {
+   "page": "penc",
+   "key": "minerva",
+   "file": "data/sprites/penc/minerva.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mugendramon": {
+   "page": "dmc",
+   "key": "mugendra",
+   "file": "data/sprites/dmc/mugendra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Neptunemon": {
+   "page": "penc",
+   "key": "neptune",
+   "file": "data/sprites/penc/neptune.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Nezhamon": {
+   "page": "penc",
+   "key": "nezha",
+   "file": "data/sprites/penc/nezha.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Noble Pumpmon": {
+   "page": "penc",
+   "key": "noblepump",
+   "file": "data/sprites/penc/noblepump.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Piemon": {
+   "page": "penc",
+   "key": "pie",
+   "file": "data/sprites/penc/pie.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Pinochimon": {
+   "page": "penc",
+   "key": "pinochi",
+   "file": "data/sprites/penc/pinochi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Plesiomon": {
+   "page": "penc",
+   "key": "plesio",
+   "file": "data/sprites/penc/plesio.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Plutomon": {
+   "page": "penc",
+   "key": "pluto",
+   "file": "data/sprites/penc/pluto.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Pukumon": {
+   "page": "penc",
+   "key": "puku",
+   "file": "data/sprites/penc/puku.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Quantumon": {
+   "page": "penc",
+   "key": "quantu",
+   "file": "data/sprites/penc/quantu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Rafflesimon": {
+   "page": "penc",
+   "key": "rafflesi",
+   "file": "data/sprites/penc/rafflesi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ragnamon": {
+   "page": "penc",
+   "key": "ragna",
+   "file": "data/sprites/penc/ragna.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Raidenmon": {
+   "page": "dmc",
+   "key": "raiden",
+   "file": "data/sprites/dmc/raiden.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ravmon": {
+   "page": "penc",
+   "key": "rav",
+   "file": "data/sprites/penc/rav.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Rosemon": {
+   "page": "penc",
+   "key": "rose",
+   "file": "data/sprites/penc/rose.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ryugumon": {
+   "page": "penc",
+   "key": "ryugu",
+   "file": "data/sprites/penc/ryugu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Saber Leomon": {
+   "page": "penc",
+   "key": "saberleo",
+   "file": "data/sprites/penc/saberleo.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Seiten Gokuwmon": {
+   "page": "penc",
+   "key": "seitengokuw",
+   "file": "data/sprites/penc/seitengokuw.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Shagaramon": {
+   "page": "penc",
+   "key": "shagara",
+   "file": "data/sprites/penc/shagara.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Shin Monzaemon": {
+   "page": "dmc",
+   "key": "shinmonzae",
+   "file": "data/sprites/dmc/shinmonzae.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Siriusmon": {
+   "page": "penc",
+   "key": "sirius",
+   "file": "data/sprites/penc/sirius.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Skull Mammon": {
+   "page": "dmc",
+   "key": "skullmam",
+   "file": "data/sprites/dmc/skullmam.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Takutoumon": {
+   "page": "penc",
+   "key": "takutou",
+   "file": "data/sprites/penc/takutou.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Taotiemon": {
+   "page": "penc",
+   "key": "taotie",
+   "file": "data/sprites/penc/taotie.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Taowumon": {
+   "page": "penc",
+   "key": "taowu",
+   "file": "data/sprites/penc/taowu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tengumon": {
+   "page": "penc",
+   "key": "tengu",
+   "file": "data/sprites/penc/tengu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Titamon": {
+   "page": "penc",
+   "key": "tita",
+   "file": "data/sprites/penc/tita.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ulforce V-dramon": {
+   "page": "penc",
+   "key": "ulforcevdra",
+   "file": "data/sprites/penc/ulforcevdra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Venom Vamdemon": {
+   "page": "penc",
+   "key": "venomvamde",
+   "file": "data/sprites/penc/venomvamde.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Venusmon": {
+   "page": "penc",
+   "key": "venus",
+   "file": "data/sprites/penc/venus.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Vikemon": {
+   "page": "penc",
+   "key": "vike",
+   "file": "data/sprites/penc/vike.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Vulcanusmon": {
+   "page": "penc",
+   "key": "vulcanus",
+   "file": "data/sprites/penc/vulcanus.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "War Greymon": {
+   "page": "penc",
+   "key": "wargrey",
+   "file": "data/sprites/penc/wargrey.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Xiangpengmon": {
+   "page": "penc",
+   "key": "xiangpeng",
+   "file": "data/sprites/penc/xiangpeng.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Yihumon": {
+   "page": "penc",
+   "key": "yihu",
+   "file": "data/sprites/penc/yihu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Yukinamon": {
+   "page": "penc",
+   "key": "yukina",
+   "file": "data/sprites/penc/yukina.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Zanbamon": {
+   "page": "penc",
+   "key": "zanba",
+   "file": "data/sprites/penc/zanba.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Zeke Greymon": {
+   "page": "penc",
+   "key": "zekegrey",
+   "file": "data/sprites/penc/zekegrey.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Zephagamon": {
+   "page": "penc",
+   "key": "zephaga",
+   "file": "data/sprites/penc/zephaga.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Aegisdramon": {
+   "page": "penc",
+   "key": "aegisdra",
+   "file": "data/sprites/penc/aegisdra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Apollomon Whispered": {
+   "page": "penc",
+   "key": "apollo_w",
+   "file": "data/sprites/penc/apollo_w.bin",
+   "frames": 2,
+   "bytes": 4096,
+   "note": "second frame derived from the first: humulos ships one frame; the 2 px lift is measured from Apollomon's own animation",
+   "derived": true
+  },
+  "Bacchusmon: Drunk Mode": {
+   "page": "penc",
+   "key": "bacchus_d",
+   "file": "data/sprites/penc/bacchus_d.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Cerberumon: Werewolf Mode": {
+   "page": "penc",
+   "key": "cerberu_w",
+   "file": "data/sprites/penc/cerberu_w.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ceresmon: Medium": {
+   "page": "penc",
+   "key": "ceres_m",
+   "file": "data/sprites/penc/ceres_m.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Cernumon": {
+   "page": "penc",
+   "key": "cernu",
+   "file": "data/sprites/penc/cernu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Chaosdramon": {
+   "page": "dmc",
+   "key": "chaosdra",
+   "file": "data/sprites/dmc/chaosdra.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Chaosmon": {
+   "page": "dmc",
+   "key": "chaos",
+   "file": "data/sprites/dmc/chaos.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Enmamon": {
+   "page": "penc",
+   "key": "enma",
+   "file": "data/sprites/penc/enma.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Erlangmon: Blast Mode": {
+   "page": "penc",
+   "key": "erlang_b",
+   "file": "data/sprites/penc/erlang_b.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Grace Novamon": {
+   "page": "penc",
+   "key": "gracenova",
+   "file": "data/sprites/penc/gracenova.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Junomon: Hysteric Mode": {
+   "page": "penc",
+   "key": "juno_h",
+   "file": "data/sprites/penc/juno_h.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Jupitermon: Wrath Mode": {
+   "page": "penc",
+   "key": "jupiter_w",
+   "file": "data/sprites/penc/jupiter_w.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mastemon": {
+   "page": "penc",
+   "key": "maste",
+   "file": "data/sprites/penc/maste.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mervamon": {
+   "page": "penc",
+   "key": "merva",
+   "file": "data/sprites/penc/merva.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Millenniumon": {
+   "page": "dmc",
+   "key": "millenniu",
+   "file": "data/sprites/dmc/millenniu.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Mitamamon": {
+   "page": "penc",
+   "key": "mitama",
+   "file": "data/sprites/penc/mitama.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Nezhamon: Crimson Mode": {
+   "page": "penc",
+   "key": "nezha_c",
+   "file": "data/sprites/penc/nezha_c.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Omegamon": {
+   "page": "penc",
+   "key": "omega",
+   "file": "data/sprites/penc/omega.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Omegamon Alter-S": {
+   "page": "dmc",
+   "key": "omega_a",
+   "file": "data/sprites/dmc/omega_a.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Proximamon": {
+   "page": "penc",
+   "key": "proxima",
+   "file": "data/sprites/penc/proxima.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Ravmon: Burst Mode": {
+   "page": "penc",
+   "key": "rav_b",
+   "file": "data/sprites/penc/rav_b.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Shakamon": {
+   "page": "penc",
+   "key": "shaka",
+   "file": "data/sprites/penc/shaka.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Takutoumon: Wrath Mode": {
+   "page": "penc",
+   "key": "takutou_w",
+   "file": "data/sprites/penc/takutou_w.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Titamon + Skull Baluchimon": {
+   "page": "penc",
+   "key": "titaskullbaluchi",
+   "file": "data/sprites/penc/titaskullbaluchi.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Tlalocmon": {
+   "page": "penc",
+   "key": "tlaloc",
+   "file": "data/sprites/penc/tlaloc.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Voltobautamon": {
+   "page": "penc",
+   "key": "voltobauta",
+   "file": "data/sprites/penc/voltobauta.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
+  "Zombie Plutomon": {
+   "page": "penc",
+   "key": "zombiepluto",
+   "file": "data/sprites/penc/zombiepluto.bin",
+   "frames": 2,
+   "bytes": 4096
+  }
+ }
+}

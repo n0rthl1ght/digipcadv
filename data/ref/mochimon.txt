@@ -1,0 +1,28 @@
+Mochimon
+Baby II | Free
+power 2
+
+-- evolves to --
+> Tentomon
+  PEN:
+    condition hearts 1+, effort hearts
+    2
+    condition hearts 1+, effort hearts
+    3+
+> Gottsumon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-1
+> Otamamon
+  PEN:
+    condition hearts 0
+> Angoramon
+  PEN:
+    condition hearts 1+, effort hearts
+    3+
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

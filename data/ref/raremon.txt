@@ -1,0 +1,15 @@
+Raremon
+Adult | Virus
+power 40
+
+-- evolves to --
+> Ex-Tyranomon
+  DMC:
+    battles 15+, win ratio roll, 80%+
+    win
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

@@ -1,0 +1,25 @@
+Blossomon
+Perfect | Data
+power 92
+
+-- evolves to --
+> Rafflesimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Ulforce V-dramon
+  PEN:
+    jogress with Vaccine Stage V
+> Griffomon
+  PEN:
+    jogress with Data Stage V
+> Hydramon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

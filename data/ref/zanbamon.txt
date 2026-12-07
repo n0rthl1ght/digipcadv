@@ -1,0 +1,14 @@
+Zanbamon
+Ultimate | Virus
+power 140
+
+-- evolves to --
+> Enmamon
+  PEN:
+    online battles 20+
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

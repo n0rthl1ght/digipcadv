@@ -1,0 +1,12 @@
+Shin Monzaemon
+Ultimate | Vaccine
+power 170
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+dmc-v1, humulos-dmc

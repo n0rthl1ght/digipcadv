@@ -1,0 +1,31 @@
+Tentomon
+Child | Vaccine
+power 20
+
+-- evolves to --
+> Kabuterimon
+  PEN:
+    condition hearts 1+, effort hearts
+    4
+> Tailmon
+  PEN:
+    condition hearts 1+, effort hearts
+    2-3
+> Tortamon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-1
+> Kuwagamon
+  PEN:
+    condition hearts 0, effort hearts
+    3+
+> Gekomon
+  PEN:
+    condition hearts 0, effort hearts
+    0-2
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

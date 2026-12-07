@@ -1,0 +1,30 @@
+Sagomon
+Perfect | Virus
+power 84
+
+-- evolves to --
+> Takutoumon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Xiangpengmon
+  PEN:
+    jogress with Vaccine Stage V
+> Shagaramon
+  PEN:
+    jogress with Data or Virus Stage V
+> Seiten Gokuwmon
+  PEN:
+    jogress with Cho-Hakkaimon from
+    the
+    Saiyu Warriors Pendulum Color
+    jogress with Gokuwmon from the
+    Saiyu
+    Warriors Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

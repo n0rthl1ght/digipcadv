@@ -1,0 +1,33 @@
+Hagurumon
+Child | Virus
+power 18
+
+-- evolves to --
+> Guardromon
+  PEN:
+    condition hearts 1+, effort hearts
+    4
+> Tankmon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-3
+> Greymon
+  PEN:
+    condition hearts 0, effort hearts
+    3+
+> Mechanorimon
+  PEN:
+    condition hearts 0, effort hearts
+    1-2
+    condition hearts 0, effort hearts
+    0
+> Hi-Commandramon
+  PEN:
+    condition hearts 0, effort hearts
+    0
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

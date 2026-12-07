@@ -1,0 +1,6820 @@
+{
+ "page": "dmc",
+ "label": "Digital Monster Color",
+ "source": "https://humulos.com/digimon/dmc/",
+ "device": "15",
+ "roster": [
+  {
+   "key": "bota",
+   "device": "15",
+   "version": "",
+   "name": "Botamon",
+   "stageRoman": "I",
+   "level": "I",
+   "attribute": "Free",
+   "number": "01-00",
+   "release": "Ver.1",
+   "power": null
+  },
+  {
+   "key": "koro",
+   "device": "15",
+   "version": "",
+   "name": "Koromon",
+   "stageRoman": "II",
+   "level": "II",
+   "attribute": "Free",
+   "number": "01-01",
+   "release": "Ver.1",
+   "power": null
+  },
+  {
+   "key": "agu",
+   "device": "15",
+   "version": "",
+   "name": "Agumon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Vaccine",
+   "number": "01-02",
+   "release": "Ver.1",
+   "power": 30
+  },
+  {
+   "key": "beta",
+   "device": "15",
+   "version": "",
+   "name": "Betamon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Virus",
+   "number": "01-03",
+   "release": "Ver.1",
+   "power": 25
+  },
+  {
+   "key": "grey",
+   "device": "15",
+   "version": "",
+   "name": "Greymon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "01-04",
+   "release": "Ver.1",
+   "power": 50
+  },
+  {
+   "key": "tyrano",
+   "device": "15",
+   "version": "",
+   "name": "Tyranomon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "01-05",
+   "release": "Ver.1",
+   "power": 45
+  },
+  {
+   "key": "devi",
+   "device": "15",
+   "version": "",
+   "name": "Devimon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "01-06",
+   "release": "Ver.1",
+   "power": 50
+  },
+  {
+   "key": "mera",
+   "device": "15",
+   "version": "",
+   "name": "Meramon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "01-07",
+   "release": "Ver.1",
+   "power": 45
+  },
+  {
+   "key": "airdra",
+   "device": "15",
+   "version": "",
+   "name": "Airdramon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "01-08",
+   "release": "Ver.1",
+   "power": 50
+  },
+  {
+   "key": "seadra",
+   "device": "15",
+   "version": "",
+   "name": "Seadramon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "01-09",
+   "release": "Ver.1",
+   "power": 45
+  },
+  {
+   "key": "nume",
+   "device": "15",
+   "version": "",
+   "name": "Numemon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "01-10",
+   "release": "Ver.1",
+   "power": 40
+  },
+  {
+   "key": "metalgrey_vi",
+   "device": "15",
+   "version": "",
+   "name": "Metal Greymon (Virus)",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "01-11",
+   "release": "Ver.1",
+   "power": 100
+  },
+  {
+   "key": "mame",
+   "device": "15",
+   "version": "",
+   "name": "Mamemon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Data",
+   "number": "01-12",
+   "release": "Ver.1",
+   "power": 85
+  },
+  {
+   "key": "monzae",
+   "device": "15",
+   "version": "",
+   "name": "Monzaemon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Vaccine",
+   "number": "01-13",
+   "release": "Ver.1",
+   "power": 100
+  },
+  {
+   "key": "blitzgrey",
+   "device": "15",
+   "version": "",
+   "name": "Blitz Greymon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "01-14",
+   "release": "Ver.1",
+   "power": 170
+  },
+  {
+   "key": "banchomame",
+   "device": "15",
+   "version": "",
+   "name": "Bancho Mamemon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Data",
+   "number": "01-15",
+   "release": "Ver.1",
+   "power": 150
+  },
+  {
+   "key": "shinmonzae",
+   "device": "15",
+   "version": "",
+   "name": "Shin Monzaemon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Vaccine",
+   "number": "01-16",
+   "release": "Ver.1",
+   "power": 170
+  },
+  {
+   "key": "puni",
+   "device": "15",
+   "version": "",
+   "name": "Punimon",
+   "stageRoman": "I",
+   "level": "I",
+   "attribute": "Free",
+   "number": "02-00",
+   "release": "Ver.2",
+   "power": null
+  },
+  {
+   "key": "tuno",
+   "device": "15",
+   "version": "",
+   "name": "Tsunomon",
+   "stageRoman": "II",
+   "level": "II",
+   "attribute": "Free",
+   "number": "02-01",
+   "release": "Ver.2",
+   "power": null
+  },
+  {
+   "key": "gabu",
+   "device": "15",
+   "version": "",
+   "name": "Gabumon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Data",
+   "number": "02-02",
+   "release": "Ver.2",
+   "power": 30
+  },
+  {
+   "key": "elec",
+   "device": "15",
+   "version": "",
+   "name": "Elecmon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Data",
+   "number": "02-03",
+   "release": "Ver.2",
+   "power": 25
+  },
+  {
+   "key": "kabuteri",
+   "device": "15",
+   "version": "",
+   "name": "Kabuterimon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "02-04",
+   "release": "Ver.2",
+   "power": 50
+  },
+  {
+   "key": "garuru",
+   "device": "15",
+   "version": "",
+   "name": "Garurumon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "02-05",
+   "release": "Ver.2",
+   "power": 45
+  },
+  {
+   "key": "ange",
+   "device": "15",
+   "version": "",
+   "name": "Angemon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "02-06",
+   "release": "Ver.2",
+   "power": 50
+  },
+  {
+   "key": "yukidaru",
+   "device": "15",
+   "version": "",
+   "name": "Yukidarumon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "02-07",
+   "release": "Ver.2",
+   "power": 45
+  },
+  {
+   "key": "birdra",
+   "device": "15",
+   "version": "",
+   "name": "Birdramon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "02-08",
+   "release": "Ver.2",
+   "power": 50
+  },
+  {
+   "key": "wha",
+   "device": "15",
+   "version": "",
+   "name": "Whamon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "02-09",
+   "release": "Ver.2",
+   "power": 45
+  },
+  {
+   "key": "vegi",
+   "device": "15",
+   "version": "",
+   "name": "Vegimon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "02-10",
+   "release": "Ver.2",
+   "power": 40
+  },
+  {
+   "key": "skullgrey",
+   "device": "15",
+   "version": "",
+   "name": "Skull Greymon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "02-11",
+   "release": "Ver.2",
+   "power": 100
+  },
+  {
+   "key": "metalmame",
+   "device": "15",
+   "version": "",
+   "name": "Metal Mamemon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Data",
+   "number": "02-12",
+   "release": "Ver.2",
+   "power": 85
+  },
+  {
+   "key": "vade",
+   "device": "15",
+   "version": "",
+   "name": "Vademon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "02-13",
+   "release": "Ver.2",
+   "power": 100
+  },
+  {
+   "key": "skullmam",
+   "device": "15",
+   "version": "",
+   "name": "Skull Mammon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Vaccine",
+   "number": "02-14",
+   "release": "Ver.2",
+   "power": 170
+  },
+  {
+   "key": "cresgaruru",
+   "device": "15",
+   "version": "",
+   "name": "Cres Garurumon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Data",
+   "number": "02-15",
+   "release": "Ver.2",
+   "power": 150
+  },
+  {
+   "key": "ebe",
+   "device": "15",
+   "version": "",
+   "name": "Ebemon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "02-16",
+   "release": "Ver.2",
+   "power": 170
+  },
+  {
+   "key": "poyo",
+   "device": "15",
+   "version": "",
+   "name": "Poyomon",
+   "stageRoman": "I",
+   "level": "I",
+   "attribute": "Free",
+   "number": "03-00",
+   "release": "Ver.3",
+   "power": null
+  },
+  {
+   "key": "toko",
+   "device": "15",
+   "version": "",
+   "name": "Tokomon",
+   "stageRoman": "II",
+   "level": "II",
+   "attribute": "Free",
+   "number": "03-01",
+   "release": "Ver.3",
+   "power": null
+  },
+  {
+   "key": "pata",
+   "device": "15",
+   "version": "",
+   "name": "Patamon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Data",
+   "number": "03-02",
+   "release": "Ver.3",
+   "power": 30
+  },
+  {
+   "key": "kune",
+   "device": "15",
+   "version": "",
+   "name": "Kunemon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Virus",
+   "number": "03-03",
+   "release": "Ver.3",
+   "power": 25
+  },
+  {
+   "key": "uni",
+   "device": "15",
+   "version": "",
+   "name": "Unimon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "03-04",
+   "release": "Ver.3",
+   "power": 50
+  },
+  {
+   "key": "cental",
+   "device": "15",
+   "version": "",
+   "name": "Centaurmon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "03-05",
+   "release": "Ver.3",
+   "power": 45
+  },
+  {
+   "key": "ogre",
+   "device": "15",
+   "version": "",
+   "name": "Ogremon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "03-06",
+   "release": "Ver.3",
+   "power": 50
+  },
+  {
+   "key": "bake",
+   "device": "15",
+   "version": "",
+   "name": "Bakemon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "03-07",
+   "release": "Ver.3",
+   "power": 45
+  },
+  {
+   "key": "shell",
+   "device": "15",
+   "version": "",
+   "name": "Shellmon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "03-08",
+   "release": "Ver.3",
+   "power": 50
+  },
+  {
+   "key": "drimoge",
+   "device": "15",
+   "version": "",
+   "name": "Drimogemon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "03-09",
+   "release": "Ver.3",
+   "power": 45
+  },
+  {
+   "key": "scu",
+   "device": "15",
+   "version": "",
+   "name": "Scumon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "03-10",
+   "release": "Ver.3",
+   "power": 40
+  },
+  {
+   "key": "andro",
+   "device": "15",
+   "version": "",
+   "name": "Andromon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Vaccine",
+   "number": "03-11",
+   "release": "Ver.3",
+   "power": 100
+  },
+  {
+   "key": "giro",
+   "device": "15",
+   "version": "",
+   "name": "Giromon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Vaccine",
+   "number": "03-12",
+   "release": "Ver.3",
+   "power": 85
+  },
+  {
+   "key": "ete",
+   "device": "15",
+   "version": "",
+   "name": "Etemon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "03-13",
+   "release": "Ver.3",
+   "power": 100
+  },
+  {
+   "key": "chimaira",
+   "device": "15",
+   "version": "",
+   "name": "Chimairamon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Data",
+   "number": "03-14",
+   "release": "Ver.3",
+   "power": 100
+  },
+  {
+   "key": "hiandro",
+   "device": "15",
+   "version": "",
+   "name": "Hi Andromon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Vaccine",
+   "number": "03-15",
+   "release": "Ver.3",
+   "power": 150
+  },
+  {
+   "key": "goku",
+   "device": "15",
+   "version": "",
+   "name": "Gokumon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "03-16",
+   "release": "Ver.3",
+   "power": 170
+  },
+  {
+   "key": "bancholeo",
+   "device": "15",
+   "version": "",
+   "name": "Bancho Leomon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Vaccine",
+   "number": "03-17",
+   "release": "Ver.3",
+   "power": 180
+  },
+  {
+   "key": "yura",
+   "device": "15",
+   "version": "",
+   "name": "Yuramon",
+   "stageRoman": "I",
+   "level": "I",
+   "attribute": "Free",
+   "number": "04-00",
+   "release": "Ver.4",
+   "power": null
+  },
+  {
+   "key": "tane",
+   "device": "15",
+   "version": "",
+   "name": "Tanemon",
+   "stageRoman": "II",
+   "level": "II",
+   "attribute": "Free",
+   "number": "04-01",
+   "release": "Ver.4",
+   "power": null
+  },
+  {
+   "key": "piyo",
+   "device": "15",
+   "version": "",
+   "name": "Piyomon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Vaccine",
+   "number": "04-02",
+   "release": "Ver.4",
+   "power": 30
+  },
+  {
+   "key": "pal",
+   "device": "15",
+   "version": "",
+   "name": "Palmon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Data",
+   "number": "04-03",
+   "release": "Ver.4",
+   "power": 25
+  },
+  {
+   "key": "monochro",
+   "device": "15",
+   "version": "",
+   "name": "Monochromon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "04-04",
+   "release": "Ver.4",
+   "power": 50
+  },
+  {
+   "key": "cockatri",
+   "device": "15",
+   "version": "",
+   "name": "Cockatrimon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "04-05",
+   "release": "Ver.4",
+   "power": 45
+  },
+  {
+   "key": "leo",
+   "device": "15",
+   "version": "",
+   "name": "Leomon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "04-06",
+   "release": "Ver.4",
+   "power": 50
+  },
+  {
+   "key": "kuwaga",
+   "device": "15",
+   "version": "",
+   "name": "Kuwagamon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "04-07",
+   "release": "Ver.4",
+   "power": 45
+  },
+  {
+   "key": "coela",
+   "device": "15",
+   "version": "",
+   "name": "Coelamon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "04-08",
+   "release": "Ver.4",
+   "power": 50
+  },
+  {
+   "key": "mojya",
+   "device": "15",
+   "version": "",
+   "name": "Mojyamon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "04-09",
+   "release": "Ver.4",
+   "power": 45
+  },
+  {
+   "key": "nani",
+   "device": "15",
+   "version": "",
+   "name": "Nanimon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "04-10",
+   "release": "Ver.4",
+   "power": 40
+  },
+  {
+   "key": "megadra",
+   "device": "15",
+   "version": "",
+   "name": "Megadramon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "04-11",
+   "release": "Ver.4",
+   "power": 100
+  },
+  {
+   "key": "piccolo",
+   "device": "15",
+   "version": "",
+   "name": "Piccolomon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Data",
+   "number": "04-12",
+   "release": "Ver.4",
+   "power": 85
+  },
+  {
+   "key": "digitama",
+   "device": "15",
+   "version": "",
+   "name": "Digitamamon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Data",
+   "number": "04-13",
+   "release": "Ver.4",
+   "power": 100
+  },
+  {
+   "key": "darkdra",
+   "device": "15",
+   "version": "",
+   "name": "Darkdramon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "04-14",
+   "release": "Ver.4",
+   "power": 170
+  },
+  {
+   "key": "bloomlord",
+   "device": "15",
+   "version": "",
+   "name": "Bloom Lordmon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Vaccine",
+   "number": "04-15",
+   "release": "Ver.4",
+   "power": 150
+  },
+  {
+   "key": "gankoo",
+   "device": "15",
+   "version": "",
+   "name": "Gankoomon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Data",
+   "number": "04-16",
+   "release": "Ver.4",
+   "power": 170
+  },
+  {
+   "key": "zuru",
+   "device": "15",
+   "version": "",
+   "name": "Zurumon",
+   "stageRoman": "I",
+   "level": "I",
+   "attribute": "Free",
+   "number": "05-00",
+   "release": "Ver.5",
+   "power": null
+  },
+  {
+   "key": "pagu",
+   "device": "15",
+   "version": "",
+   "name": "Pagumon",
+   "stageRoman": "II",
+   "level": "II",
+   "attribute": "Free",
+   "number": "05-01",
+   "release": "Ver.5",
+   "power": null
+  },
+  {
+   "key": "gazi",
+   "device": "15",
+   "version": "",
+   "name": "Gazimon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Virus",
+   "number": "05-02",
+   "release": "Ver.5",
+   "power": 30
+  },
+  {
+   "key": "giza",
+   "device": "15",
+   "version": "",
+   "name": "Gizamon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Virus",
+   "number": "05-03",
+   "release": "Ver.5",
+   "power": 25
+  },
+  {
+   "key": "darktyrano",
+   "device": "15",
+   "version": "",
+   "name": "Dark Tyranomon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-04",
+   "release": "Ver.5",
+   "power": 50
+  },
+  {
+   "key": "cyclo",
+   "device": "15",
+   "version": "",
+   "name": "Cyclomon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-05",
+   "release": "Ver.5",
+   "power": 45
+  },
+  {
+   "key": "devidra",
+   "device": "15",
+   "version": "",
+   "name": "Devidramon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-06",
+   "release": "Ver.5",
+   "power": 50
+  },
+  {
+   "key": "tusk",
+   "device": "15",
+   "version": "",
+   "name": "Tuskmon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-07",
+   "release": "Ver.5",
+   "power": 45
+  },
+  {
+   "key": "fly",
+   "device": "15",
+   "version": "",
+   "name": "Flymon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-08",
+   "release": "Ver.5",
+   "power": 50
+  },
+  {
+   "key": "delta",
+   "device": "15",
+   "version": "",
+   "name": "Deltamon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-09",
+   "release": "Ver.5",
+   "power": 45
+  },
+  {
+   "key": "rare",
+   "device": "15",
+   "version": "",
+   "name": "Raremon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-10",
+   "release": "Ver.5",
+   "power": 40
+  },
+  {
+   "key": "metaltyrano",
+   "device": "15",
+   "version": "",
+   "name": "Metal Tyranomon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "05-11",
+   "release": "Ver.5",
+   "power": 100
+  },
+  {
+   "key": "nano",
+   "device": "15",
+   "version": "",
+   "name": "Nanomon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "05-12",
+   "release": "Ver.5",
+   "power": 85
+  },
+  {
+   "key": "extyrano",
+   "device": "15",
+   "version": "",
+   "name": "Ex-Tyranomon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Vaccine",
+   "number": "05-13",
+   "release": "Ver.5",
+   "power": 100
+  },
+  {
+   "key": "mugendra",
+   "device": "15",
+   "version": "",
+   "name": "Mugendramon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "05-14",
+   "release": "Ver.5",
+   "power": 170
+  },
+  {
+   "key": "raiden",
+   "device": "15",
+   "version": "",
+   "name": "Raidenmon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "05-15",
+   "release": "Ver.5",
+   "power": 150
+  },
+  {
+   "key": "gaiou",
+   "device": "15",
+   "version": "",
+   "name": "Gaioumon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "05-16",
+   "release": "Ver.5",
+   "power": 180
+  },
+  {
+   "key": "omega_a",
+   "device": "15",
+   "version": "",
+   "name": "Omegamon Alter-S",
+   "stageRoman": "VI+",
+   "level": "VI+",
+   "attribute": "Virus",
+   "number": "17-17",
+   "release": "Ver.1 | Ver.2",
+   "power": 200
+  },
+  {
+   "key": "chaosdra",
+   "device": "15",
+   "version": "",
+   "name": "Chaosdramon",
+   "stageRoman": "VI+",
+   "level": "VI+",
+   "attribute": "Virus",
+   "number": "17-18",
+   "release": "Ver.4 | Ver.5",
+   "power": 200
+  },
+  {
+   "key": "chaos",
+   "device": "15",
+   "version": "",
+   "name": "Chaosmon",
+   "stageRoman": "VI+",
+   "level": "VI+",
+   "attribute": "Vaccine",
+   "number": "18-18",
+   "release": "Ver.3 | Ver.4",
+   "power": 200
+  },
+  {
+   "key": "millenniu",
+   "device": "15",
+   "version": "",
+   "name": "Millenniumon",
+   "stageRoman": "VI+",
+   "level": "VI+",
+   "attribute": "Virus",
+   "number": "19-17",
+   "release": "Ver.3 | Ver.5",
+   "power": 200
+  }
+ ],
+ "rosterSource": "https://humulos.com/digimon/dmc/list/",
+ "digitamas": {
+  "c1": "Ver.1 Digitama",
+  "c2": "Ver.2 Digitama",
+  "c3": "Ver.3 Digitama",
+  "c4": "Ver.4 Digitama",
+  "c5": "Ver.5 Digitama"
+ },
+ "digitamaGifs": {
+  "c1": "https://humulos.com/digimon/images/dot/dmc/digitama_c1.gif",
+  "c2": "https://humulos.com/digimon/images/dot/dmc/digitama_c2.gif",
+  "c3": "https://humulos.com/digimon/images/dot/dmc/digitama_c3.gif",
+  "c4": "https://humulos.com/digimon/images/dot/dmc/digitama_c4.gif",
+  "c5": "https://humulos.com/digimon/images/dot/dmc/digitama_c5.gif"
+ },
+ "species": [
+  {
+   "key": "bota",
+   "device": "15",
+   "version": "",
+   "name": "Botamon",
+   "stageRoman": "I",
+   "level": "I",
+   "attribute": "Free",
+   "number": "01-00",
+   "release": "Ver.1",
+   "power": null,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/bota.gif",
+    "https://humulos.com/digimon/images/dot/dmc/bota.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage I (Baby I)",
+    "attribute": "Free",
+    "stats": {
+     "minWeight": "5",
+     "healDoses": "0",
+     "hungerLoss": "3 Minutes",
+     "strengthLoss": "3 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Koromon",
+      "options": [
+       "No requirements"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Koromon",
+      "options": [
+       "No requirements"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "koro",
+   "device": "15",
+   "version": "",
+   "name": "Koromon",
+   "stageRoman": "II",
+   "level": "II",
+   "attribute": "Free",
+   "number": "01-01",
+   "release": "Ver.1",
+   "power": null,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/koro.gif",
+    "https://humulos.com/digimon/images/dot/dmc/koro.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage II (Baby II)",
+    "attribute": "Free",
+    "stats": {
+     "minWeight": "10",
+     "sleepTime": "8:00 PM",
+     "healDoses": "1",
+     "hungerLoss": "30 Minutes",
+     "strengthLoss": "30 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Agumon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Betamon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Botamon",
+      "options": [
+       "No requirements"
+      ]
+     },
+     {
+      "to": "Agumon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Betamon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "agu",
+   "device": "15",
+   "version": "",
+   "name": "Agumon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Vaccine",
+   "number": "01-02",
+   "release": "Ver.1",
+   "power": 30,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/agu.gif",
+    "https://humulos.com/digimon/images/dot/dmc/agu.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage III (Child)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "30",
+     "minWeight": "20",
+     "sleepTime": "8:00 PM",
+     "healDoses": "2",
+     "dp": "20",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Greymon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Tyranomon",
+      "options": [
+       "4+ Care Mistakes, 5-15 Training, 3+ Overfeed, 4-5 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Devimon",
+      "options": [
+       "0-3 Care Mistakes, 0-31 Training"
+      ]
+     },
+     {
+      "to": "Meramon",
+      "options": [
+       "4+ Care Mistakes, 16+ Training, 3+ Overfeed, 6+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Numemon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-2 Overfeed",
+       "4+ Care Mistakes, 5-15 Training, 3+ Overfeed, 0-3 Sleep Disturbances",
+       "4+ Care Mistakes, 5-15 Training, 3+ Overfeed, 6+ Sleep Disturbances",
+       "4+ Care Mistakes, 16+ Training, 3+ Overfeed, 0-5 Sleep Disturbances"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Koromon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Greymon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Tyranomon",
+      "options": [
+       "4+ Care Mistakes, 5-15 Training, 3+ Overfeed, 4-5 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Devimon",
+      "options": [
+       "0-3 Care Mistakes, 0-31 Training"
+      ]
+     },
+     {
+      "to": "Meramon",
+      "options": [
+       "4+ Care Mistakes, 16+ Training, 3+ Overfeed, 6+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Numemon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-2 Overfeed",
+       "4+ Care Mistakes, 5-15 Training, 3+ Overfeed, 0-3 Sleep Disturbances",
+       "4+ Care Mistakes, 5-15 Training, 3+ Overfeed, 6+ Sleep Disturbances",
+       "4+ Care Mistakes, 16+ Training, 3+ Overfeed, 0-5 Sleep Disturbances"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "beta",
+   "device": "15",
+   "version": "",
+   "name": "Betamon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Virus",
+   "number": "01-03",
+   "release": "Ver.1",
+   "power": 25,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/beta.gif",
+    "https://humulos.com/digimon/images/dot/dmc/beta.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage III (Child)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "25",
+     "minWeight": "20",
+     "sleepTime": "9:00 PM",
+     "healDoses": "2",
+     "dp": "20",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Airdramon",
+      "options": [
+       "4+ Care Mistakes, 8-31 Training, 0-3 Overfeed, 9+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Seadramon",
+      "options": [
+       "4+ Care Mistakes, 8-31 Training, 4+ Overfeed, 0-8 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Devimon",
+      "options": [
+       "0-3 Care Mistakes, 48+ Training"
+      ]
+     },
+     {
+      "to": "Meramon",
+      "options": [
+       "0-3 Care Mistakes, 0-47 Training"
+      ]
+     },
+     {
+      "to": "Numemon",
+      "options": [
+       "4+ Care Mistakes, 0-7 Training",
+       "4+ Care Mistakes, 32+ Training",
+       "4+ Care Mistakes, 8-31 Training, 4+ Overfeed, 9+ Sleep Disturbances",
+       "4+ Care Mistakes, 8-31 Training, 0-3 Overfeed, 0-8 Sleep Disturbances"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Koromon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     },
+     {
+      "to": "Airdramon",
+      "options": [
+       "4+ Care Mistakes, 8-31 Training, 0-3 Overfeed, 9+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Seadramon",
+      "options": [
+       "4+ Care Mistakes, 8-31 Training, 4+ Overfeed, 0-8 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Devimon",
+      "options": [
+       "0-3 Care Mistakes, 48+ Training"
+      ]
+     },
+     {
+      "to": "Meramon",
+      "options": [
+       "0-3 Care Mistakes, 0-47 Training"
+      ]
+     },
+     {
+      "to": "Numemon",
+      "options": [
+       "4+ Care Mistakes, 0-7 Training",
+       "4+ Care Mistakes, 32+ Training",
+       "4+ Care Mistakes, 8-31 Training, 4+ Overfeed, 9+ Sleep Disturbances",
+       "4+ Care Mistakes, 8-31 Training, 0-3 Overfeed, 0-8 Sleep Disturbances"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "grey",
+   "device": "15",
+   "version": "",
+   "name": "Greymon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "01-04",
+   "release": "Ver.1",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/grey.gif",
+    "https://humulos.com/digimon/images/dot/dmc/grey.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "50",
+     "minWeight": "30",
+     "sleepTime": "9:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Metal Greymon (Virus)",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Agumon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Metal Greymon (Virus)",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "tyrano",
+   "device": "15",
+   "version": "",
+   "name": "Tyranomon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "01-05",
+   "release": "Ver.1",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/tyrano.gif",
+    "https://humulos.com/digimon/images/dot/dmc/tyrano.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Data",
+    "stats": {
+     "power": "45",
+     "minWeight": "20",
+     "sleepTime": "10:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Mamemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Agumon",
+      "options": [
+       "4+ Care Mistakes, 5-15 Training, 3+ Overfeed, 4-5 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Mamemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "devi",
+   "device": "15",
+   "version": "",
+   "name": "Devimon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "01-06",
+   "release": "Ver.1",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/devi.gif",
+    "https://humulos.com/digimon/images/dot/dmc/devi.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "50",
+     "minWeight": "40",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Metal Greymon (Virus)",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Agumon",
+      "options": [
+       "0-3 Care Mistakes, 0-31 Training"
+      ]
+     },
+     {
+      "to": "Betamon",
+      "options": [
+       "0-3 Care Mistakes, 48+ Training"
+      ]
+     },
+     {
+      "to": "Metal Greymon (Virus)",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "mera",
+   "device": "15",
+   "version": "",
+   "name": "Meramon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "01-07",
+   "release": "Ver.1",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/mera.gif",
+    "https://humulos.com/digimon/images/dot/dmc/mera.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Data",
+    "stats": {
+     "power": "45",
+     "minWeight": "30",
+     "sleepTime": "0:00 AM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Mamemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Agumon",
+      "options": [
+       "4+ Care Mistakes, 16+ Training, 3+ Overfeed, 6+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Betamon",
+      "options": [
+       "0-3 Care Mistakes, 0-47 Training"
+      ]
+     },
+     {
+      "to": "Mamemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "airdra",
+   "device": "15",
+   "version": "",
+   "name": "Airdramon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "01-08",
+   "release": "Ver.1",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/airdra.gif",
+    "https://humulos.com/digimon/images/dot/dmc/airdra.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "50",
+     "minWeight": "30",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Metal Greymon (Virus)",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Betamon",
+      "options": [
+       "4+ Care Mistakes, 8-31 Training, 0-3 Overfeed, 9+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Metal Greymon (Virus)",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "seadra",
+   "device": "15",
+   "version": "",
+   "name": "Seadramon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "01-09",
+   "release": "Ver.1",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/seadra.gif",
+    "https://humulos.com/digimon/images/dot/dmc/seadra.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Data",
+    "stats": {
+     "power": "45",
+     "minWeight": "20",
+     "sleepTime": "11:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Mamemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Betamon",
+      "options": [
+       "4+ Care Mistakes, 8-31 Training, 4+ Overfeed, 0-8 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Mamemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "nume",
+   "device": "15",
+   "version": "",
+   "name": "Numemon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "01-10",
+   "release": "Ver.1",
+   "power": 40,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/nume.gif",
+    "https://humulos.com/digimon/images/dot/dmc/nume.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "40",
+     "minWeight": "10",
+     "sleepTime": "0:00 AM",
+     "healDoses": "3",
+     "dp": "30",
+     "hungerLoss": "28 Minutes",
+     "strengthLoss": "28 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Monzaemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Agumon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-2 Overfeed",
+       "4+ Care Mistakes, 5-15 Training, 3+ Overfeed, 0-3 Sleep Disturbances",
+       "4+ Care Mistakes, 5-15 Training, 3+ Overfeed, 6+ Sleep Disturbances",
+       "4+ Care Mistakes, 16+ Training, 3+ Overfeed, 0-5 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Betamon",
+      "options": [
+       "4+ Care Mistakes, 0-7 Training",
+       "4+ Care Mistakes, 32+ Training",
+       "4+ Care Mistakes, 8-31 Training, 4+ Overfeed, 9+ Sleep Disturbances",
+       "4+ Care Mistakes, 8-31 Training, 0-3 Overfeed, 0-8 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Monzaemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "metalgrey_vi",
+   "device": "15",
+   "version": "",
+   "name": "Metal Greymon (Virus)",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "01-11",
+   "release": "Ver.1",
+   "power": 100,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/metalgrey_vi.gif",
+    "https://humulos.com/digimon/images/dot/dmc/metalgrey_vi.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "100",
+     "minWeight": "40",
+     "sleepTime": "8:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Blitz Greymon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Greymon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Devimon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Airdramon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Blitz Greymon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "mame",
+   "device": "15",
+   "version": "",
+   "name": "Mamemon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Data",
+   "number": "01-12",
+   "release": "Ver.1",
+   "power": 85,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/mame.gif",
+    "https://humulos.com/digimon/images/dot/dmc/mame.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Data",
+    "stats": {
+     "power": "85",
+     "minWeight": "5",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Bancho Mamemon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Tyranomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Meramon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Seadramon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Bancho Mamemon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "monzae",
+   "device": "15",
+   "version": "",
+   "name": "Monzaemon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Vaccine",
+   "number": "01-13",
+   "release": "Ver.1",
+   "power": 100,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/monzae.gif",
+    "https://humulos.com/digimon/images/dot/dmc/monzae.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "100",
+     "minWeight": "40",
+     "sleepTime": "9:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Shin Monzaemon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Numemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Shin Monzaemon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "blitzgrey",
+   "device": "15",
+   "version": "",
+   "name": "Blitz Greymon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "01-14",
+   "release": "Ver.1",
+   "power": 170,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/blitzgrey.gif",
+    "https://humulos.com/digimon/images/dot/dmc/blitzgrey.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "170",
+     "minWeight": "50",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Omegamon Alter-S",
+      "options": [
+       "Jogress with Cres Garurumon from Ver.2"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Metal Greymon (Virus)",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Omegamon Alter-S",
+      "options": [
+       "Jogress with Cres Garurumon from Ver.2"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "banchomame",
+   "device": "15",
+   "version": "",
+   "name": "Bancho Mamemon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Data",
+   "number": "01-15",
+   "release": "Ver.1",
+   "power": 150,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/banchomame.gif",
+    "https://humulos.com/digimon/images/dot/dmc/banchomame.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Data",
+    "stats": {
+     "power": "150",
+     "minWeight": "5",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Mamemon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "shinmonzae",
+   "device": "15",
+   "version": "",
+   "name": "Shin Monzaemon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Vaccine",
+   "number": "01-16",
+   "release": "Ver.1",
+   "power": 170,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/shinmonzae.gif",
+    "https://humulos.com/digimon/images/dot/dmc/shinmonzae.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "170",
+     "minWeight": "40",
+     "sleepTime": "11:00 PM",
+     "healDoses": "2",
+     "dp": "50",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Monzaemon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "puni",
+   "device": "15",
+   "version": "",
+   "name": "Punimon",
+   "stageRoman": "I",
+   "level": "I",
+   "attribute": "Free",
+   "number": "02-00",
+   "release": "Ver.2",
+   "power": null,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/puni.gif",
+    "https://humulos.com/digimon/images/dot/dmc/puni.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage I (Baby I)",
+    "attribute": "Free",
+    "stats": {
+     "minWeight": "5",
+     "healDoses": "0",
+     "hungerLoss": "3 Minutes",
+     "strengthLoss": "3 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Tsunomon",
+      "options": [
+       "No requirements"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Tsunomon",
+      "options": [
+       "No requirements"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "tuno",
+   "device": "15",
+   "version": "",
+   "name": "Tsunomon",
+   "stageRoman": "II",
+   "level": "II",
+   "attribute": "Free",
+   "number": "02-01",
+   "release": "Ver.2",
+   "power": null,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/tuno.gif",
+    "https://humulos.com/digimon/images/dot/dmc/tuno.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage II (Baby II)",
+    "attribute": "Free",
+    "stats": {
+     "minWeight": "10",
+     "sleepTime": "8:00 PM",
+     "healDoses": "1",
+     "hungerLoss": "30 Minutes",
+     "strengthLoss": "30 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Gabumon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Elecmon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Punimon",
+      "options": [
+       "No requirements"
+      ]
+     },
+     {
+      "to": "Gabumon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Elecmon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "gabu",
+   "device": "15",
+   "version": "",
+   "name": "Gabumon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Data",
+   "number": "02-02",
+   "release": "Ver.2",
+   "power": 30,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/gabu.gif",
+    "https://humulos.com/digimon/images/dot/dmc/gabu.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage III (Child)",
+    "attribute": "Data",
+    "stats": {
+     "power": "30",
+     "minWeight": "20",
+     "sleepTime": "9:00 PM",
+     "healDoses": "2",
+     "dp": "20",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Kabuterimon",
+      "options": [
+       "0-3 Care Mistakes, 48+ Training"
+      ]
+     },
+     {
+      "to": "Garurumon",
+      "options": [
+       "4+ Care Mistakes, 5-31 Training, 3+ Overfeed, 4-5 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Angemon",
+      "options": [
+       "0-3 Care Mistakes, 0-47 Training"
+      ]
+     },
+     {
+      "to": "Yukidarumon",
+      "options": [
+       "4+ Care Mistakes, 32+ Training, 3+ Overfeed, 6+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Vegimon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-2 Overfeed",
+       "4+ Care Mistakes, 5-31 Training, 3+ Overfeed, 0-3 Sleep Disturbances",
+       "4+ Care Mistakes, 5-31 Training, 3+ Overfeed, 6+ Sleep Disturbances",
+       "4+ Care Mistakes, 32+ Training, 3+ Overfeed, 0-5 Sleep Disturbances"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Tsunomon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Kabuterimon",
+      "options": [
+       "0-3 Care Mistakes, 48+ Training"
+      ]
+     },
+     {
+      "to": "Garurumon",
+      "options": [
+       "4+ Care Mistakes, 5-31 Training, 3+ Overfeed, 4-5 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Angemon",
+      "options": [
+       "0-3 Care Mistakes, 0-47 Training"
+      ]
+     },
+     {
+      "to": "Yukidarumon",
+      "options": [
+       "4+ Care Mistakes, 32+ Training, 3+ Overfeed, 6+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Vegimon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-2 Overfeed",
+       "4+ Care Mistakes, 5-31 Training, 3+ Overfeed, 0-3 Sleep Disturbances",
+       "4+ Care Mistakes, 5-31 Training, 3+ Overfeed, 6+ Sleep Disturbances",
+       "4+ Care Mistakes, 32+ Training, 3+ Overfeed, 0-5 Sleep Disturbances"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "elec",
+   "device": "15",
+   "version": "",
+   "name": "Elecmon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Data",
+   "number": "02-03",
+   "release": "Ver.2",
+   "power": 25,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/elec.gif",
+    "https://humulos.com/digimon/images/dot/dmc/elec.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage III (Child)",
+    "attribute": "Data",
+    "stats": {
+     "power": "25",
+     "minWeight": "20",
+     "sleepTime": "10:00 PM",
+     "healDoses": "2",
+     "dp": "20",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Birdramon",
+      "options": [
+       "0-3 Care Mistakes, 0-47 Training"
+      ]
+     },
+     {
+      "to": "Whamon",
+      "options": [
+       "4+ Care Mistakes, 32+ Training, 6+ Overfeed, 4+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Angemon",
+      "options": [
+       "0-3 Care Mistakes, 48+ Training"
+      ]
+     },
+     {
+      "to": "Yukidarumon",
+      "options": [
+       "4+ Care Mistakes, 8-31 Training, 0-5 Overfeed, 6+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Vegimon",
+      "options": [
+       "4+ Care Mistakes, 0-7 Training",
+       "4+ Care Mistakes, 32+ Training, 0-5 Overfeed",
+       "4+ Care Mistakes, 8-31 Training, 6+ Overfeed",
+       "4+ Care Mistakes, 32+ Training, 0-3 Sleep Disturbances",
+       "4+ Care Mistakes, 8-31 Training, 0-5 Sleep Disturbances"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Tsunomon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     },
+     {
+      "to": "Birdramon",
+      "options": [
+       "0-3 Care Mistakes, 0-47 Training"
+      ]
+     },
+     {
+      "to": "Whamon",
+      "options": [
+       "4+ Care Mistakes, 32+ Training, 6+ Overfeed, 4+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Angemon",
+      "options": [
+       "0-3 Care Mistakes, 48+ Training"
+      ]
+     },
+     {
+      "to": "Yukidarumon",
+      "options": [
+       "4+ Care Mistakes, 8-31 Training, 0-5 Overfeed, 6+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Vegimon",
+      "options": [
+       "4+ Care Mistakes, 0-7 Training",
+       "4+ Care Mistakes, 32+ Training, 0-5 Overfeed",
+       "4+ Care Mistakes, 8-31 Training, 6+ Overfeed",
+       "4+ Care Mistakes, 32+ Training, 0-3 Sleep Disturbances",
+       "4+ Care Mistakes, 8-31 Training, 0-5 Sleep Disturbances"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "kabuteri",
+   "device": "15",
+   "version": "",
+   "name": "Kabuterimon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "02-04",
+   "release": "Ver.2",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/kabuteri.gif",
+    "https://humulos.com/digimon/images/dot/dmc/kabuteri.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "50",
+     "minWeight": "30",
+     "sleepTime": "10:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Skull Greymon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Gabumon",
+      "options": [
+       "0-3 Care Mistakes, 48+ Training"
+      ]
+     },
+     {
+      "to": "Skull Greymon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "garuru",
+   "device": "15",
+   "version": "",
+   "name": "Garurumon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "02-05",
+   "release": "Ver.2",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/garuru.gif",
+    "https://humulos.com/digimon/images/dot/dmc/garuru.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "45",
+     "minWeight": "20",
+     "sleepTime": "11:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Metal Mamemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Gabumon",
+      "options": [
+       "4+ Care Mistakes, 5-31 Training, 3+ Overfeed, 4-5 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Metal Mamemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "ange",
+   "device": "15",
+   "version": "",
+   "name": "Angemon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "02-06",
+   "release": "Ver.2",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/ange.gif",
+    "https://humulos.com/digimon/images/dot/dmc/ange.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "50",
+     "minWeight": "20",
+     "sleepTime": "0:00 AM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Skull Greymon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Gabumon",
+      "options": [
+       "0-3 Care Mistakes, 0-47 Training"
+      ]
+     },
+     {
+      "to": "Elecmon",
+      "options": [
+       "0-3 Care Mistakes, 48+ Training"
+      ]
+     },
+     {
+      "to": "Skull Greymon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "yukidaru",
+   "device": "15",
+   "version": "",
+   "name": "Yukidarumon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "02-07",
+   "release": "Ver.2",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/yukidaru.gif",
+    "https://humulos.com/digimon/images/dot/dmc/yukidaru.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "45",
+     "minWeight": "30",
+     "sleepTime": "10:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Metal Mamemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Gabumon",
+      "options": [
+       "4+ Care Mistakes, 32+ Training, 3+ Overfeed, 6+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Elecmon",
+      "options": [
+       "4+ Care Mistakes, 8-31 Training, 0-5 Overfeed, 6+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Metal Mamemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "birdra",
+   "device": "15",
+   "version": "",
+   "name": "Birdramon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "02-08",
+   "release": "Ver.2",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/birdra.gif",
+    "https://humulos.com/digimon/images/dot/dmc/birdra.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "50",
+     "minWeight": "30",
+     "sleepTime": "10:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Skull Greymon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Elecmon",
+      "options": [
+       "0-3 Care Mistakes, 0-47 Training"
+      ]
+     },
+     {
+      "to": "Skull Greymon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "wha",
+   "device": "15",
+   "version": "",
+   "name": "Whamon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "02-09",
+   "release": "Ver.2",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/wha.gif",
+    "https://humulos.com/digimon/images/dot/dmc/wha.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "45",
+     "minWeight": "40",
+     "sleepTime": "9:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Metal Mamemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Elecmon",
+      "options": [
+       "4+ Care Mistakes, 32+ Training, 6+ Overfeed, 4+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Metal Mamemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "vegi",
+   "device": "15",
+   "version": "",
+   "name": "Vegimon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "02-10",
+   "release": "Ver.2",
+   "power": 40,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/vegi.gif",
+    "https://humulos.com/digimon/images/dot/dmc/vegi.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "40",
+     "minWeight": "10",
+     "sleepTime": "10:00 PM",
+     "healDoses": "3",
+     "dp": "30",
+     "hungerLoss": "28 Minutes",
+     "strengthLoss": "28 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Vademon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Gabumon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-2 Overfeed",
+       "4+ Care Mistakes, 5-31 Training, 3+ Overfeed, 0-3 Sleep Disturbances",
+       "4+ Care Mistakes, 5-31 Training, 3+ Overfeed, 6+ Sleep Disturbances",
+       "4+ Care Mistakes, 32+ Training, 3+ Overfeed, 0-5 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Elecmon",
+      "options": [
+       "4+ Care Mistakes, 0-7 Training",
+       "4+ Care Mistakes, 32+ Training, 0-5 Overfeed",
+       "4+ Care Mistakes, 8-31 Training, 6+ Overfeed",
+       "4+ Care Mistakes, 32+ Training, 0-3 Sleep Disturbances",
+       "4+ Care Mistakes, 8-31 Training, 0-5 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Vademon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "skullgrey",
+   "device": "15",
+   "version": "",
+   "name": "Skull Greymon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "02-11",
+   "release": "Ver.2",
+   "power": 100,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/skullgrey.gif",
+    "https://humulos.com/digimon/images/dot/dmc/skullgrey.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "100",
+     "minWeight": "40",
+     "sleepTime": "10:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Skull Mammon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Kabuterimon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Angemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Birdramon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Skull Mammon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "metalmame",
+   "device": "15",
+   "version": "",
+   "name": "Metal Mamemon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Data",
+   "number": "02-12",
+   "release": "Ver.2",
+   "power": 85,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/metalmame.gif",
+    "https://humulos.com/digimon/images/dot/dmc/metalmame.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Data",
+    "stats": {
+     "power": "85",
+     "minWeight": "5",
+     "sleepTime": "9:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Cres Garurumon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Garurumon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Yukidarumon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Whamon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Cres Garurumon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "vade",
+   "device": "15",
+   "version": "",
+   "name": "Vademon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "02-13",
+   "release": "Ver.2",
+   "power": 100,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/vade.gif",
+    "https://humulos.com/digimon/images/dot/dmc/vade.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "100",
+     "minWeight": "20",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Ebemon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Vegimon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Ebemon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "skullmam",
+   "device": "15",
+   "version": "",
+   "name": "Skull Mammon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Vaccine",
+   "number": "02-14",
+   "release": "Ver.2",
+   "power": 170,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/skullmam.gif",
+    "https://humulos.com/digimon/images/dot/dmc/skullmam.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "170",
+     "minWeight": "5",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Skull Greymon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "cresgaruru",
+   "device": "15",
+   "version": "",
+   "name": "Cres Garurumon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Data",
+   "number": "02-15",
+   "release": "Ver.2",
+   "power": 150,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/cresgaruru.gif",
+    "https://humulos.com/digimon/images/dot/dmc/cresgaruru.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Data",
+    "stats": {
+     "power": "150",
+     "minWeight": "50",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Omegamon Alter-S",
+      "options": [
+       "Jogress with Blitz Greymon from Ver.1"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Metal Mamemon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Omegamon Alter-S",
+      "options": [
+       "Jogress with Blitz Greymon from Ver.1"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "ebe",
+   "device": "15",
+   "version": "",
+   "name": "Ebemon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "02-16",
+   "release": "Ver.2",
+   "power": 170,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/ebe.gif",
+    "https://humulos.com/digimon/images/dot/dmc/ebe.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "170",
+     "minWeight": "30",
+     "sleepTime": "11:00 PM",
+     "healDoses": "2",
+     "dp": "50",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Vademon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "poyo",
+   "device": "15",
+   "version": "",
+   "name": "Poyomon",
+   "stageRoman": "I",
+   "level": "I",
+   "attribute": "Free",
+   "number": "03-00",
+   "release": "Ver.3",
+   "power": null,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/poyo.gif",
+    "https://humulos.com/digimon/images/dot/dmc/poyo.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage I (Baby I)",
+    "attribute": "Free",
+    "stats": {
+     "minWeight": "5",
+     "healDoses": "0",
+     "hungerLoss": "3 Minutes",
+     "strengthLoss": "3 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Tokomon",
+      "options": [
+       "No requirements"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Tokomon",
+      "options": [
+       "No requirements"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "toko",
+   "device": "15",
+   "version": "",
+   "name": "Tokomon",
+   "stageRoman": "II",
+   "level": "II",
+   "attribute": "Free",
+   "number": "03-01",
+   "release": "Ver.3",
+   "power": null,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/toko.gif",
+    "https://humulos.com/digimon/images/dot/dmc/toko.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage II (Baby II)",
+    "attribute": "Free",
+    "stats": {
+     "power": "0",
+     "minWeight": "10",
+     "sleepTime": "8:00 PM",
+     "healDoses": "1",
+     "hungerLoss": "30 Minutes",
+     "strengthLoss": "30 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Patamon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Kunemon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Poyomon",
+      "options": [
+       "No requirements"
+      ]
+     },
+     {
+      "to": "Patamon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Kunemon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "pata",
+   "device": "15",
+   "version": "",
+   "name": "Patamon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Data",
+   "number": "03-02",
+   "release": "Ver.3",
+   "power": 30,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/pata.gif",
+    "https://humulos.com/digimon/images/dot/dmc/pata.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage III (Child)",
+    "attribute": "Data",
+    "stats": {
+     "power": "30",
+     "minWeight": "20",
+     "sleepTime": "9:00 PM",
+     "healDoses": "2",
+     "dp": "20",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Unimon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Centaurmon",
+      "options": [
+       "4+ Care Mistakes, 5-23 Training, 2+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Ogremon",
+      "options": [
+       "0-3 Care Mistakes, 0-31 Training"
+      ]
+     },
+     {
+      "to": "Bakemon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 2+ Overfeed, 0-4 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Scumon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-1 Overfeed",
+       "4+ Care Mistakes, 5+ Sleep Disturbances",
+       "4+ Care Mistakes, 5-23 Training, 3-4 Sleep Disturbances"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Tokomon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Unimon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Centaurmon",
+      "options": [
+       "4+ Care Mistakes, 5-23 Training, 2+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Ogremon",
+      "options": [
+       "0-3 Care Mistakes, 0-31 Training"
+      ]
+     },
+     {
+      "to": "Bakemon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 2+ Overfeed, 0-4 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Scumon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-1 Overfeed",
+       "4+ Care Mistakes, 5+ Sleep Disturbances",
+       "4+ Care Mistakes, 5-23 Training, 3-4 Sleep Disturbances"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "kune",
+   "device": "15",
+   "version": "",
+   "name": "Kunemon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Virus",
+   "number": "03-03",
+   "release": "Ver.3",
+   "power": 25,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/kune.gif",
+    "https://humulos.com/digimon/images/dot/dmc/kune.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage III (Child)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "25",
+     "minWeight": "20",
+     "sleepTime": "10:00 PM",
+     "healDoses": "2",
+     "dp": "20",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Shellmon",
+      "options": [
+       "0-3 Care Mistakes, 0-7 Training",
+       "0-3 Care Mistakes, 24-31 Training",
+       "0-3 Care Mistakes, 8-23 Training, 4+ Overfeed",
+       "0-3 Care Mistakes, 8-23 Training, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Drimogemon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 4+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Ogremon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Bakemon",
+      "options": [
+       "0-3 Care Mistakes, 8-23 Training, 0-3 Overfeed, 3+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Scumon",
+      "options": [
+       "4+ Care Mistakes, 0-23 Training",
+       "4+ Care Mistakes, 0-3 Overfeed",
+       "4+ Care Mistakes, 3+ Sleep Disturbances"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Tokomon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     },
+     {
+      "to": "Shellmon",
+      "options": [
+       "0-3 Care Mistakes, 0-7 Training",
+       "0-3 Care Mistakes, 24-31 Training",
+       "0-3 Care Mistakes, 8-23 Training, 4+ Overfeed",
+       "0-3 Care Mistakes, 8-23 Training, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Drimogemon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 4+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Ogremon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Bakemon",
+      "options": [
+       "0-3 Care Mistakes, 8-23 Training, 0-3 Overfeed, 3+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Scumon",
+      "options": [
+       "4+ Care Mistakes, 0-23 Training",
+       "4+ Care Mistakes, 0-3 Overfeed",
+       "4+ Care Mistakes, 3+ Sleep Disturbances"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "uni",
+   "device": "15",
+   "version": "",
+   "name": "Unimon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "03-04",
+   "release": "Ver.3",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/uni.gif",
+    "https://humulos.com/digimon/images/dot/dmc/uni.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "50",
+     "minWeight": "30",
+     "sleepTime": "10:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Andromon",
+      "options": [
+       "0-31 Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Chimairamon",
+      "options": [
+       "32+ Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Patamon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Andromon",
+      "options": [
+       "0-31 Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Chimairamon",
+      "options": [
+       "32+ Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "cental",
+   "device": "15",
+   "version": "",
+   "name": "Centaurmon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "03-05",
+   "release": "Ver.3",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/cental.gif",
+    "https://humulos.com/digimon/images/dot/dmc/cental.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Data",
+    "stats": {
+     "power": "45",
+     "minWeight": "28",
+     "sleepTime": "11:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Giromon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Patamon",
+      "options": [
+       "4+ Care Mistakes, 5-23 Training, 2+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Giromon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "ogre",
+   "device": "15",
+   "version": "",
+   "name": "Ogremon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "03-06",
+   "release": "Ver.3",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/ogre.gif",
+    "https://humulos.com/digimon/images/dot/dmc/ogre.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "50",
+     "minWeight": "20",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Andromon",
+      "options": [
+       "0-31 Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Chimairamon",
+      "options": [
+       "32+ Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Patamon",
+      "options": [
+       "0-3 Care Mistakes, 0-31 Training"
+      ]
+     },
+     {
+      "to": "Kunemon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Andromon",
+      "options": [
+       "0-31 Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Chimairamon",
+      "options": [
+       "32+ Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "bake",
+   "device": "15",
+   "version": "",
+   "name": "Bakemon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "03-07",
+   "release": "Ver.3",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/bake.gif",
+    "https://humulos.com/digimon/images/dot/dmc/bake.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "45",
+     "minWeight": "30",
+     "sleepTime": "10:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Giromon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Patamon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 2+ Overfeed, 0-4 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Kunemon",
+      "options": [
+       "0-3 Care Mistakes, 8-23 Training, 0-3 Overfeed, 3+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Giromon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "shell",
+   "device": "15",
+   "version": "",
+   "name": "Shellmon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "03-08",
+   "release": "Ver.3",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/shell.gif",
+    "https://humulos.com/digimon/images/dot/dmc/shell.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Data",
+    "stats": {
+     "power": "50",
+     "minWeight": "30",
+     "sleepTime": "10:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Andromon",
+      "options": [
+       "0-31 Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Chimairamon",
+      "options": [
+       "32+ Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Kunemon",
+      "options": [
+       "0-3 Care Mistakes, 0-7 Training",
+       "0-3 Care Mistakes, 24-31 Training",
+       "0-3 Care Mistakes, 8-23 Training, 4+ Overfeed",
+       "0-3 Care Mistakes, 8-23 Training, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Andromon",
+      "options": [
+       "0-31 Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Chimairamon",
+      "options": [
+       "32+ Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "drimoge",
+   "device": "15",
+   "version": "",
+   "name": "Drimogemon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "03-09",
+   "release": "Ver.3",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/drimoge.gif",
+    "https://humulos.com/digimon/images/dot/dmc/drimoge.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Data",
+    "stats": {
+     "power": "45",
+     "minWeight": "40",
+     "sleepTime": "9:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Giromon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Kunemon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 4+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Giromon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "scu",
+   "device": "15",
+   "version": "",
+   "name": "Scumon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "03-10",
+   "release": "Ver.3",
+   "power": 40,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/scu.gif",
+    "https://humulos.com/digimon/images/dot/dmc/scu.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "40",
+     "minWeight": "10",
+     "sleepTime": "10:00 PM",
+     "healDoses": "3",
+     "dp": "30",
+     "hungerLoss": "28 Minutes",
+     "strengthLoss": "28 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Etemon",
+      "options": [
+       "0-39 Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Chimairamon",
+      "options": [
+       "40+ Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Patamon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-1 Overfeed",
+       "4+ Care Mistakes, 5+ Sleep Disturbances",
+       "4+ Care Mistakes, 5-23 Training, 3-4 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Kunemon",
+      "options": [
+       "4+ Care Mistakes, 0-23 Training",
+       "4+ Care Mistakes, 0-3 Overfeed",
+       "4+ Care Mistakes, 3+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Etemon",
+      "options": [
+       "0-39 Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Chimairamon",
+      "options": [
+       "40+ Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "andro",
+   "device": "15",
+   "version": "",
+   "name": "Andromon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Vaccine",
+   "number": "03-11",
+   "release": "Ver.3",
+   "power": 100,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/andro.gif",
+    "https://humulos.com/digimon/images/dot/dmc/andro.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "100",
+     "minWeight": "20",
+     "sleepTime": "10:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Hi Andromon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Unimon",
+      "options": [
+       "0-31 Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Ogremon",
+      "options": [
+       "0-31 Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Shellmon",
+      "options": [
+       "0-31 Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Hi Andromon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "giro",
+   "device": "15",
+   "version": "",
+   "name": "Giromon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Vaccine",
+   "number": "03-12",
+   "release": "Ver.3",
+   "power": 85,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/giro.gif",
+    "https://humulos.com/digimon/images/dot/dmc/giro.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "85",
+     "minWeight": "5",
+     "sleepTime": "9:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Gokumon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Centaurmon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Bakemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Drimogemon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Gokumon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "ete",
+   "device": "15",
+   "version": "",
+   "name": "Etemon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "03-13",
+   "release": "Ver.3",
+   "power": 100,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/ete.gif",
+    "https://humulos.com/digimon/images/dot/dmc/ete.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "100",
+     "minWeight": "20",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Bancho Leomon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Scumon",
+      "options": [
+       "0-39 Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Bancho Leomon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "chimaira",
+   "device": "15",
+   "version": "",
+   "name": "Chimairamon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Data",
+   "number": "03-14",
+   "release": "Ver.3",
+   "power": 100,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/chimaira.gif",
+    "https://humulos.com/digimon/images/dot/dmc/chimaira.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Data",
+    "stats": {
+     "power": "100",
+     "minWeight": "20",
+     "sleepTime": "11:00 PM",
+     "healDoses": "2",
+     "dp": "40",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Bancho Leomon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Millenniumon",
+      "options": [
+       "Jogress with Mugendramon from Ver.5"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Unimon",
+      "options": [
+       "32+ Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Ogremon",
+      "options": [
+       "32+ Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Shellmon",
+      "options": [
+       "32+ Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Scumon",
+      "options": [
+       "40+ Training, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Bancho Leomon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Millenniumon",
+      "options": [
+       "Jogress with Mugendramon from Ver.5"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "hiandro",
+   "device": "15",
+   "version": "",
+   "name": "Hi Andromon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Vaccine",
+   "number": "03-15",
+   "release": "Ver.3",
+   "power": 150,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/hiandro.gif",
+    "https://humulos.com/digimon/images/dot/dmc/hiandro.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "150",
+     "minWeight": "30",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Andromon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "goku",
+   "device": "15",
+   "version": "",
+   "name": "Gokumon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "03-16",
+   "release": "Ver.3",
+   "power": 170,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/goku.gif",
+    "https://humulos.com/digimon/images/dot/dmc/goku.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "170",
+     "minWeight": "30",
+     "sleepTime": "11:00 PM",
+     "healDoses": "2",
+     "dp": "50",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Giromon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "bancholeo",
+   "device": "15",
+   "version": "",
+   "name": "Bancho Leomon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Vaccine",
+   "number": "03-17",
+   "release": "Ver.3",
+   "power": 180,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/bancholeo.gif",
+    "https://humulos.com/digimon/images/dot/dmc/bancholeo.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "180",
+     "minWeight": "25",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Chaosmon",
+      "options": [
+       "Jogress with Darkdramon from Ver.4"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Etemon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Chimairamon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Chaosmon",
+      "options": [
+       "Jogress with Darkdramon from Ver.4"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "yura",
+   "device": "15",
+   "version": "",
+   "name": "Yuramon",
+   "stageRoman": "I",
+   "level": "I",
+   "attribute": "Free",
+   "number": "04-00",
+   "release": "Ver.4",
+   "power": null,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/yura.gif",
+    "https://humulos.com/digimon/images/dot/dmc/yura.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage I (Baby I)",
+    "attribute": "Free",
+    "stats": {
+     "minWeight": "5",
+     "healDoses": "0",
+     "hungerLoss": "3 Minutes",
+     "strengthLoss": "3 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Tanemon",
+      "options": [
+       "No requirements"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Tanemon",
+      "options": [
+       "No requirements"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "tane",
+   "device": "15",
+   "version": "",
+   "name": "Tanemon",
+   "stageRoman": "II",
+   "level": "II",
+   "attribute": "Free",
+   "number": "04-01",
+   "release": "Ver.4",
+   "power": null,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/tane.gif",
+    "https://humulos.com/digimon/images/dot/dmc/tane.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage II (Baby II)",
+    "attribute": "Free",
+    "stats": {
+     "power": "0",
+     "minWeight": "10",
+     "sleepTime": "8:00 PM",
+     "healDoses": "1",
+     "hungerLoss": "30 Minutes",
+     "strengthLoss": "30 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Piyomon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Palmon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Yuramon",
+      "options": [
+       "No requirements"
+      ]
+     },
+     {
+      "to": "Piyomon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Palmon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "piyo",
+   "device": "15",
+   "version": "",
+   "name": "Piyomon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Vaccine",
+   "number": "04-02",
+   "release": "Ver.4",
+   "power": 30,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/piyo.gif",
+    "https://humulos.com/digimon/images/dot/dmc/piyo.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage III (Child)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "30",
+     "minWeight": "15",
+     "sleepTime": "9:00 PM",
+     "healDoses": "2",
+     "dp": "20",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Monochromon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Cockatrimon",
+      "options": [
+       "4+ Care Mistakes, 5-23 Training, 2+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Leomon",
+      "options": [
+       "0-3 Care Mistakes, 0-31 Training"
+      ]
+     },
+     {
+      "to": "Kuwagamon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 2+ Overfeed, 0-4 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Nanimon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-1 Overfeed",
+       "4+ Care Mistakes, 5+ Sleep Disturbances",
+       "4+ Care Mistakes, 5-23 Training, 3-4 Sleep Disturbances"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Tanemon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Monochromon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Cockatrimon",
+      "options": [
+       "4+ Care Mistakes, 5-23 Training, 2+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Leomon",
+      "options": [
+       "0-3 Care Mistakes, 0-31 Training"
+      ]
+     },
+     {
+      "to": "Kuwagamon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 2+ Overfeed, 0-4 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Nanimon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-1 Overfeed",
+       "4+ Care Mistakes, 5+ Sleep Disturbances",
+       "4+ Care Mistakes, 5-23 Training, 3-4 Sleep Disturbances"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "pal",
+   "device": "15",
+   "version": "",
+   "name": "Palmon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Data",
+   "number": "04-03",
+   "release": "Ver.4",
+   "power": 25,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/pal.gif",
+    "https://humulos.com/digimon/images/dot/dmc/pal.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage III (Child)",
+    "attribute": "Data",
+    "stats": {
+     "power": "25",
+     "minWeight": "15",
+     "sleepTime": "10:00 PM",
+     "healDoses": "2",
+     "dp": "20",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Coelamon",
+      "options": [
+       "0-3 Care Mistakes, 0-7 Training",
+       "0-3 Care Mistakes, 24-31 Training",
+       "0-3 Care Mistakes, 8-23 Training, 4+ Overfeed",
+       "0-3 Care Mistakes, 8-23 Training, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Mojyamon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 4+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Leomon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Kuwagamon",
+      "options": [
+       "0-3 Care Mistakes, 8-23 Training, 0-3 Overfeed, 3+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Nanimon",
+      "options": [
+       "4+ Care Mistakes, 0-23 Training",
+       "4+ Care Mistakes, 0-3 Overfeed",
+       "4+ Care Mistakes, 3+ Sleep Disturbances"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Tanemon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     },
+     {
+      "to": "Coelamon",
+      "options": [
+       "0-3 Care Mistakes, 0-7 Training",
+       "0-3 Care Mistakes, 24-31 Training",
+       "0-3 Care Mistakes, 8-23 Training, 4+ Overfeed",
+       "0-3 Care Mistakes, 8-23 Training, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Mojyamon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 4+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Leomon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Kuwagamon",
+      "options": [
+       "0-3 Care Mistakes, 8-23 Training, 0-3 Overfeed, 3+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Nanimon",
+      "options": [
+       "4+ Care Mistakes, 0-23 Training",
+       "4+ Care Mistakes, 0-3 Overfeed",
+       "4+ Care Mistakes, 3+ Sleep Disturbances"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "monochro",
+   "device": "15",
+   "version": "",
+   "name": "Monochromon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "04-04",
+   "release": "Ver.4",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/monochro.gif",
+    "https://humulos.com/digimon/images/dot/dmc/monochro.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Data",
+    "stats": {
+     "power": "50",
+     "minWeight": "40",
+     "sleepTime": "10:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Megadramon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Piyomon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Megadramon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "cockatri",
+   "device": "15",
+   "version": "",
+   "name": "Cockatrimon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "04-05",
+   "release": "Ver.4",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/cockatri.gif",
+    "https://humulos.com/digimon/images/dot/dmc/cockatri.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Data",
+    "stats": {
+     "power": "45",
+     "minWeight": "20",
+     "sleepTime": "11:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Piccolomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Piyomon",
+      "options": [
+       "4+ Care Mistakes, 5-23 Training, 2+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Piccolomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "leo",
+   "device": "15",
+   "version": "",
+   "name": "Leomon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "04-06",
+   "release": "Ver.4",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/leo.gif",
+    "https://humulos.com/digimon/images/dot/dmc/leo.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "50",
+     "minWeight": "20",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Megadramon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Piyomon",
+      "options": [
+       "0-3 Care Mistakes, 0-31 Training"
+      ]
+     },
+     {
+      "to": "Palmon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Megadramon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "kuwaga",
+   "device": "15",
+   "version": "",
+   "name": "Kuwagamon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "04-07",
+   "release": "Ver.4",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/kuwaga.gif",
+    "https://humulos.com/digimon/images/dot/dmc/kuwaga.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "45",
+     "minWeight": "40",
+     "sleepTime": "10:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Piccolomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Piyomon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 2+ Overfeed, 0-4 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Palmon",
+      "options": [
+       "0-3 Care Mistakes, 8-23 Training, 0-3 Overfeed, 3+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Piccolomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "coela",
+   "device": "15",
+   "version": "",
+   "name": "Coelamon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Data",
+   "number": "04-08",
+   "release": "Ver.4",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/coela.gif",
+    "https://humulos.com/digimon/images/dot/dmc/coela.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Data",
+    "stats": {
+     "power": "50",
+     "minWeight": "20",
+     "sleepTime": "10:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Megadramon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Palmon",
+      "options": [
+       "0-3 Care Mistakes, 0-7 Training",
+       "0-3 Care Mistakes, 24-31 Training",
+       "0-3 Care Mistakes, 8-23 Training, 4+ Overfeed",
+       "0-3 Care Mistakes, 8-23 Training, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Megadramon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "mojya",
+   "device": "15",
+   "version": "",
+   "name": "Mojyamon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Vaccine",
+   "number": "04-09",
+   "release": "Ver.4",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/mojya.gif",
+    "https://humulos.com/digimon/images/dot/dmc/mojya.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "45",
+     "minWeight": "20",
+     "sleepTime": "9:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Piccolomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Palmon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 4+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Piccolomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "nani",
+   "device": "15",
+   "version": "",
+   "name": "Nanimon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "04-10",
+   "release": "Ver.4",
+   "power": 40,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/nani.gif",
+    "https://humulos.com/digimon/images/dot/dmc/nani.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "40",
+     "minWeight": "10",
+     "sleepTime": "10:00 PM",
+     "healDoses": "3",
+     "dp": "30",
+     "hungerLoss": "28 Minutes",
+     "strengthLoss": "28 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Digitamamon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Piyomon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-1 Overfeed",
+       "4+ Care Mistakes, 5+ Sleep Disturbances",
+       "4+ Care Mistakes, 5-23 Training, 3-4 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Palmon",
+      "options": [
+       "4+ Care Mistakes, 0-23 Training",
+       "4+ Care Mistakes, 0-3 Overfeed",
+       "4+ Care Mistakes, 3+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Digitamamon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "megadra",
+   "device": "15",
+   "version": "",
+   "name": "Megadramon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "04-11",
+   "release": "Ver.4",
+   "power": 100,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/megadra.gif",
+    "https://humulos.com/digimon/images/dot/dmc/megadra.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "100",
+     "minWeight": "50",
+     "sleepTime": "10:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Darkdramon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Monochromon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Leomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Coelamon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Darkdramon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "piccolo",
+   "device": "15",
+   "version": "",
+   "name": "Piccolomon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Data",
+   "number": "04-12",
+   "release": "Ver.4",
+   "power": 85,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/piccolo.gif",
+    "https://humulos.com/digimon/images/dot/dmc/piccolo.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Data",
+    "stats": {
+     "power": "85",
+     "minWeight": "5",
+     "sleepTime": "9:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Bloom Lordmon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Cockatrimon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Kuwagamon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Mojyamon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Bloom Lordmon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "digitama",
+   "device": "15",
+   "version": "",
+   "name": "Digitamamon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Data",
+   "number": "04-13",
+   "release": "Ver.4",
+   "power": 100,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/digitama.gif",
+    "https://humulos.com/digimon/images/dot/dmc/digitama.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Data",
+    "stats": {
+     "power": "100",
+     "minWeight": "10",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Gankoomon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Nanimon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Gankoomon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "darkdra",
+   "device": "15",
+   "version": "",
+   "name": "Darkdramon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "04-14",
+   "release": "Ver.4",
+   "power": 170,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/darkdra.gif",
+    "https://humulos.com/digimon/images/dot/dmc/darkdra.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "170",
+     "minWeight": "32",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Chaosmon",
+      "options": [
+       "Jogress with Bancho Leomon from Ver.3"
+      ]
+     },
+     {
+      "to": "Chaosdramon",
+      "options": [
+       "Jogress with Mugendramon from Ver.5"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Megadramon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Chaosmon",
+      "options": [
+       "Jogress with Bancho Leomon from Ver.3"
+      ]
+     },
+     {
+      "to": "Chaosdramon",
+      "options": [
+       "Jogress with Mugendramon from Ver.5"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "bloomlord",
+   "device": "15",
+   "version": "",
+   "name": "Bloom Lordmon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Vaccine",
+   "number": "04-15",
+   "release": "Ver.4",
+   "power": 150,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/bloomlord.gif",
+    "https://humulos.com/digimon/images/dot/dmc/bloomlord.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "150",
+     "minWeight": "30",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Piccolomon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "gankoo",
+   "device": "15",
+   "version": "",
+   "name": "Gankoomon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Data",
+   "number": "04-16",
+   "release": "Ver.4",
+   "power": 170,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/gankoo.gif",
+    "https://humulos.com/digimon/images/dot/dmc/gankoo.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Data",
+    "stats": {
+     "power": "170",
+     "minWeight": "28",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Digitamamon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "zuru",
+   "device": "15",
+   "version": "",
+   "name": "Zurumon",
+   "stageRoman": "I",
+   "level": "I",
+   "attribute": "Free",
+   "number": "05-00",
+   "release": "Ver.5",
+   "power": null,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/zuru.gif",
+    "https://humulos.com/digimon/images/dot/dmc/zuru.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage I (Baby I)",
+    "attribute": "Free",
+    "stats": {
+     "minWeight": "4",
+     "healDoses": "0",
+     "hungerLoss": "3 Minutes",
+     "strengthLoss": "3 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Pagumon",
+      "options": [
+       "No requirements"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Pagumon",
+      "options": [
+       "No requirements"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "pagu",
+   "device": "15",
+   "version": "",
+   "name": "Pagumon",
+   "stageRoman": "II",
+   "level": "II",
+   "attribute": "Free",
+   "number": "05-01",
+   "release": "Ver.5",
+   "power": null,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/pagu.gif",
+    "https://humulos.com/digimon/images/dot/dmc/pagu.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage II (Baby II)",
+    "attribute": "Free",
+    "stats": {
+     "power": "0",
+     "minWeight": "8",
+     "sleepTime": "8:00 PM",
+     "healDoses": "1",
+     "hungerLoss": "30 Minutes",
+     "strengthLoss": "30 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Gazimon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Gizamon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Zurumon",
+      "options": [
+       "No requirements"
+      ]
+     },
+     {
+      "to": "Gazimon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Gizamon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "gazi",
+   "device": "15",
+   "version": "",
+   "name": "Gazimon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Virus",
+   "number": "05-02",
+   "release": "Ver.5",
+   "power": 30,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/gazi.gif",
+    "https://humulos.com/digimon/images/dot/dmc/gazi.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage III (Child)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "30",
+     "minWeight": "15",
+     "sleepTime": "9:00 PM",
+     "healDoses": "2",
+     "dp": "20",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Dark Tyranomon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Cyclomon",
+      "options": [
+       "4+ Care Mistakes, 5-23 Training, 2+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Devidramon",
+      "options": [
+       "0-3 Care Mistakes, 0-31 Training"
+      ]
+     },
+     {
+      "to": "Tuskmon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 2+ Overfeed, 0-4 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Raremon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-1 Overfeed",
+       "4+ Care Mistakes, 5+ Sleep Disturbances",
+       "4+ Care Mistakes, 5-23 Training, 3-4 Sleep Disturbances"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Pagumon",
+      "options": [
+       "0-3 Care Mistakes"
+      ]
+     },
+     {
+      "to": "Dark Tyranomon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Cyclomon",
+      "options": [
+       "4+ Care Mistakes, 5-23 Training, 2+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Devidramon",
+      "options": [
+       "0-3 Care Mistakes, 0-31 Training"
+      ]
+     },
+     {
+      "to": "Tuskmon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 2+ Overfeed, 0-4 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Raremon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-1 Overfeed",
+       "4+ Care Mistakes, 5+ Sleep Disturbances",
+       "4+ Care Mistakes, 5-23 Training, 3-4 Sleep Disturbances"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "giza",
+   "device": "15",
+   "version": "",
+   "name": "Gizamon",
+   "stageRoman": "III",
+   "level": "III",
+   "attribute": "Virus",
+   "number": "05-03",
+   "release": "Ver.5",
+   "power": 25,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/giza.gif",
+    "https://humulos.com/digimon/images/dot/dmc/giza.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage III (Child)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "25",
+     "minWeight": "15",
+     "sleepTime": "10:00 PM",
+     "healDoses": "2",
+     "dp": "20",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Flymon",
+      "options": [
+       "0-3 Care Mistakes, 0-7 Training",
+       "0-3 Care Mistakes, 24-31 Training",
+       "0-3 Care Mistakes, 8-23 Training, 4+ Overfeed",
+       "0-3 Care Mistakes, 8-23 Training, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Deltamon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 4+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Devidramon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Tuskmon",
+      "options": [
+       "0-3 Care Mistakes, 8-23 Training, 0-3 Overfeed, 3+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Raremon",
+      "options": [
+       "4+ Care Mistakes, 0-23 Training",
+       "4+ Care Mistakes, 0-3 Overfeed",
+       "4+ Care Mistakes, 3+ Sleep Disturbances"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Pagumon",
+      "options": [
+       "4+ Care Mistakes"
+      ]
+     },
+     {
+      "to": "Flymon",
+      "options": [
+       "0-3 Care Mistakes, 0-7 Training",
+       "0-3 Care Mistakes, 24-31 Training",
+       "0-3 Care Mistakes, 8-23 Training, 4+ Overfeed",
+       "0-3 Care Mistakes, 8-23 Training, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Deltamon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 4+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Devidramon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Tuskmon",
+      "options": [
+       "0-3 Care Mistakes, 8-23 Training, 0-3 Overfeed, 3+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Raremon",
+      "options": [
+       "4+ Care Mistakes, 0-23 Training",
+       "4+ Care Mistakes, 0-3 Overfeed",
+       "4+ Care Mistakes, 3+ Sleep Disturbances"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "darktyrano",
+   "device": "15",
+   "version": "",
+   "name": "Dark Tyranomon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-04",
+   "release": "Ver.5",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/darktyrano.gif",
+    "https://humulos.com/digimon/images/dot/dmc/darktyrano.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "50",
+     "minWeight": "40",
+     "sleepTime": "10:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Metal Tyranomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Gazimon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Metal Tyranomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "cyclo",
+   "device": "15",
+   "version": "",
+   "name": "Cyclomon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-05",
+   "release": "Ver.5",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/cyclo.gif",
+    "https://humulos.com/digimon/images/dot/dmc/cyclo.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "45",
+     "minWeight": "40",
+     "sleepTime": "11:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Nanomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Gazimon",
+      "options": [
+       "4+ Care Mistakes, 5-23 Training, 2+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Nanomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "devidra",
+   "device": "15",
+   "version": "",
+   "name": "Devidramon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-06",
+   "release": "Ver.5",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/devidra.gif",
+    "https://humulos.com/digimon/images/dot/dmc/devidra.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "50",
+     "minWeight": "30",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Metal Tyranomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Gazimon",
+      "options": [
+       "0-3 Care Mistakes, 0-31 Training"
+      ]
+     },
+     {
+      "to": "Gizamon",
+      "options": [
+       "0-3 Care Mistakes, 32+ Training"
+      ]
+     },
+     {
+      "to": "Metal Tyranomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "tusk",
+   "device": "15",
+   "version": "",
+   "name": "Tuskmon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-07",
+   "release": "Ver.5",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/tusk.gif",
+    "https://humulos.com/digimon/images/dot/dmc/tusk.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "45",
+     "minWeight": "40",
+     "sleepTime": "10:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Nanomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Gazimon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 2+ Overfeed, 0-4 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Gizamon",
+      "options": [
+       "0-3 Care Mistakes, 8-23 Training, 0-3 Overfeed, 3+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Nanomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "fly",
+   "device": "15",
+   "version": "",
+   "name": "Flymon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-08",
+   "release": "Ver.5",
+   "power": 50,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/fly.gif",
+    "https://humulos.com/digimon/images/dot/dmc/fly.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "50",
+     "minWeight": "20",
+     "sleepTime": "10:00 PM",
+     "healDoses": "1",
+     "dp": "30",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Metal Tyranomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Gizamon",
+      "options": [
+       "0-3 Care Mistakes, 0-7 Training",
+       "0-3 Care Mistakes, 24-31 Training",
+       "0-3 Care Mistakes, 8-23 Training, 4+ Overfeed",
+       "0-3 Care Mistakes, 8-23 Training, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Metal Tyranomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "delta",
+   "device": "15",
+   "version": "",
+   "name": "Deltamon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-09",
+   "release": "Ver.5",
+   "power": 45,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/delta.gif",
+    "https://humulos.com/digimon/images/dot/dmc/delta.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "45",
+     "minWeight": "30",
+     "sleepTime": "9:00 PM",
+     "healDoses": "2",
+     "dp": "30",
+     "hungerLoss": "38 Minutes",
+     "strengthLoss": "38 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Nanomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Gizamon",
+      "options": [
+       "4+ Care Mistakes, 24+ Training, 4+ Overfeed, 0-2 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Nanomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "rare",
+   "device": "15",
+   "version": "",
+   "name": "Raremon",
+   "stageRoman": "IV",
+   "level": "IV",
+   "attribute": "Virus",
+   "number": "05-10",
+   "release": "Ver.5",
+   "power": 40,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/rare.gif",
+    "https://humulos.com/digimon/images/dot/dmc/rare.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage IV (Adult)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "40",
+     "minWeight": "20",
+     "sleepTime": "10:00 PM",
+     "healDoses": "3",
+     "dp": "30",
+     "hungerLoss": "28 Minutes",
+     "strengthLoss": "28 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Ex-Tyranomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Gazimon",
+      "options": [
+       "4+ Care Mistakes, 0-4 Training",
+       "4+ Care Mistakes, 0-1 Overfeed",
+       "4+ Care Mistakes, 5+ Sleep Disturbances",
+       "4+ Care Mistakes, 5-23 Training, 3-4 Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Gizamon",
+      "options": [
+       "4+ Care Mistakes, 0-23 Training",
+       "4+ Care Mistakes, 0-3 Overfeed",
+       "4+ Care Mistakes, 3+ Sleep Disturbances"
+      ]
+     },
+     {
+      "to": "Ex-Tyranomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "metaltyrano",
+   "device": "15",
+   "version": "",
+   "name": "Metal Tyranomon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "05-11",
+   "release": "Ver.5",
+   "power": 100,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/metaltyrano.gif",
+    "https://humulos.com/digimon/images/dot/dmc/metaltyrano.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "100",
+     "minWeight": "40",
+     "sleepTime": "10:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Mugendramon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Dark Tyranomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Devidramon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Flymon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Mugendramon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "nano",
+   "device": "15",
+   "version": "",
+   "name": "Nanomon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Virus",
+   "number": "05-12",
+   "release": "Ver.5",
+   "power": 85,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/nano.gif",
+    "https://humulos.com/digimon/images/dot/dmc/nano.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "85",
+     "minWeight": "5",
+     "sleepTime": "9:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Raidenmon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Cyclomon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Tuskmon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Deltamon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Raidenmon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "extyrano",
+   "device": "15",
+   "version": "",
+   "name": "Ex-Tyranomon",
+   "stageRoman": "V",
+   "level": "V",
+   "attribute": "Vaccine",
+   "number": "05-13",
+   "release": "Ver.5",
+   "power": 100,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/extyrano.gif",
+    "https://humulos.com/digimon/images/dot/dmc/extyrano.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage V (Perfect)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "100",
+     "minWeight": "40",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "40",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Gaioumon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Raremon",
+      "options": [
+       "15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Gaioumon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "mugendra",
+   "device": "15",
+   "version": "",
+   "name": "Mugendramon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "05-14",
+   "release": "Ver.5",
+   "power": 170,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/mugendra.gif",
+    "https://humulos.com/digimon/images/dot/dmc/mugendra.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "170",
+     "minWeight": "50",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [
+     {
+      "to": "Millenniumon",
+      "options": [
+       "Jogress with Chimairamon from Ver.3"
+      ]
+     },
+     {
+      "to": "Chaosdramon",
+      "options": [
+       "Jogress with Darkdramon from Ver.4"
+      ]
+     }
+    ],
+    "evolvesFrom": [
+     {
+      "to": "Metal Tyranomon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     },
+     {
+      "to": "Millenniumon",
+      "options": [
+       "Jogress with Chimairamon from Ver.3"
+      ]
+     },
+     {
+      "to": "Chaosdramon",
+      "options": [
+       "Jogress with Darkdramon from Ver.4"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "raiden",
+   "device": "15",
+   "version": "",
+   "name": "Raidenmon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "05-15",
+   "release": "Ver.5",
+   "power": 150,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/raiden.gif",
+    "https://humulos.com/digimon/images/dot/dmc/raiden.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "150",
+     "minWeight": "50",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Nanomon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "gaiou",
+   "device": "15",
+   "version": "",
+   "name": "Gaioumon",
+   "stageRoman": "VI",
+   "level": "VI",
+   "attribute": "Virus",
+   "number": "05-16",
+   "release": "Ver.5",
+   "power": 180,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/gaiou.gif",
+    "https://humulos.com/digimon/images/dot/dmc/gaiou.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI (Ultimate)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "180",
+     "minWeight": "38",
+     "sleepTime": "11:00 PM",
+     "healDoses": "2",
+     "dp": "50",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Ex-Tyranomon",
+      "options": [
+       "0-1 Care Mistakes, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "omega_a",
+   "device": "15",
+   "version": "",
+   "name": "Omegamon Alter-S",
+   "stageRoman": "VI+",
+   "level": "VI+",
+   "attribute": "Virus",
+   "number": "17-17",
+   "release": "Ver.1 | Ver.2",
+   "power": 200,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/omega_a.gif",
+    "https://humulos.com/digimon/images/dot/dmc/omega_a.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI+ (Super Ultimate)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "200",
+     "minWeight": "40",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "66 Minutes",
+     "strengthLoss": "66 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Blitz Greymon",
+      "options": [
+       "Jogress with Cres Garurumon from Ver.2"
+      ]
+     },
+     {
+      "to": "Cres Garurumon",
+      "options": [
+       "Jogress with Blitz Greymon from Ver.1"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "chaosdra",
+   "device": "15",
+   "version": "",
+   "name": "Chaosdramon",
+   "stageRoman": "VI+",
+   "level": "VI+",
+   "attribute": "Virus",
+   "number": "17-18",
+   "release": "Ver.4 | Ver.5",
+   "power": 200,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/chaosdra.gif",
+    "https://humulos.com/digimon/images/dot/dmc/chaosdra.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI+ (Super Ultimate)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "200",
+     "minWeight": "50",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "66 Minutes",
+     "strengthLoss": "66 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Darkdramon",
+      "options": [
+       "Jogress with Mugendramon from Ver.5"
+      ]
+     },
+     {
+      "to": "Mugendramon",
+      "options": [
+       "Jogress with Darkdramon from Ver.4"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "chaos",
+   "device": "15",
+   "version": "",
+   "name": "Chaosmon",
+   "stageRoman": "VI+",
+   "level": "VI+",
+   "attribute": "Vaccine",
+   "number": "18-18",
+   "release": "Ver.3 | Ver.4",
+   "power": 200,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/chaos.gif",
+    "https://humulos.com/digimon/images/dot/dmc/chaos.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI+ (Super Ultimate)",
+    "attribute": "Vaccine",
+    "stats": {
+     "power": "200",
+     "minWeight": "32",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "48 Minutes",
+     "strengthLoss": "48 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Bancho Leomon",
+      "options": [
+       "Jogress with Darkdramon from Ver.4"
+      ]
+     },
+     {
+      "to": "Darkdramon",
+      "options": [
+       "Jogress with Bancho Leomon from Ver.3"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  },
+  {
+   "key": "millenniu",
+   "device": "15",
+   "version": "",
+   "name": "Millenniumon",
+   "stageRoman": "VI+",
+   "level": "VI+",
+   "attribute": "Virus",
+   "number": "19-17",
+   "release": "Ver.3 | Ver.5",
+   "power": 200,
+   "animations": [
+    "https://humulos.com/digimon/images/dot/dmc/frame2/millenniu.gif",
+    "https://humulos.com/digimon/images/dot/dmc/millenniu.gif"
+   ],
+   "chartPage": "dmc",
+   "details": {
+    "stageText": "Stage VI+ (Super Ultimate)",
+    "attribute": "Virus",
+    "stats": {
+     "power": "200",
+     "minWeight": "40",
+     "sleepTime": "11:00 PM",
+     "healDoses": "1",
+     "dp": "50",
+     "hungerLoss": "59 Minutes",
+     "strengthLoss": "59 Minutes"
+    },
+    "evolvesTo": [],
+    "evolvesFrom": [
+     {
+      "to": "Chimairamon",
+      "options": [
+       "Jogress with Mugendramon from Ver.5"
+      ]
+     },
+     {
+      "to": "Mugendramon",
+      "options": [
+       "Jogress with Chimairamon from Ver.3"
+      ]
+     }
+    ]
+   },
+   "cardEmpty": false,
+   "cardMissing": false,
+   "cardSource": "roster"
+  }
+ ]
+}

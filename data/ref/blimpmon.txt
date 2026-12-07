@@ -1,0 +1,14 @@
+Blimpmon
+Adult | Data
+power 48 (derived)
+
+-- evolves to --
+> Master Blimpmon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,13 @@
+{
+  "source_image_sha256": "182a31d43108b851e0ff185906b3427633237ae8249882b04690303a3f1a9ab4",
+  "source_address": "0x3c135ee8",
+  "drawing_function": "0x42000ef8",
+  "count": 8,
+  "width": 16,
+  "height": 16,
+  "bytes_per_frame": 512,
+  "endianness": "little",
+  "pixel_format": "RGB565",
+  "transparent_pixel": "0xffff",
+  "payload_sha256": "80ca152aec5fa9452bc68487d950871199988eb67da570dd4c311beafc2217db"
+}

@@ -1,0 +1,12 @@
+Bancho Mamemon
+Ultimate | Data
+power 150
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+dmc-v1, digiflip, humulos-dmc

@@ -1,0 +1,14 @@
+Nyokimon
+Baby I | Free
+power 1
+
+-- evolves to --
+> Pyocomon
+  PEN:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

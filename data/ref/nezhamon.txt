@@ -1,0 +1,23 @@
+Nezhamon
+Ultimate | Data
+power 165
+
+-- evolves to --
+> Nezhamon: Crimson Mode
+  PEN:
+    mode change
+> Shakamon
+  PEN:
+    online battles 20+
+    jogress with Erlangmon from the
+    Saiyu
+    Warriors Pendulum Color
+    jogress with Takutoumon from the
+    Saiyu
+    Warriors Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

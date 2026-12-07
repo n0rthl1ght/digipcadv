@@ -1,0 +1,25 @@
+Tesla Jellymon
+Adult | Data
+power 60
+
+-- evolves to --
+> Thetismon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Zudomon
+  PEN:
+    jogress with Vaccine Stage IV
+> Mega Seadramon
+  PEN:
+    jogress with Data Stage IV
+> Marin Devimon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

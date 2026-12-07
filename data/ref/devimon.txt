@@ -1,0 +1,28 @@
+Devimon
+Adult | Virus
+power 50
+
+-- evolves to --
+> Metal Greymon (Virus)
+  DMC:
+    battles 15+, win ratio roll, 80%+
+    win
+> Vamdemon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Lady Devimon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+> Death Meramon
+  PEN:
+    jogress with Vaccine Stage IV
+
+-- line --
+roster
+
+-- sources --
+dmc-v1, digiflip, humulos-dmc,
+humulos-penc

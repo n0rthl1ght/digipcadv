@@ -1,0 +1,23 @@
+Grand Galemon
+Perfect | Data
+power 110
+
+-- evolves to --
+> Zephagamon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+    jogress with Data Stage V
+> Ulforce V-dramon
+  PEN:
+    jogress with Vaccine Stage V
+> Pinochimon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

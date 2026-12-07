@@ -1,0 +1,70 @@
+{
+  "source": "cardputer-dump/partitions/digiad.bin",
+  "source_sha256": "df8da96c53e9ff030175f192e68228397eeedcbd8582155fa000284a886cd55b",
+  "palette_irom": "0x42007744",
+  "sprites": [
+    {
+      "stage": 0,
+      "name_zh": "数码蛋",
+      "name_en": "Digi-Egg",
+      "stage_zh": "数据蛋",
+      "table_offset": "0x14384",
+      "sprite_offset": "0x13f0a",
+      "sha256": "15b669cb3481bfd6dae2c5d2920223c0d942c73b7d200559883f2f5dcd4cd698"
+    },
+    {
+      "stage": 1,
+      "name_zh": "黑球兽",
+      "name_en": "Botamon",
+      "stage_zh": "幼年期一",
+      "table_offset": "0x14390",
+      "sprite_offset": "0x13b09",
+      "sha256": "d52d91404c9fb434b9abdb26e3fc099f61b8ec9a177a8fa625b24ed605517fd4"
+    },
+    {
+      "stage": 2,
+      "name_zh": "滚球兽",
+      "name_en": "Koromon",
+      "stage_zh": "幼年期二",
+      "table_offset": "0x1439c",
+      "sprite_offset": "0x13708",
+      "sha256": "b659e1adccf0b6ab24e09c7c53b865dec7f82bbcc33b1e0cea1812e8f65397f8"
+    },
+    {
+      "stage": 3,
+      "name_zh": "亚古兽",
+      "name_en": "Agumon",
+      "stage_zh": "成长期",
+      "table_offset": "0x143a8",
+      "sprite_offset": "0x13307",
+      "sha256": "1ec912f540da2da0f159b33d7dab0c1ea44ff7223ecae85f5e1e59e4a268045f"
+    },
+    {
+      "stage": 4,
+      "name_zh": "暴龙兽",
+      "name_en": "Greymon",
+      "stage_zh": "成熟期",
+      "table_offset": "0x143b4",
+      "sprite_offset": "0x12f06",
+      "sha256": "c440a33e5a6d2ca2f4c96b00b9596784536f511c08df7de2fa497d502911ea40"
+    },
+    {
+      "stage": 5,
+      "name_zh": "机械暴龙兽",
+      "name_en": "MetalGreymon",
+      "stage_zh": "完全体",
+      "table_offset": "0x143c0",
+      "sprite_offset": "0x12b05",
+      "sha256": "eb858161fdc0b7fe77ed343e67d14b8ddc5dd98713c15e2efe4da2e32506ef79"
+    },
+    {
+      "stage": 6,
+      "name_zh": "战斗暴龙兽",
+      "name_en": "WarGreymon",
+      "stage_zh": "究极体",
+      "table_offset": "0x143cc",
+      "sprite_offset": "0x12704",
+      "sha256": "3f5760b56c87e803a1a34a6191e401bfe9ee0cbfa90bd504d387aa27a905769c"
+    }
+  ]
+}

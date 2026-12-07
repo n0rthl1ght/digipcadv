@@ -1,0 +1,31 @@
+Toy Agumon
+Child | Vaccine
+power 10
+
+-- evolves to --
+> Greymon
+  PEN:
+    condition hearts 1+, effort hearts
+    3+
+> Thunderballmon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-2
+> Clockmon
+  PEN:
+    condition hearts 0, effort hearts
+    3+
+> Mechanorimon
+  PEN:
+    condition hearts 0, effort hearts
+    1-2
+> Revolmon
+  PEN:
+    condition hearts 0, effort hearts
+    0
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

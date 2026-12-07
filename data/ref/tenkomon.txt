@@ -1,0 +1,23 @@
+Tenkomon
+Adult | Virus
+power 60
+
+-- evolves to --
+> Sekkamon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Shishimamon
+  PEN:
+    jogress with Vaccine Stage IV
+> Darumamon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

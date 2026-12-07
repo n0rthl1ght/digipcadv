@@ -1,0 +1,4 @@
+{
+ "_comment": "Manual power values for species that no source publishes. Key is the species name exactly as it appears in data/reports/missing-power.md. Set a number (the same 0-240 scale the charts use), leave null to keep it unfilled. Values here are labelled 'manual' in the database so they never blend into recovered data.",
+ "_example_agumon_black": 30
+}

@@ -1,0 +1,23 @@
+Jyagamon
+Perfect | Vaccine
+power 80
+
+-- evolves to --
+> Blastmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Herakle Kabuterimon
+  PEN:
+    jogress with Vaccine or Data Stage
+    V
+> Saber Leomon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

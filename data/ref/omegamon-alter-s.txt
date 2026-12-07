@@ -1,0 +1,12 @@
+Omegamon Alter-S
+Super Ultimate | Virus
+power 200
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+dmc-v1, digiflip, humulos-dmc

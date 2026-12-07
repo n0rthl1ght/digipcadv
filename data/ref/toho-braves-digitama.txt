@@ -1,0 +1,13 @@
+Toho Braves Digitama
+Digitama | Free
+
+-- evolves to --
+> Tomorimon
+  HUM:
+    no requirements
+
+-- line --
+humulos-tbrc
+
+-- sources --
+humulos:tbrc:digitama

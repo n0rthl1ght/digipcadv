@@ -1,0 +1,27 @@
+Kamemon
+Child | Data
+power 15
+
+-- evolves to --
+> Gawappamon
+  PEN:
+    condition hearts 1+, effort hearts
+    3+
+> Xiquemon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-2
+> Hakubamon
+  PEN:
+    condition hearts 0, effort hearts
+    2+
+> Hanumon
+  PEN:
+    condition hearts 0, effort hearts
+    0-1
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

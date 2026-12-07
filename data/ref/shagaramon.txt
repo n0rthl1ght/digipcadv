@@ -1,0 +1,14 @@
+Shagaramon
+Ultimate | Data
+power 155
+
+-- evolves to --
+> Shakamon
+  PEN:
+    online battles 20+
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

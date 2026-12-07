@@ -1,0 +1,35 @@
+Were Garurumon
+Perfect | Vaccine
+power 96
+
+-- evolves to --
+> Anubimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Skull Mammon
+  PEN:
+    jogress with Vaccine or Data Stage
+    V
+> Noble Pumpmon
+  PEN:
+    jogress with Virus Stage V
+> Metal Garurumon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+    jogress with Data Stage V
+> Dominimon
+  PEN:
+    jogress with Vaccine Stage V
+> Quantumon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

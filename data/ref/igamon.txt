@@ -1,0 +1,37 @@
+Igamon
+Adult | Data
+power 32
+
+-- evolves to --
+> Metal Mamemon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Metal Greymon (Vaccine)
+  PEN:
+    jogress with Jogress with Vaccine
+    Stage IV
+> Canoweissmon
+  PEN:
+    jogress with Jogress with Vaccine
+    Stage IV
+> Were Garurumon
+  PEN:
+    jogress with Data Stage IV
+> Angewomon
+  PEN:
+    jogress with Jogress with Virus
+    Stage
+    IV
+> Regulusmon
+  PEN:
+    jogress with Jogress with Virus
+    Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

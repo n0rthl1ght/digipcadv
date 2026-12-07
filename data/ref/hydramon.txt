@@ -1,0 +1,19 @@
+Hydramon
+Ultimate | Virus
+power 160
+
+-- evolves to --
+> Cernumon
+  PEN:
+    jogress with Griffomon from the
+    Wind
+    Guardians Pendulum Color
+    jogress with Pinochimon from the
+    Wind
+    Guardians Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,21 @@
+Scumon
+Adult | Virus
+power 40
+
+-- evolves to --
+> Etemon
+  DMC:
+    training 0-39, battles 15+, win
+    ratio
+    roll, 80%+ win
+> Chimairamon
+  DMC:
+    training 40+, battles 15+, win
+    ratio
+    roll, 80%+ win
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

@@ -1,0 +1,27 @@
+Loogamon
+Child | Virus
+power 25
+
+-- evolves to --
+> Loogarmon
+  PEN:
+    condition hearts 1+, effort hearts
+    3+
+> Dokugumon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-2
+> Hanumon
+  PEN:
+    condition hearts 0, effort hearts
+    4
+> Bakemon
+  PEN:
+    condition hearts 0, effort hearts
+    0-3
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

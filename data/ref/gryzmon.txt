@@ -1,0 +1,17 @@
+Gryzmon
+Adult | Vaccine
+power 48 (derived)
+
+-- evolves to --
+> Nanomon
+  CUR:
+    no requirements
+> Great Gryzmon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

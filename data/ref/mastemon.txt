@@ -1,0 +1,12 @@
+Mastemon
+Super Ultimate | Vaccine
+power 195
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

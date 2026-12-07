@@ -1,0 +1,16 @@
+Metal Tyranomon
+Perfect | Virus
+power 100
+
+-- evolves to --
+> Mugendramon
+  DMC:
+    care mistakes 0-1, battles 15+,
+    win
+    ratio roll, 80%+ win
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

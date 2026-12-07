@@ -1,0 +1,21 @@
+Hi-Commandramon
+Adult | Virus
+power 60
+
+-- evolves to --
+> Cargodramon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+    jogress with Data or Virus Stage
+    IV
+> Megadramon
+  PEN:
+    jogress with Vaccine Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,25 @@
+Death Meramon
+Perfect | Data
+power 88
+
+-- evolves to --
+> Boltmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Noble Pumpmon
+  PEN:
+    jogress with Data Stage V
+> Skull Mammon
+  PEN:
+    jogress with Vaccine Stage V
+> Demon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,26 @@
+Darumamon
+Perfect | Vaccine
+power 96
+
+-- evolves to --
+> Ariemon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Amaterasumon
+  PEN:
+    jogress with Vaccine or Data Stage
+    V
+    jogress with Shishimamon from the
+    Toho
+    Braves Pendulum Color
+> Zanbamon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

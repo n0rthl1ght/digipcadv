@@ -1,0 +1,25 @@
+Starmon
+Adult | Data
+power 32
+
+-- evolves to --
+> Piccolomon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Angewomon
+  PEN:
+    jogress with Vaccine Stage IV
+> Triceramon
+  PEN:
+    jogress with Data Stage IV
+> Tonosama Gekomon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

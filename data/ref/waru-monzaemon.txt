@@ -1,0 +1,22 @@
+Waru Monzaemon
+Perfect | Virus
+power 88
+
+-- evolves to --
+> Venom Vamdemon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Metal Garurumon
+  PEN:
+    jogress with Vaccine Stage V
+> Zeke Greymon
+  PEN:
+    jogress with Data or Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

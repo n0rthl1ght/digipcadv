@@ -1,0 +1,28 @@
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+# The link battle needs Wi-Fi, ESP-NOW and lwIP, which pushed the image past the
+# 1 MB default single-app partition (0x12b380 against 0x100000). The large single
+# app partition gives 1.5 MB. This changes the partition table, so the device must
+# be flashed in full once -- an app-only flash keeps the old 1 MB layout and will
+# refuse the image.
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+# Long sprite names live on the SD card; 8.3-only FAT hides them.
+CONFIG_FATFS_LFN_HEAP=y
+
+# The USB-Serial/JTAG console is the only console the Cardputer exposes on USB-C;
+# UART0 is not wired to the connector, so the default would leave the board mute.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+CONFIG_ESP_CONSOLE_UART_NUM=-1
+# Display + M5Unified init overflow the default 3.5 KB main task stack.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+# Point-to-point support is pulled in by the network stack and was enabled on the
+# device that this firmware was developed against.
+CONFIG_PPP_SUPPORT=y
+CONFIG_LWIP_PPP_SUPPORT=y
+CONFIG_LWIP_PPP_ENABLE_IPV6=y
+CONFIG_LWIP_PPP_VJ_HEADER_COMPRESSION=y
+# No speech models: they add hundreds of kilobytes to an image that has 4% left.
+CONFIG_SR_MN_CN_NONE=y
+CONFIG_SR_MN_EN_NONE=y

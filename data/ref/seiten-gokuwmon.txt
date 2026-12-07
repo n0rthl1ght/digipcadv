@@ -1,0 +1,17 @@
+Seiten Gokuwmon
+Ultimate | Virus
+power 180
+
+-- evolves to --
+> Shakamon
+  PEN:
+    online battles 20+
+    jogress with Tengumon from the
+    Toho
+    Braves Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

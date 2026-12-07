@@ -1,0 +1,23 @@
+Musyamon
+Adult | Virus
+power 36
+
+-- evolves to --
+> Oboromon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Karakurumon
+  PEN:
+    jogress with Vaccine Stage IV
+> Karatenmon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

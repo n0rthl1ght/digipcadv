@@ -1,0 +1,27 @@
+Mococomon
+Baby II | Free
+power 2
+
+-- evolves to --
+> Kakamon
+  PEN:
+    condition hearts 1+, effort hearts
+    4
+> Fujamon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-3
+> Takinmon
+  PEN:
+    condition hearts 0, effort hearts
+    1+
+> Kamemon
+  PEN:
+    condition hearts 0, effort hearts
+    0
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

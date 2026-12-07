@@ -1,0 +1,25 @@
+Gawappamon
+Adult | Data
+power 44
+
+-- evolves to --
+> Sagomon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Huankunmon
+  PEN:
+    jogress with Vaccine Stage IV
+> Pandamon
+  PEN:
+    jogress with Data Stage IV
+> Xingtianmon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

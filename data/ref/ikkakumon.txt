@@ -1,0 +1,23 @@
+Ikkakumon
+Adult | Vaccine
+power 36
+
+-- evolves to --
+> Zudomon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Whamon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Anomalocarimon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

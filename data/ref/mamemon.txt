@@ -1,0 +1,16 @@
+Mamemon
+Perfect | Data
+power 85
+
+-- evolves to --
+> Bancho Mamemon
+  DMC:
+    care mistakes 0-1, battles 15+,
+    win
+    ratio roll, 80%+ win
+
+-- line --
+roster
+
+-- sources --
+dmc-v1, digiflip, humulos-dmc

@@ -1,0 +1,23 @@
+Gekomon
+Adult | Virus
+power 36
+
+-- evolves to --
+> Tonosama Gekomon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Triceramon
+  PEN:
+    jogress with Vaccine Stage IV
+> Okuwamon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

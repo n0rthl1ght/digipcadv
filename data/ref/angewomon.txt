@@ -1,0 +1,38 @@
+Angewomon
+Perfect | Vaccine
+power 105
+
+-- evolves to --
+> Holydramon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Herakle Kabuterimon
+  PEN:
+    jogress with Vaccine or Data Stage
+    V
+> Metal Etemon
+  PEN:
+    jogress with Virus Stage V
+> Mastemon
+  PEN:
+    jogress with Lady Devimon from the
+    Nightmare Soliders Pendulum Color
+    jogress with Lady Devimon from the
+    Nightmare Soldiers Pendulum Color
+> Quantumon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+    jogress with Data or Virus Stage V
+> Dominimon
+  PEN:
+    jogress with Vaccine Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,28 @@
+Gokuwmon
+Perfect | Virus
+power 92
+
+-- evolves to --
+> Seiten Gokuwmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+    jogress with Cho-Hakkaimon from
+    the
+    Saiyu Warriors Pendulum Color
+    jogress with Sagomon from the
+    Saiyu
+    Warriors Pendulum Color
+> Nezhamon
+  PEN:
+    jogress with Vaccine Stage V
+> Dijiangmon
+  PEN:
+    jogress with Data or Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

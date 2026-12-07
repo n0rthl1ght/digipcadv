@@ -1,0 +1,27 @@
+Gammamon
+Child | Virus
+power 25
+
+-- evolves to --
+> Betel Gammamon
+  PEN:
+    condition hearts 1+, effort hearts
+    3-4
+> Kaus Gammamon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-2
+> Gulus Gammamon
+  PEN:
+    condition hearts 0, effort hearts
+    2+
+> Wezen Gammamon
+  PEN:
+    condition hearts 0, effort hearts
+    0-1
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

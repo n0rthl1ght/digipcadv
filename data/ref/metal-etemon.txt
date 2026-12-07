@@ -1,0 +1,17 @@
+Metal Etemon
+Ultimate | Virus
+power 140
+
+-- evolves to --
+> Tlalocmon
+  PEN:
+    jogress with Saber Leomon from the
+    Nature Spirits Pendulum Color
+    jogress with El Doradimon from the
+    Nature Spirits Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

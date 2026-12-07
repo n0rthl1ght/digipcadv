@@ -1,0 +1,23 @@
+Tortamon
+Adult | Vaccine
+power 40
+
+-- evolves to --
+> Atlur Kabuterimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Jyagamon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Piccolomon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

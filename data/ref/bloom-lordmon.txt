@@ -1,0 +1,12 @@
+Bloom Lordmon
+Ultimate | Vaccine
+power 150
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+humulos-dmc

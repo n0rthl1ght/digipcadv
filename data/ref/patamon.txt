@@ -1,0 +1,34 @@
+Patamon
+Child | Data
+power 30
+
+-- evolves to --
+> Unimon
+  DMC:
+    care mistakes 0-3, training 32+
+> Centaurmon
+  DMC:
+    care mistakes 4+, training 5-23,
+    overfeed 2+, sleep disturbance 0-2
+> Ogremon
+  DMC:
+    care mistakes 0-3, training 0-31
+> Bakemon
+  DMC:
+    care mistakes 4+, training 24+,
+    overfeed 2+, sleep disturbance 0-4
+> Scumon
+  DMC:
+    care mistakes 4+, training 0-4
+    care mistakes 4+, overfeed 0-1
+    care mistakes 4+, sleep
+    disturbance 5+
+    care mistakes 4+, training 5-23,
+    sleep
+    disturbance 3-4
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

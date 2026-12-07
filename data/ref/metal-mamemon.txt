@@ -1,0 +1,40 @@
+Metal Mamemon
+Perfect | Data
+power 85
+
+-- evolves to --
+> Cres Garurumon
+  DMC:
+    care mistakes 0-1, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Quantumon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+    jogress with Jogress with Virus
+    Stage
+    V
+> War Greymon
+  PEN:
+    jogress with Jogress with Vaccine
+    Stage V
+> Siriusmon
+  PEN:
+    jogress with Jogress with Vaccine
+    Stage V
+> Metal Garurumon
+  PEN:
+    jogress with Data Stage V
+> Arcturusmon
+  PEN:
+    jogress with Jogress with Virus
+    Stage
+    V
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc, humulos-penc

@@ -1,0 +1,3109 @@
+{
+ "_comment": "Flat SD layout. The firmware derives the same slug from a species name, so no table is embedded.",
+ "files": [
+  {
+   "name": "Aegiochusmon",
+   "slug": "aegiochusmon",
+   "file": "/DigiADV/sprites/aegiochusmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Aegiomon",
+   "slug": "aegiomon",
+   "file": "/DigiADV/sprites/aegiomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Aegisdramon",
+   "slug": "aegisdramon",
+   "file": "/DigiADV/sprites/aegisdramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Aero V-dramon",
+   "slug": "aero-v-dramon",
+   "file": "/DigiADV/sprites/aero-v-dramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Agumon",
+   "slug": "agumon",
+   "file": "/DigiADV/sprites/agumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Airdramon",
+   "slug": "airdramon",
+   "file": "/DigiADV/sprites/airdramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Amaterasumon",
+   "slug": "amaterasumon",
+   "file": "/DigiADV/sprites/amaterasumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ambromon",
+   "slug": "ambromon",
+   "file": "/DigiADV/sprites/ambromon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Amphimon",
+   "slug": "amphimon",
+   "file": "/DigiADV/sprites/amphimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Andiramon (Deva)",
+   "slug": "andiramon-deva",
+   "file": "/DigiADV/sprites/andiramon-deva.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Andromon",
+   "slug": "andromon",
+   "file": "/DigiADV/sprites/andromon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Angemon",
+   "slug": "angemon",
+   "file": "/DigiADV/sprites/angemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Angewomon",
+   "slug": "angewomon",
+   "file": "/DigiADV/sprites/angewomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Angoramon",
+   "slug": "angoramon",
+   "file": "/DigiADV/sprites/angoramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Anomalocarimon",
+   "slug": "anomalocarimon",
+   "file": "/DigiADV/sprites/anomalocarimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Anubimon",
+   "slug": "anubimon",
+   "file": "/DigiADV/sprites/anubimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Apollomon",
+   "slug": "apollomon",
+   "file": "/DigiADV/sprites/apollomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Apollomon Whispered",
+   "slug": "apollomon-whispered",
+   "file": "/DigiADV/sprites/apollomon-whispered.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Arcturusmon",
+   "slug": "arcturusmon",
+   "file": "/DigiADV/sprites/arcturusmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ariemon",
+   "slug": "ariemon",
+   "file": "/DigiADV/sprites/ariemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Astral Sentinel Digitama",
+   "slug": "astral-sentinel-digitama",
+   "file": "/DigiADV/sprites/astral-sentinel-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": true
+  },
+  {
+   "name": "Asuramon",
+   "slug": "asuramon",
+   "file": "/DigiADV/sprites/asuramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Atlur Kabuterimon",
+   "slug": "atlur-kabuterimon",
+   "file": "/DigiADV/sprites/atlur-kabuterimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Bacchusmon",
+   "slug": "bacchusmon",
+   "file": "/DigiADV/sprites/bacchusmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Bacchusmon: Drunk Mode",
+   "slug": "bacchusmon-drunk-mode",
+   "file": "/DigiADV/sprites/bacchusmon-drunk-mode.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Bakemon",
+   "slug": "bakemon",
+   "file": "/DigiADV/sprites/bakemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Bakumon",
+   "slug": "bakumon",
+   "file": "/DigiADV/sprites/bakumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Bancho Leomon",
+   "slug": "bancho-leomon",
+   "file": "/DigiADV/sprites/bancho-leomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Bancho Mamemon",
+   "slug": "bancho-mamemon",
+   "file": "/DigiADV/sprites/bancho-mamemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Bearmon",
+   "slug": "bearmon",
+   "file": "/DigiADV/sprites/bearmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Betamon",
+   "slug": "betamon",
+   "file": "/DigiADV/sprites/betamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Betel Gammamon",
+   "slug": "betel-gammamon",
+   "file": "/DigiADV/sprites/betel-gammamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Big Mamemon",
+   "slug": "big-mamemon",
+   "file": "/DigiADV/sprites/big-mamemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Birdramon",
+   "slug": "birdramon",
+   "file": "/DigiADV/sprites/birdramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Blastmon",
+   "slug": "blastmon",
+   "file": "/DigiADV/sprites/blastmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Blimpmon",
+   "slug": "blimpmon",
+   "file": "/DigiADV/sprites/blimpmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Blitz Greymon",
+   "slug": "blitz-greymon",
+   "file": "/DigiADV/sprites/blitz-greymon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Bloom Lordmon",
+   "slug": "bloom-lordmon",
+   "file": "/DigiADV/sprites/bloom-lordmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Blossomon",
+   "slug": "blossomon",
+   "file": "/DigiADV/sprites/blossomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Boltmon",
+   "slug": "boltmon",
+   "file": "/DigiADV/sprites/boltmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Botamon",
+   "slug": "botamon",
+   "file": "/DigiADV/sprites/botamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Brigadramon",
+   "slug": "brigadramon",
+   "file": "/DigiADV/sprites/brigadramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Bubbmon",
+   "slug": "bubbmon",
+   "file": "/DigiADV/sprites/bubbmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Callismon",
+   "slug": "callismon",
+   "file": "/DigiADV/sprites/callismon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Candmon",
+   "slug": "candmon",
+   "file": "/DigiADV/sprites/candmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Canoweissmon",
+   "slug": "canoweissmon",
+   "file": "/DigiADV/sprites/canoweissmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Caprimon",
+   "slug": "caprimon",
+   "file": "/DigiADV/sprites/caprimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Cargodramon",
+   "slug": "cargodramon",
+   "file": "/DigiADV/sprites/cargodramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Celestial Walker Digitama",
+   "slug": "celestial-walker-digitama",
+   "file": "/DigiADV/sprites/celestial-walker-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": true
+  },
+  {
+   "name": "Centaurmon",
+   "slug": "centaurmon",
+   "file": "/DigiADV/sprites/centaurmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Cerberumon",
+   "slug": "cerberumon",
+   "file": "/DigiADV/sprites/cerberumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Cerberumon: Werewolf Mode",
+   "slug": "cerberumon-werewolf-mode",
+   "file": "/DigiADV/sprites/cerberumon-werewolf-mode.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ceresmon",
+   "slug": "ceresmon",
+   "file": "/DigiADV/sprites/ceresmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ceresmon: Medium",
+   "slug": "ceresmon-medium",
+   "file": "/DigiADV/sprites/ceresmon-medium.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Cernumon",
+   "slug": "cernumon",
+   "file": "/DigiADV/sprites/cernumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Chaosdramon",
+   "slug": "chaosdramon",
+   "file": "/DigiADV/sprites/chaosdramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Chaosmon",
+   "slug": "chaosmon",
+   "file": "/DigiADV/sprites/chaosmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Chimairamon",
+   "slug": "chimairamon",
+   "file": "/DigiADV/sprites/chimairamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Cho-Hakkaimon",
+   "slug": "cho-hakkaimon",
+   "file": "/DigiADV/sprites/cho-hakkaimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Choromon",
+   "slug": "choromon",
+   "file": "/DigiADV/sprites/choromon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Clockmon",
+   "slug": "clockmon",
+   "file": "/DigiADV/sprites/clockmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Coatlmon",
+   "slug": "coatlmon",
+   "file": "/DigiADV/sprites/coatlmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Cockatrimon",
+   "slug": "cockatrimon",
+   "file": "/DigiADV/sprites/cockatrimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Coelamon",
+   "slug": "coelamon",
+   "file": "/DigiADV/sprites/coelamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Commandramon",
+   "slug": "commandramon",
+   "file": "/DigiADV/sprites/commandramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Coronamon",
+   "slug": "coronamon",
+   "file": "/DigiADV/sprites/coronamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Corvumon",
+   "slug": "corvumon",
+   "file": "/DigiADV/sprites/corvumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Cres Garurumon",
+   "slug": "cres-garurumon",
+   "file": "/DigiADV/sprites/cres-garurumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Crescemon",
+   "slug": "crescemon",
+   "file": "/DigiADV/sprites/crescemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Cthyllamon",
+   "slug": "cthyllamon",
+   "file": "/DigiADV/sprites/cthyllamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Cyberdramon",
+   "slug": "cyberdramon",
+   "file": "/DigiADV/sprites/cyberdramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Cyclomon",
+   "slug": "cyclomon",
+   "file": "/DigiADV/sprites/cyclomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Dagomon",
+   "slug": "dagomon",
+   "file": "/DigiADV/sprites/dagomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Darcmon",
+   "slug": "darcmon",
+   "file": "/DigiADV/sprites/darcmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Dark Tyranomon",
+   "slug": "dark-tyranomon",
+   "file": "/DigiADV/sprites/dark-tyranomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Darkdramon",
+   "slug": "darkdramon",
+   "file": "/DigiADV/sprites/darkdramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Darumamon",
+   "slug": "darumamon",
+   "file": "/DigiADV/sprites/darumamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Death Meramon",
+   "slug": "death-meramon",
+   "file": "/DigiADV/sprites/death-meramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Deep Savers Digitama",
+   "slug": "deep-savers-digitama",
+   "file": "/DigiADV/sprites/deep-savers-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Deltamon",
+   "slug": "deltamon",
+   "file": "/DigiADV/sprites/deltamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Delumon",
+   "slug": "delumon",
+   "file": "/DigiADV/sprites/delumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Demon",
+   "slug": "demon",
+   "file": "/DigiADV/sprites/demon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Devidramon",
+   "slug": "devidramon",
+   "file": "/DigiADV/sprites/devidramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Devimon",
+   "slug": "devimon",
+   "file": "/DigiADV/sprites/devimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Dianamon",
+   "slug": "dianamon",
+   "file": "/DigiADV/sprites/dianamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Diarbbitmon",
+   "slug": "diarbbitmon",
+   "file": "/DigiADV/sprites/diarbbitmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Digi-Egg",
+   "slug": "digi-egg",
+   "file": "/DigiADV/sprites/digi-egg.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Digitamamon",
+   "slug": "digitamamon",
+   "file": "/DigiADV/sprites/digitamamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Dijiangmon",
+   "slug": "dijiangmon",
+   "file": "/DigiADV/sprites/dijiangmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Dobermon",
+   "slug": "dobermon",
+   "file": "/DigiADV/sprites/dobermon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Dokugumon",
+   "slug": "dokugumon",
+   "file": "/DigiADV/sprites/dokugumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Dominimon",
+   "slug": "dominimon",
+   "file": "/DigiADV/sprites/dominimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Drimogemon",
+   "slug": "drimogemon",
+   "file": "/DigiADV/sprites/drimogemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Dullahamon",
+   "slug": "dullahamon",
+   "file": "/DigiADV/sprites/dullahamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ebemon",
+   "slug": "ebemon",
+   "file": "/DigiADV/sprites/ebemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ebidramon",
+   "slug": "ebidramon",
+   "file": "/DigiADV/sprites/ebidramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "El Doradimon",
+   "slug": "el-doradimon",
+   "file": "/DigiADV/sprites/el-doradimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Elecmon",
+   "slug": "elecmon",
+   "file": "/DigiADV/sprites/elecmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Enbarrmon",
+   "slug": "enbarrmon",
+   "file": "/DigiADV/sprites/enbarrmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Enmamon",
+   "slug": "enmamon",
+   "file": "/DigiADV/sprites/enmamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Erlangmon",
+   "slug": "erlangmon",
+   "file": "/DigiADV/sprites/erlangmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Erlangmon: Blast Mode",
+   "slug": "erlangmon-blast-mode",
+   "file": "/DigiADV/sprites/erlangmon-blast-mode.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Etemon",
+   "slug": "etemon",
+   "file": "/DigiADV/sprites/etemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ex-Tyranomon",
+   "slug": "ex-tyranomon",
+   "file": "/DigiADV/sprites/ex-tyranomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Fantomon",
+   "slug": "fantomon",
+   "file": "/DigiADV/sprites/fantomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Fenriloogamon",
+   "slug": "fenriloogamon",
+   "file": "/DigiADV/sprites/fenriloogamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Firamon",
+   "slug": "firamon",
+   "file": "/DigiADV/sprites/firamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Flaremon",
+   "slug": "flaremon",
+   "file": "/DigiADV/sprites/flaremon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Floramon",
+   "slug": "floramon",
+   "file": "/DigiADV/sprites/floramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Flymon",
+   "slug": "flymon",
+   "file": "/DigiADV/sprites/flymon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Fugamon",
+   "slug": "fugamon",
+   "file": "/DigiADV/sprites/fugamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Fujamon",
+   "slug": "fujamon",
+   "file": "/DigiADV/sprites/fujamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Fukamon",
+   "slug": "fukamon",
+   "file": "/DigiADV/sprites/fukamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gabumon",
+   "slug": "gabumon",
+   "file": "/DigiADV/sprites/gabumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gagamon",
+   "slug": "gagamon",
+   "file": "/DigiADV/sprites/gagamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gaioumon",
+   "slug": "gaioumon",
+   "file": "/DigiADV/sprites/gaioumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Galemon",
+   "slug": "galemon",
+   "file": "/DigiADV/sprites/galemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gammamon",
+   "slug": "gammamon",
+   "file": "/DigiADV/sprites/gammamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ganimon",
+   "slug": "ganimon",
+   "file": "/DigiADV/sprites/ganimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gankoomon",
+   "slug": "gankoomon",
+   "file": "/DigiADV/sprites/gankoomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Garudamon",
+   "slug": "garudamon",
+   "file": "/DigiADV/sprites/garudamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Garurumon",
+   "slug": "garurumon",
+   "file": "/DigiADV/sprites/garurumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Garurumon (Black)",
+   "slug": "garurumon-black",
+   "file": "/DigiADV/sprites/garurumon-black.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gasamon",
+   "slug": "gasamon",
+   "file": "/DigiADV/sprites/gasamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gawappamon",
+   "slug": "gawappamon",
+   "file": "/DigiADV/sprites/gawappamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gazimon",
+   "slug": "gazimon",
+   "file": "/DigiADV/sprites/gazimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gekomon",
+   "slug": "gekomon",
+   "file": "/DigiADV/sprites/gekomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gerbemon",
+   "slug": "gerbemon",
+   "file": "/DigiADV/sprites/gerbemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gesomon",
+   "slug": "gesomon",
+   "file": "/DigiADV/sprites/gesomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ginkakumon",
+   "slug": "ginkakumon",
+   "file": "/DigiADV/sprites/ginkakumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Giromon",
+   "slug": "giromon",
+   "file": "/DigiADV/sprites/giromon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gizamon",
+   "slug": "gizamon",
+   "file": "/DigiADV/sprites/gizamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gokumon",
+   "slug": "gokumon",
+   "file": "/DigiADV/sprites/gokumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gokuwmon",
+   "slug": "gokuwmon",
+   "file": "/DigiADV/sprites/gokuwmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gomamon",
+   "slug": "gomamon",
+   "file": "/DigiADV/sprites/gomamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gottsumon",
+   "slug": "gottsumon",
+   "file": "/DigiADV/sprites/gottsumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Grace Novamon",
+   "slug": "grace-novamon",
+   "file": "/DigiADV/sprites/grace-novamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gran Kuwagamon",
+   "slug": "gran-kuwagamon",
+   "file": "/DigiADV/sprites/gran-kuwagamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Grand Galemon",
+   "slug": "grand-galemon",
+   "file": "/DigiADV/sprites/grand-galemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Great Gryzmon",
+   "slug": "great-gryzmon",
+   "file": "/DigiADV/sprites/great-gryzmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Greymon",
+   "slug": "greymon",
+   "file": "/DigiADV/sprites/greymon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Griffomon",
+   "slug": "griffomon",
+   "file": "/DigiADV/sprites/griffomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gryzmon",
+   "slug": "gryzmon",
+   "file": "/DigiADV/sprites/gryzmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Guardromon",
+   "slug": "guardromon",
+   "file": "/DigiADV/sprites/guardromon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Gulus Gammamon",
+   "slug": "gulus-gammamon",
+   "file": "/DigiADV/sprites/gulus-gammamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Hagurumon",
+   "slug": "hagurumon",
+   "file": "/DigiADV/sprites/hagurumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Hakubamon",
+   "slug": "hakubamon",
+   "file": "/DigiADV/sprites/hakubamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Hangyomon",
+   "slug": "hangyomon",
+   "file": "/DigiADV/sprites/hangyomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Hanimon",
+   "slug": "hanimon",
+   "file": "/DigiADV/sprites/hanimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Hanumon",
+   "slug": "hanumon",
+   "file": "/DigiADV/sprites/hanumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Herakle Kabuterimon",
+   "slug": "herakle-kabuterimon",
+   "file": "/DigiADV/sprites/herakle-kabuterimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Hi Andromon",
+   "slug": "hi-andromon",
+   "file": "/DigiADV/sprites/hi-andromon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Hi-Commandramon",
+   "slug": "hi-commandramon",
+   "file": "/DigiADV/sprites/hi-commandramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Holy Angemon",
+   "slug": "holy-angemon",
+   "file": "/DigiADV/sprites/holy-angemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Holydramon",
+   "slug": "holydramon",
+   "file": "/DigiADV/sprites/holydramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Hououmon",
+   "slug": "hououmon",
+   "file": "/DigiADV/sprites/hououmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Huankunmon",
+   "slug": "huankunmon",
+   "file": "/DigiADV/sprites/huankunmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Hydramon",
+   "slug": "hydramon",
+   "file": "/DigiADV/sprites/hydramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Igamon",
+   "slug": "igamon",
+   "file": "/DigiADV/sprites/igamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ikkakumon",
+   "slug": "ikkakumon",
+   "file": "/DigiADV/sprites/ikkakumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Jellymon",
+   "slug": "jellymon",
+   "file": "/DigiADV/sprites/jellymon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Jougamon",
+   "slug": "jougamon",
+   "file": "/DigiADV/sprites/jougamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Jumbo Gamemon",
+   "slug": "jumbo-gamemon",
+   "file": "/DigiADV/sprites/jumbo-gamemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Junomon",
+   "slug": "junomon",
+   "file": "/DigiADV/sprites/junomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Junomon: Hysteric Mode",
+   "slug": "junomon-hysteric-mode",
+   "file": "/DigiADV/sprites/junomon-hysteric-mode.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Jupitermon",
+   "slug": "jupitermon",
+   "file": "/DigiADV/sprites/jupitermon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Jupitermon: Wrath Mode",
+   "slug": "jupitermon-wrath-mode",
+   "file": "/DigiADV/sprites/jupitermon-wrath-mode.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Jyagamon",
+   "slug": "jyagamon",
+   "file": "/DigiADV/sprites/jyagamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Jyureimon",
+   "slug": "jyureimon",
+   "file": "/DigiADV/sprites/jyureimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Kabuterimon",
+   "slug": "kabuterimon",
+   "file": "/DigiADV/sprites/kabuterimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Kaguyamon",
+   "slug": "kaguyamon",
+   "file": "/DigiADV/sprites/kaguyamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Kakamon",
+   "slug": "kakamon",
+   "file": "/DigiADV/sprites/kakamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Kamemon",
+   "slug": "kamemon",
+   "file": "/DigiADV/sprites/kamemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Karakurumon",
+   "slug": "karakurumon",
+   "file": "/DigiADV/sprites/karakurumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Karatenmon",
+   "slug": "karatenmon",
+   "file": "/DigiADV/sprites/karatenmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Kaus Gammamon",
+   "slug": "kaus-gammamon",
+   "file": "/DigiADV/sprites/kaus-gammamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "King Whamon",
+   "slug": "king-whamon",
+   "file": "/DigiADV/sprites/king-whamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Kinkakumon",
+   "slug": "kinkakumon",
+   "file": "/DigiADV/sprites/kinkakumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Kiwimon",
+   "slug": "kiwimon",
+   "file": "/DigiADV/sprites/kiwimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Knightmon",
+   "slug": "knightmon",
+   "file": "/DigiADV/sprites/knightmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Kokeshimon",
+   "slug": "kokeshimon",
+   "file": "/DigiADV/sprites/kokeshimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Kokuwamon",
+   "slug": "kokuwamon",
+   "file": "/DigiADV/sprites/kokuwamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Koromon",
+   "slug": "koromon",
+   "file": "/DigiADV/sprites/koromon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Kunemon",
+   "slug": "kunemon",
+   "file": "/DigiADV/sprites/kunemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Kuwagamon",
+   "slug": "kuwagamon",
+   "file": "/DigiADV/sprites/kuwagamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Lady Devimon",
+   "slug": "lady-devimon",
+   "file": "/DigiADV/sprites/lady-devimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Lamiamon",
+   "slug": "lamiamon",
+   "file": "/DigiADV/sprites/lamiamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Lamortmon",
+   "slug": "lamortmon",
+   "file": "/DigiADV/sprites/lamortmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Lekismon",
+   "slug": "lekismon",
+   "file": "/DigiADV/sprites/lekismon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Leomon",
+   "slug": "leomon",
+   "file": "/DigiADV/sprites/leomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Lianpumon",
+   "slug": "lianpumon",
+   "file": "/DigiADV/sprites/lianpumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Lilimon",
+   "slug": "lilimon",
+   "file": "/DigiADV/sprites/lilimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Loogamon",
+   "slug": "loogamon",
+   "file": "/DigiADV/sprites/loogamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Loogarmon",
+   "slug": "loogarmon",
+   "file": "/DigiADV/sprites/loogarmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Luminamon",
+   "slug": "luminamon",
+   "file": "/DigiADV/sprites/luminamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Lunamon",
+   "slug": "lunamon",
+   "file": "/DigiADV/sprites/lunamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mamemon",
+   "slug": "mamemon",
+   "file": "/DigiADV/sprites/mamemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mammon",
+   "slug": "mammon",
+   "file": "/DigiADV/sprites/mammon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Manekimon",
+   "slug": "manekimon",
+   "file": "/DigiADV/sprites/manekimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Marin Angemon",
+   "slug": "marin-angemon",
+   "file": "/DigiADV/sprites/marin-angemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Marin Bullmon",
+   "slug": "marin-bullmon",
+   "file": "/DigiADV/sprites/marin-bullmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Marin Devimon",
+   "slug": "marin-devimon",
+   "file": "/DigiADV/sprites/marin-devimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Marsmon",
+   "slug": "marsmon",
+   "file": "/DigiADV/sprites/marsmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mastemon",
+   "slug": "mastemon",
+   "file": "/DigiADV/sprites/mastemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Master Blimpmon",
+   "slug": "master-blimpmon",
+   "file": "/DigiADV/sprites/master-blimpmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mechanorimon",
+   "slug": "mechanorimon",
+   "file": "/DigiADV/sprites/mechanorimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mega Seadramon",
+   "slug": "mega-seadramon",
+   "file": "/DigiADV/sprites/mega-seadramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Megadramon",
+   "slug": "megadramon",
+   "file": "/DigiADV/sprites/megadramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Meramon",
+   "slug": "meramon",
+   "file": "/DigiADV/sprites/meramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mercurymon",
+   "slug": "mercurymon",
+   "file": "/DigiADV/sprites/mercurymon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mervamon",
+   "slug": "mervamon",
+   "file": "/DigiADV/sprites/mervamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Metal Empire Digitama",
+   "slug": "metal-empire-digitama",
+   "file": "/DigiADV/sprites/metal-empire-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Metal Etemon",
+   "slug": "metal-etemon",
+   "file": "/DigiADV/sprites/metal-etemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Metal Garurumon",
+   "slug": "metal-garurumon",
+   "file": "/DigiADV/sprites/metal-garurumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Metal Greymon (Vaccine)",
+   "slug": "metal-greymon-vaccine",
+   "file": "/DigiADV/sprites/metal-greymon-vaccine.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Metal Greymon (Virus)",
+   "slug": "metal-greymon-virus",
+   "file": "/DigiADV/sprites/metal-greymon-virus.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Metal Mamemon",
+   "slug": "metal-mamemon",
+   "file": "/DigiADV/sprites/metal-mamemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Metal Seadramon",
+   "slug": "metal-seadramon",
+   "file": "/DigiADV/sprites/metal-seadramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Metal Tyranomon",
+   "slug": "metal-tyranomon",
+   "file": "/DigiADV/sprites/metal-tyranomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Millenniumon",
+   "slug": "millenniumon",
+   "file": "/DigiADV/sprites/millenniumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Minervamon",
+   "slug": "minervamon",
+   "file": "/DigiADV/sprites/minervamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mitamamon",
+   "slug": "mitamamon",
+   "file": "/DigiADV/sprites/mitamamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mochimon",
+   "slug": "mochimon",
+   "file": "/DigiADV/sprites/mochimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mococomon",
+   "slug": "mococomon",
+   "file": "/DigiADV/sprites/mococomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mojyamon",
+   "slug": "mojyamon",
+   "file": "/DigiADV/sprites/mojyamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mokumon",
+   "slug": "mokumon",
+   "file": "/DigiADV/sprites/mokumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Monochromon",
+   "slug": "monochromon",
+   "file": "/DigiADV/sprites/monochromon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Monzaemon",
+   "slug": "monzaemon",
+   "file": "/DigiADV/sprites/monzaemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Moonmon",
+   "slug": "moonmon",
+   "file": "/DigiADV/sprites/moonmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mugendramon",
+   "slug": "mugendramon",
+   "file": "/DigiADV/sprites/mugendramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Mushmon",
+   "slug": "mushmon",
+   "file": "/DigiADV/sprites/mushmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Musyamon",
+   "slug": "musyamon",
+   "file": "/DigiADV/sprites/musyamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Nanimon",
+   "slug": "nanimon",
+   "file": "/DigiADV/sprites/nanimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Nanomon",
+   "slug": "nanomon",
+   "file": "/DigiADV/sprites/nanomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Nature Spirits Digitama",
+   "slug": "nature-spirits-digitama",
+   "file": "/DigiADV/sprites/nature-spirits-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Neptunemon",
+   "slug": "neptunemon",
+   "file": "/DigiADV/sprites/neptunemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Nezhamon",
+   "slug": "nezhamon",
+   "file": "/DigiADV/sprites/nezhamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Nezhamon: Crimson Mode",
+   "slug": "nezhamon-crimson-mode",
+   "file": "/DigiADV/sprites/nezhamon-crimson-mode.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Nightmare Soldiers Digitama",
+   "slug": "nightmare-soldiers-digitama",
+   "file": "/DigiADV/sprites/nightmare-soldiers-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Noble Pumpmon",
+   "slug": "noble-pumpmon",
+   "file": "/DigiADV/sprites/noble-pumpmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Numemon",
+   "slug": "numemon",
+   "file": "/DigiADV/sprites/numemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Nyaromon",
+   "slug": "nyaromon",
+   "file": "/DigiADV/sprites/nyaromon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Nyokimon",
+   "slug": "nyokimon",
+   "file": "/DigiADV/sprites/nyokimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Oboromon",
+   "slug": "oboromon",
+   "file": "/DigiADV/sprites/oboromon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Octmon",
+   "slug": "octmon",
+   "file": "/DigiADV/sprites/octmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ogremon",
+   "slug": "ogremon",
+   "file": "/DigiADV/sprites/ogremon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Okuwamon",
+   "slug": "okuwamon",
+   "file": "/DigiADV/sprites/okuwamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Omegamon",
+   "slug": "omegamon",
+   "file": "/DigiADV/sprites/omegamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Omegamon Alter-S",
+   "slug": "omegamon-alter-s",
+   "file": "/DigiADV/sprites/omegamon-alter-s.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Onibimon",
+   "slug": "onibimon",
+   "file": "/DigiADV/sprites/onibimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Otamamon",
+   "slug": "otamamon",
+   "file": "/DigiADV/sprites/otamamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Pagumon",
+   "slug": "pagumon",
+   "file": "/DigiADV/sprites/pagumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Palmon",
+   "slug": "palmon",
+   "file": "/DigiADV/sprites/palmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Pandamon",
+   "slug": "pandamon",
+   "file": "/DigiADV/sprites/pandamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Panoptemon",
+   "slug": "panoptemon",
+   "file": "/DigiADV/sprites/panoptemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Patamon",
+   "slug": "patamon",
+   "file": "/DigiADV/sprites/patamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Peckmon",
+   "slug": "peckmon",
+   "file": "/DigiADV/sprites/peckmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Peti Meramon",
+   "slug": "peti-meramon",
+   "file": "/DigiADV/sprites/peti-meramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Piccolomon",
+   "slug": "piccolomon",
+   "file": "/DigiADV/sprites/piccolomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Pico Devimon",
+   "slug": "pico-devimon",
+   "file": "/DigiADV/sprites/pico-devimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Piemon",
+   "slug": "piemon",
+   "file": "/DigiADV/sprites/piemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Pinochimon",
+   "slug": "pinochimon",
+   "file": "/DigiADV/sprites/pinochimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Pitchmon",
+   "slug": "pitchmon",
+   "file": "/DigiADV/sprites/pitchmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Piyomon",
+   "slug": "piyomon",
+   "file": "/DigiADV/sprites/piyomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Plesiomon",
+   "slug": "plesiomon",
+   "file": "/DigiADV/sprites/plesiomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Plotmon",
+   "slug": "plotmon",
+   "file": "/DigiADV/sprites/plotmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Plutomon",
+   "slug": "plutomon",
+   "file": "/DigiADV/sprites/plutomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Poyomon",
+   "slug": "poyomon",
+   "file": "/DigiADV/sprites/poyomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Proximamon",
+   "slug": "proximamon",
+   "file": "/DigiADV/sprites/proximamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Pteromon",
+   "slug": "pteromon",
+   "file": "/DigiADV/sprites/pteromon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Pukamon",
+   "slug": "pukamon",
+   "file": "/DigiADV/sprites/pukamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Pukumon",
+   "slug": "pukumon",
+   "file": "/DigiADV/sprites/pukumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Pumpmon",
+   "slug": "pumpmon",
+   "file": "/DigiADV/sprites/pumpmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Punimon",
+   "slug": "punimon",
+   "file": "/DigiADV/sprites/punimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Pyocomon",
+   "slug": "pyocomon",
+   "file": "/DigiADV/sprites/pyocomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Quantumon",
+   "slug": "quantumon",
+   "file": "/DigiADV/sprites/quantumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Rafflesimon",
+   "slug": "rafflesimon",
+   "file": "/DigiADV/sprites/rafflesimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ragnamon",
+   "slug": "ragnamon",
+   "file": "/DigiADV/sprites/ragnamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Raidenmon",
+   "slug": "raidenmon",
+   "file": "/DigiADV/sprites/raidenmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Raremon",
+   "slug": "raremon",
+   "file": "/DigiADV/sprites/raremon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ravmon",
+   "slug": "ravmon",
+   "file": "/DigiADV/sprites/ravmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ravmon: Burst Mode",
+   "slug": "ravmon-burst-mode",
+   "file": "/DigiADV/sprites/ravmon-burst-mode.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Red Vegimon",
+   "slug": "red-vegimon",
+   "file": "/DigiADV/sprites/red-vegimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Regulusmon",
+   "slug": "regulusmon",
+   "file": "/DigiADV/sprites/regulusmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Relemon",
+   "slug": "relemon",
+   "file": "/DigiADV/sprites/relemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Renamon",
+   "slug": "renamon",
+   "file": "/DigiADV/sprites/renamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Revolmon",
+   "slug": "revolmon",
+   "file": "/DigiADV/sprites/revolmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Rosemon",
+   "slug": "rosemon",
+   "file": "/DigiADV/sprites/rosemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Rukamon",
+   "slug": "rukamon",
+   "file": "/DigiADV/sprites/rukamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ryugumon",
+   "slug": "ryugumon",
+   "file": "/DigiADV/sprites/ryugumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Saber Leomon",
+   "slug": "saber-leomon",
+   "file": "/DigiADV/sprites/saber-leomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Sagomon",
+   "slug": "sagomon",
+   "file": "/DigiADV/sprites/sagomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Saiyu Warriors Digitama",
+   "slug": "saiyu-warriors-digitama",
+   "file": "/DigiADV/sprites/saiyu-warriors-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Sanzomon",
+   "slug": "sanzomon",
+   "file": "/DigiADV/sprites/sanzomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Scumon",
+   "slug": "scumon",
+   "file": "/DigiADV/sprites/scumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Seadramon",
+   "slug": "seadramon",
+   "file": "/DigiADV/sprites/seadramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Seiten Gokuwmon",
+   "slug": "seiten-gokuwmon",
+   "file": "/DigiADV/sprites/seiten-gokuwmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Sekkamon",
+   "slug": "sekkamon",
+   "file": "/DigiADV/sprites/sekkamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Shagaramon",
+   "slug": "shagaramon",
+   "file": "/DigiADV/sprites/shagaramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Shakamon",
+   "slug": "shakamon",
+   "file": "/DigiADV/sprites/shakamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Shakomon",
+   "slug": "shakomon",
+   "file": "/DigiADV/sprites/shakomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Sharkmon",
+   "slug": "sharkmon",
+   "file": "/DigiADV/sprites/sharkmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Shellmon",
+   "slug": "shellmon",
+   "file": "/DigiADV/sprites/shellmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Shin Monzaemon",
+   "slug": "shin-monzaemon",
+   "file": "/DigiADV/sprites/shin-monzaemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Shishimamon",
+   "slug": "shishimamon",
+   "file": "/DigiADV/sprites/shishimamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Siesamon",
+   "slug": "siesamon",
+   "file": "/DigiADV/sprites/siesamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Sirenmon",
+   "slug": "sirenmon",
+   "file": "/DigiADV/sprites/sirenmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Siriusmon",
+   "slug": "siriusmon",
+   "file": "/DigiADV/sprites/siriusmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Skull Greymon",
+   "slug": "skull-greymon",
+   "file": "/DigiADV/sprites/skull-greymon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Skull Mammon",
+   "slug": "skull-mammon",
+   "file": "/DigiADV/sprites/skull-mammon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Skull Seadramon",
+   "slug": "skull-seadramon",
+   "file": "/DigiADV/sprites/skull-seadramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Snakemon",
+   "slug": "snakemon",
+   "file": "/DigiADV/sprites/snakemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Soloogarmon",
+   "slug": "soloogarmon",
+   "file": "/DigiADV/sprites/soloogarmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Starmon",
+   "slug": "starmon",
+   "file": "/DigiADV/sprites/starmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Sunmon",
+   "slug": "sunmon",
+   "file": "/DigiADV/sprites/sunmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Symbare Angoramon",
+   "slug": "symbare-angoramon",
+   "file": "/DigiADV/sprites/symbare-angoramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tailmon",
+   "slug": "tailmon",
+   "file": "/DigiADV/sprites/tailmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Takinmon",
+   "slug": "takinmon",
+   "file": "/DigiADV/sprites/takinmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Takutoumon",
+   "slug": "takutoumon",
+   "file": "/DigiADV/sprites/takutoumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Takutoumon: Wrath Mode",
+   "slug": "takutoumon-wrath-mode",
+   "file": "/DigiADV/sprites/takutoumon-wrath-mode.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tanemon",
+   "slug": "tanemon",
+   "file": "/DigiADV/sprites/tanemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tankmon",
+   "slug": "tankmon",
+   "file": "/DigiADV/sprites/tankmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Taotiemon",
+   "slug": "taotiemon",
+   "file": "/DigiADV/sprites/taotiemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Taowumon",
+   "slug": "taowumon",
+   "file": "/DigiADV/sprites/taowumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tengumon",
+   "slug": "tengumon",
+   "file": "/DigiADV/sprites/tengumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tenkomon",
+   "slug": "tenkomon",
+   "file": "/DigiADV/sprites/tenkomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tentomon",
+   "slug": "tentomon",
+   "file": "/DigiADV/sprites/tentomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tesla Jellymon",
+   "slug": "tesla-jellymon",
+   "file": "/DigiADV/sprites/tesla-jellymon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Thetismon",
+   "slug": "thetismon",
+   "file": "/DigiADV/sprites/thetismon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Thunderballmon",
+   "slug": "thunderballmon",
+   "file": "/DigiADV/sprites/thunderballmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Titamon",
+   "slug": "titamon",
+   "file": "/DigiADV/sprites/titamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Titamon + Skull Baluchimon",
+   "slug": "titamon-skull-baluchimon",
+   "file": "/DigiADV/sprites/titamon-skull-baluchimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tlalocmon",
+   "slug": "tlalocmon",
+   "file": "/DigiADV/sprites/tlalocmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Togemon",
+   "slug": "togemon",
+   "file": "/DigiADV/sprites/togemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Toho Braves Digitama",
+   "slug": "toho-braves-digitama",
+   "file": "/DigiADV/sprites/toho-braves-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Tokomon",
+   "slug": "tokomon",
+   "file": "/DigiADV/sprites/tokomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tomorimon",
+   "slug": "tomorimon",
+   "file": "/DigiADV/sprites/tomorimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tonosama Gekomon",
+   "slug": "tonosama-gekomon",
+   "file": "/DigiADV/sprites/tonosama-gekomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tortamon",
+   "slug": "tortamon",
+   "file": "/DigiADV/sprites/tortamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Toy Agumon",
+   "slug": "toy-agumon",
+   "file": "/DigiADV/sprites/toy-agumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Triceramon",
+   "slug": "triceramon",
+   "file": "/DigiADV/sprites/triceramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tsunomon",
+   "slug": "tsunomon",
+   "file": "/DigiADV/sprites/tsunomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Turuiemon",
+   "slug": "turuiemon",
+   "file": "/DigiADV/sprites/turuiemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tuskmon",
+   "slug": "tuskmon",
+   "file": "/DigiADV/sprites/tuskmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tylomon",
+   "slug": "tylomon",
+   "file": "/DigiADV/sprites/tylomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Tyranomon",
+   "slug": "tyranomon",
+   "file": "/DigiADV/sprites/tyranomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ulforce V-dramon",
+   "slug": "ulforce-v-dramon",
+   "file": "/DigiADV/sprites/ulforce-v-dramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Unimon",
+   "slug": "unimon",
+   "file": "/DigiADV/sprites/unimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "V-dramon",
+   "slug": "v-dramon",
+   "file": "/DigiADV/sprites/v-dramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Vademon",
+   "slug": "vademon",
+   "file": "/DigiADV/sprites/vademon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Vamdemon",
+   "slug": "vamdemon",
+   "file": "/DigiADV/sprites/vamdemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Vegimon",
+   "slug": "vegimon",
+   "file": "/DigiADV/sprites/vegimon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Venom Vamdemon",
+   "slug": "venom-vamdemon",
+   "file": "/DigiADV/sprites/venom-vamdemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Venusmon",
+   "slug": "venusmon",
+   "file": "/DigiADV/sprites/venusmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Ver.1 Digitama",
+   "slug": "ver-1-digitama",
+   "file": "/DigiADV/sprites/ver-1-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Ver.2 Digitama",
+   "slug": "ver-2-digitama",
+   "file": "/DigiADV/sprites/ver-2-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Ver.3 Digitama",
+   "slug": "ver-3-digitama",
+   "file": "/DigiADV/sprites/ver-3-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Ver.4 Digitama",
+   "slug": "ver-4-digitama",
+   "file": "/DigiADV/sprites/ver-4-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Ver.5 Digitama",
+   "slug": "ver-5-digitama",
+   "file": "/DigiADV/sprites/ver-5-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Vikemon",
+   "slug": "vikemon",
+   "file": "/DigiADV/sprites/vikemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Vipemon",
+   "slug": "vipemon",
+   "file": "/DigiADV/sprites/vipemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Virus Busters Digitama",
+   "slug": "virus-busters-digitama",
+   "file": "/DigiADV/sprites/virus-busters-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Voltobautamon",
+   "slug": "voltobautamon",
+   "file": "/DigiADV/sprites/voltobautamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Vulcanusmon",
+   "slug": "vulcanusmon",
+   "file": "/DigiADV/sprites/vulcanusmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Wankomon",
+   "slug": "wankomon",
+   "file": "/DigiADV/sprites/wankomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "War Greymon",
+   "slug": "war-greymon",
+   "file": "/DigiADV/sprites/war-greymon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Waru Monzaemon",
+   "slug": "waru-monzaemon",
+   "file": "/DigiADV/sprites/waru-monzaemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Were Garurumon",
+   "slug": "were-garurumon",
+   "file": "/DigiADV/sprites/were-garurumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Were Garurumon (Black)",
+   "slug": "were-garurumon-black",
+   "file": "/DigiADV/sprites/were-garurumon-black.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Wezen Gammamon",
+   "slug": "wezen-gammamon",
+   "file": "/DigiADV/sprites/wezen-gammamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Whamon",
+   "slug": "whamon",
+   "file": "/DigiADV/sprites/whamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Wind Guardians Digitama",
+   "slug": "wind-guardians-digitama",
+   "file": "/DigiADV/sprites/wind-guardians-digitama.bin",
+   "bytes": 2048,
+   "frames": 1,
+   "placeholder": false
+  },
+  {
+   "name": "Wizarmon",
+   "slug": "wizarmon",
+   "file": "/DigiADV/sprites/wizarmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Woodmon",
+   "slug": "woodmon",
+   "file": "/DigiADV/sprites/woodmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Xiangpengmon",
+   "slug": "xiangpengmon",
+   "file": "/DigiADV/sprites/xiangpengmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Xingtianmon",
+   "slug": "xingtianmon",
+   "file": "/DigiADV/sprites/xingtianmon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Xiquemon",
+   "slug": "xiquemon",
+   "file": "/DigiADV/sprites/xiquemon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Yatagaramon (2006)",
+   "slug": "yatagaramon-2006",
+   "file": "/DigiADV/sprites/yatagaramon-2006.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Yihumon",
+   "slug": "yihumon",
+   "file": "/DigiADV/sprites/yihumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Yukidarumon",
+   "slug": "yukidarumon",
+   "file": "/DigiADV/sprites/yukidarumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Yukinamon",
+   "slug": "yukinamon",
+   "file": "/DigiADV/sprites/yukinamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Yuramon",
+   "slug": "yuramon",
+   "file": "/DigiADV/sprites/yuramon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Zanbamon",
+   "slug": "zanbamon",
+   "file": "/DigiADV/sprites/zanbamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Zeke Greymon",
+   "slug": "zeke-greymon",
+   "file": "/DigiADV/sprites/zeke-greymon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Zephagamon",
+   "slug": "zephagamon",
+   "file": "/DigiADV/sprites/zephagamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Zombie Plutomon",
+   "slug": "zombie-plutomon",
+   "file": "/DigiADV/sprites/zombie-plutomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Zudomon",
+   "slug": "zudomon",
+   "file": "/DigiADV/sprites/zudomon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
+   "name": "Zurumon",
+   "slug": "zurumon",
+   "file": "/DigiADV/sprites/zurumon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  }
+ ]
+}

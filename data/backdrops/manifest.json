@@ -1,0 +1,520 @@
+[
+  {
+    "index": 0,
+    "slug": "the-grid",
+    "name": "The Grid",
+    "variant": "",
+    "file": "the-grid.bin"
+  },
+  {
+    "index": 1,
+    "slug": "abandoned-office",
+    "name": "Abandoned Office",
+    "variant": "",
+    "file": "abandoned-office.bin"
+  },
+  {
+    "index": 2,
+    "slug": "lakeside",
+    "name": "Lakeside",
+    "variant": "day",
+    "file": "lakeside-day.bin"
+  },
+  {
+    "index": 3,
+    "slug": "lakeside",
+    "name": "Lakeside",
+    "variant": "dusk",
+    "file": "lakeside-dusk.bin"
+  },
+  {
+    "index": 4,
+    "slug": "lakeside",
+    "name": "Lakeside",
+    "variant": "night",
+    "file": "lakeside-night.bin"
+  },
+  {
+    "index": 5,
+    "slug": "underwater",
+    "name": "Underwater",
+    "variant": "day",
+    "file": "underwater-day.bin"
+  },
+  {
+    "index": 6,
+    "slug": "underwater",
+    "name": "Underwater",
+    "variant": "dusk",
+    "file": "underwater-dusk.bin"
+  },
+  {
+    "index": 7,
+    "slug": "underwater",
+    "name": "Underwater",
+    "variant": "night",
+    "file": "underwater-night.bin"
+  },
+  {
+    "index": 8,
+    "slug": "castle",
+    "name": "Castle",
+    "variant": "day",
+    "file": "castle-day.bin"
+  },
+  {
+    "index": 9,
+    "slug": "castle",
+    "name": "Castle",
+    "variant": "dusk",
+    "file": "castle-dusk.bin"
+  },
+  {
+    "index": 10,
+    "slug": "castle",
+    "name": "Castle",
+    "variant": "night",
+    "file": "castle-night.bin"
+  },
+  {
+    "index": 11,
+    "slug": "flower-field",
+    "name": "Flower Field",
+    "variant": "day",
+    "file": "flower-field-day.bin"
+  },
+  {
+    "index": 12,
+    "slug": "flower-field",
+    "name": "Flower Field",
+    "variant": "dusk",
+    "file": "flower-field-dusk.bin"
+  },
+  {
+    "index": 13,
+    "slug": "flower-field",
+    "name": "Flower Field",
+    "variant": "night",
+    "file": "flower-field-night.bin"
+  },
+  {
+    "index": 14,
+    "slug": "factories",
+    "name": "Factories",
+    "variant": "day",
+    "file": "factories-day.bin"
+  },
+  {
+    "index": 15,
+    "slug": "factories",
+    "name": "Factories",
+    "variant": "dusk",
+    "file": "factories-dusk.bin"
+  },
+  {
+    "index": 16,
+    "slug": "factories",
+    "name": "Factories",
+    "variant": "night",
+    "file": "factories-night.bin"
+  },
+  {
+    "index": 17,
+    "slug": "sky",
+    "name": "Sky",
+    "variant": "day",
+    "file": "sky-day.bin"
+  },
+  {
+    "index": 18,
+    "slug": "sky",
+    "name": "Sky",
+    "variant": "dusk",
+    "file": "sky-dusk.bin"
+  },
+  {
+    "index": 19,
+    "slug": "sky",
+    "name": "Sky",
+    "variant": "night",
+    "file": "sky-night.bin"
+  },
+  {
+    "index": 20,
+    "slug": "grasslands",
+    "name": "Grasslands",
+    "variant": "day",
+    "file": "grasslands-day.bin"
+  },
+  {
+    "index": 21,
+    "slug": "grasslands",
+    "name": "Grasslands",
+    "variant": "dusk",
+    "file": "grasslands-dusk.bin"
+  },
+  {
+    "index": 22,
+    "slug": "grasslands",
+    "name": "Grasslands",
+    "variant": "night",
+    "file": "grasslands-night.bin"
+  },
+  {
+    "index": 23,
+    "slug": "desert",
+    "name": "Desert",
+    "variant": "day",
+    "file": "desert-day.bin"
+  },
+  {
+    "index": 24,
+    "slug": "desert",
+    "name": "Desert",
+    "variant": "dusk",
+    "file": "desert-dusk.bin"
+  },
+  {
+    "index": 25,
+    "slug": "desert",
+    "name": "Desert",
+    "variant": "night",
+    "file": "desert-night.bin"
+  },
+  {
+    "index": 26,
+    "slug": "forest",
+    "name": "Forest",
+    "variant": "day",
+    "file": "forest-day.bin"
+  },
+  {
+    "index": 27,
+    "slug": "forest",
+    "name": "Forest",
+    "variant": "dusk",
+    "file": "forest-dusk.bin"
+  },
+  {
+    "index": 28,
+    "slug": "forest",
+    "name": "Forest",
+    "variant": "night",
+    "file": "forest-night.bin"
+  },
+  {
+    "index": 29,
+    "slug": "mountains",
+    "name": "Mountains",
+    "variant": "day",
+    "file": "mountains-day.bin"
+  },
+  {
+    "index": 30,
+    "slug": "mountains",
+    "name": "Mountains",
+    "variant": "dusk",
+    "file": "mountains-dusk.bin"
+  },
+  {
+    "index": 31,
+    "slug": "mountains",
+    "name": "Mountains",
+    "variant": "night",
+    "file": "mountains-night.bin"
+  },
+  {
+    "index": 32,
+    "slug": "beach",
+    "name": "Beach",
+    "variant": "day",
+    "file": "beach-day.bin"
+  },
+  {
+    "index": 33,
+    "slug": "beach",
+    "name": "Beach",
+    "variant": "dusk",
+    "file": "beach-dusk.bin"
+  },
+  {
+    "index": 34,
+    "slug": "beach",
+    "name": "Beach",
+    "variant": "night",
+    "file": "beach-night.bin"
+  },
+  {
+    "index": 35,
+    "slug": "file-island",
+    "name": "File Island",
+    "variant": "day",
+    "file": "file-island-day.bin"
+  },
+  {
+    "index": 36,
+    "slug": "file-island",
+    "name": "File Island",
+    "variant": "dusk",
+    "file": "file-island-dusk.bin"
+  },
+  {
+    "index": 37,
+    "slug": "file-island",
+    "name": "File Island",
+    "variant": "night",
+    "file": "file-island-night.bin"
+  },
+  {
+    "index": 38,
+    "slug": "folder-continent",
+    "name": "Folder Continent",
+    "variant": "day",
+    "file": "folder-continent-day.bin"
+  },
+  {
+    "index": 39,
+    "slug": "folder-continent",
+    "name": "Folder Continent",
+    "variant": "dusk",
+    "file": "folder-continent-dusk.bin"
+  },
+  {
+    "index": 40,
+    "slug": "folder-continent",
+    "name": "Folder Continent",
+    "variant": "night",
+    "file": "folder-continent-night.bin"
+  },
+  {
+    "index": 41,
+    "slug": "living-quarters",
+    "name": "Living Quarters",
+    "variant": "",
+    "file": "living-quarters.bin"
+  },
+  {
+    "index": 42,
+    "slug": "the-net",
+    "name": "The Net",
+    "variant": "",
+    "file": "the-net.bin"
+  },
+  {
+    "index": 43,
+    "slug": "genshi",
+    "name": "Genshi Continent",
+    "variant": "day",
+    "file": "genshi-day.bin"
+  },
+  {
+    "index": 44,
+    "slug": "genshi",
+    "name": "Genshi Continent",
+    "variant": "dusk",
+    "file": "genshi-dusk.bin"
+  },
+  {
+    "index": 45,
+    "slug": "genshi",
+    "name": "Genshi Continent",
+    "variant": "night",
+    "file": "genshi-night.bin"
+  },
+  {
+    "index": 46,
+    "slug": "ashino",
+    "name": "Ashino Island",
+    "variant": "day",
+    "file": "ashino-day.bin"
+  },
+  {
+    "index": 47,
+    "slug": "ashino",
+    "name": "Ashino Island",
+    "variant": "dusk",
+    "file": "ashino-dusk.bin"
+  },
+  {
+    "index": 48,
+    "slug": "ashino",
+    "name": "Ashino Island",
+    "variant": "night",
+    "file": "ashino-night.bin"
+  },
+  {
+    "index": 49,
+    "slug": "shambala",
+    "name": "Shambala",
+    "variant": "",
+    "file": "shambala.bin"
+  },
+  {
+    "index": 50,
+    "slug": "shambala-sky",
+    "name": "Shambala Sky Battle",
+    "variant": "day",
+    "file": "shambala-sky-day.bin"
+  },
+  {
+    "index": 51,
+    "slug": "shambala-sky",
+    "name": "Shambala Sky Battle",
+    "variant": "dusk",
+    "file": "shambala-sky-dusk.bin"
+  },
+  {
+    "index": 52,
+    "slug": "shambala-sky",
+    "name": "Shambala Sky Battle",
+    "variant": "night",
+    "file": "shambala-sky-night.bin"
+  },
+  {
+    "index": 53,
+    "slug": "swimmers",
+    "name": "Pendulum Swimmers",
+    "variant": "",
+    "file": "swimmers.bin"
+  },
+  {
+    "index": 54,
+    "slug": "swimmers-shambala",
+    "name": "Pendulum Swimmers (Shambala)",
+    "variant": "",
+    "file": "swimmers-shambala.bin"
+  },
+  {
+    "index": 55,
+    "slug": "d1-stand",
+    "name": "D-1 Grand Prix",
+    "variant": "",
+    "file": "d1-stand.bin"
+  },
+  {
+    "index": 56,
+    "slug": "d1-silver",
+    "name": "D-1 Grand Prix (silver)",
+    "variant": "",
+    "file": "d1-silver.bin"
+  },
+  {
+    "index": 57,
+    "slug": "d1-gold",
+    "name": "D-1 Grand Prix Gold",
+    "variant": "",
+    "file": "d1-gold.bin"
+  },
+  {
+    "index": 58,
+    "slug": "d1-diamond",
+    "name": "D-1 Grand Prix Diamond",
+    "variant": "",
+    "file": "d1-diamond.bin"
+  },
+  {
+    "index": 59,
+    "slug": "box-nsp",
+    "name": "Box Art (Nature Spirits)",
+    "variant": "",
+    "file": "box-nsp.bin"
+  },
+  {
+    "index": 60,
+    "slug": "box-dsa",
+    "name": "Box Art (Deep Savers)",
+    "variant": "",
+    "file": "box-dsa.bin"
+  },
+  {
+    "index": 61,
+    "slug": "box-nso",
+    "name": "Box Art (Nightmare Soldiers)",
+    "variant": "",
+    "file": "box-nso.bin"
+  },
+  {
+    "index": 62,
+    "slug": "box-wgu",
+    "name": "Box Art (Wind Guardians)",
+    "variant": "",
+    "file": "box-wgu.bin"
+  },
+  {
+    "index": 63,
+    "slug": "box-mem",
+    "name": "Box Art (Metal Empire)",
+    "variant": "",
+    "file": "box-mem.bin"
+  },
+  {
+    "index": 64,
+    "slug": "box-vbu",
+    "name": "Box Art (Virus Busters)",
+    "variant": "",
+    "file": "box-vbu.bin"
+  },
+  {
+    "index": 65,
+    "slug": "box-shambala",
+    "name": "Box Art (Shambala)",
+    "variant": "",
+    "file": "box-shambala.bin"
+  },
+  {
+    "index": 66,
+    "slug": "field-nsp",
+    "name": "Field Alt (Nature Spirits)",
+    "variant": "",
+    "file": "field-nsp.bin"
+  },
+  {
+    "index": 67,
+    "slug": "field-dsa",
+    "name": "Field Alt (Deep Savers)",
+    "variant": "",
+    "file": "field-dsa.bin"
+  },
+  {
+    "index": 68,
+    "slug": "field-nso",
+    "name": "Field Alt (Nightmare Soldiers)",
+    "variant": "",
+    "file": "field-nso.bin"
+  },
+  {
+    "index": 69,
+    "slug": "field-wgu",
+    "name": "Field Alt (Wind Guardians)",
+    "variant": "",
+    "file": "field-wgu.bin"
+  },
+  {
+    "index": 70,
+    "slug": "field-mem",
+    "name": "Field Alt (Metal Empire)",
+    "variant": "",
+    "file": "field-mem.bin"
+  },
+  {
+    "index": 71,
+    "slug": "field-vbu",
+    "name": "Field Alt (Virus Busters)",
+    "variant": "",
+    "file": "field-vbu.bin"
+  },
+  {
+    "index": 72,
+    "slug": "field-swa",
+    "name": "Field Alt (Genshi Continent)",
+    "variant": "",
+    "file": "field-swa.bin"
+  },
+  {
+    "index": 73,
+    "slug": "field-tbr",
+    "name": "Field Alt (Ashino Island)",
+    "variant": "",
+    "file": "field-tbr.bin"
+  }
+]

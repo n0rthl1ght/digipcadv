@@ -1,0 +1,18 @@
+War Greymon
+Ultimate | Vaccine
+power 155
+
+-- evolves to --
+> Omegamon
+  PEN:
+    jogress with Metal Garurumon from
+    the
+    Metal Empire or Virus Busters
+    Pendulum
+    Color
+
+-- line --
+agumon-original
+
+-- sources --
+digiad-line, humulos-penc

@@ -1,0 +1,27 @@
+Jellymon
+Child | Data
+power 25
+
+-- evolves to --
+> Tesla Jellymon
+  PEN:
+    condition hearts 1+, effort hearts
+    2+
+> Ebidramon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-1
+> Seadramon
+  PEN:
+    condition hearts 0, effort hearts
+    1+
+> Rukamon
+  PEN:
+    condition hearts 0, effort hearts
+    0
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

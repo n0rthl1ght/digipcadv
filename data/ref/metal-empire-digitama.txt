@@ -1,0 +1,13 @@
+Metal Empire Digitama
+Digitama | Free
+
+-- evolves to --
+> Choromon
+  HUM:
+    no requirements
+
+-- line --
+humulos-memc
+
+-- sources --
+humulos:memc:digitama

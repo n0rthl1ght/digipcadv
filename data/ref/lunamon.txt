@@ -1,0 +1,13 @@
+Lunamon
+Child | Data
+
+-- evolves to --
+> Lekismon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-penc

@@ -1,0 +1,35 @@
+Hanumon
+Adult | Vaccine
+power 44
+
+-- evolves to --
+> Mammon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Were Garurumon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Pumpmon
+  PEN:
+    jogress with Virus Stage IV
+> Gokuwmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Pandamon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Andiramon (Deva)
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

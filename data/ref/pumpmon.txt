@@ -1,0 +1,25 @@
+Pumpmon
+Perfect | Data
+power 100
+
+-- evolves to --
+> Noble Pumpmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Boltmon
+  PEN:
+    jogress with Data Stage V
+> Anubimon
+  PEN:
+    jogress with Vaccine Stage V
+> Piemon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

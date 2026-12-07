@@ -1,0 +1,25 @@
+Pandamon
+Perfect | Data
+power 100
+
+-- evolves to --
+> Nezhamon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Erlangmon
+  PEN:
+    jogress with Vaccine Stage V
+> Shagaramon
+  PEN:
+    jogress with Data Stage V
+> Seiten Gokuwmon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

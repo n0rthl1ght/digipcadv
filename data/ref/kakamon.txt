@@ -1,0 +1,27 @@
+Kakamon
+Child | Vaccine
+power 20
+
+-- evolves to --
+> Hanumon
+  PEN:
+    condition hearts 1+, effort hearts
+    4
+> Lianpumon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-3
+> Turuiemon
+  PEN:
+    condition hearts 0, effort hearts
+    2+
+> Ginkakumon
+  PEN:
+    condition hearts 0, effort hearts
+    0-1
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

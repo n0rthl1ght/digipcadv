@@ -1,0 +1,25 @@
+Knightmon
+Perfect | Data
+power 96
+
+-- evolves to --
+> Zeke Greymon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> War Greymon
+  PEN:
+    jogress with Vaccine Stage V
+> Ragnamon
+  PEN:
+    jogress with Data Stage V
+> Venom Vamdemon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

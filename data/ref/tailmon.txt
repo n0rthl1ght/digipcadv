@@ -1,0 +1,30 @@
+Tailmon
+Adult | Vaccine
+power 55
+
+-- evolves to --
+> Angewomon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Jyagamon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Piccolomon
+  PEN:
+    jogress with Virus Stage IV
+> Holy Angemon
+  PEN:
+    jogress with Vaccine Stage IV
+> Were Garurumon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,12 @@
+Snakemon
+Child | Virus
+power 20 (derived)
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

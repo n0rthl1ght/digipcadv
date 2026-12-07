@@ -1,0 +1,35 @@
+Shellmon
+Adult | Data
+power 50
+
+-- evolves to --
+> Andromon
+  DMC:
+    training 0-31, battles 15+, win
+    ratio
+    roll, 80%+ win
+> Chimairamon
+  DMC:
+    training 32+, battles 15+, win
+    ratio
+    roll, 80%+ win
+> Marin Bullmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Yatagaramon (2006)
+  PEN:
+    jogress with Vaccine Stage IV
+> Karakurumon
+  PEN:
+    jogress with Data Stage IV
+> Sekkamon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc, humulos-penc

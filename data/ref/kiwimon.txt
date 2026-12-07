@@ -1,0 +1,32 @@
+Kiwimon
+Adult | Data
+power 40
+
+-- evolves to --
+> Blossomon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Garudamon
+  PEN:
+    jogress with Vaccine Stage IV
+> Lilimon
+  PEN:
+    jogress with Jogress with Data
+    Stage
+    IV
+> Grand Galemon
+  PEN:
+    jogress with Jogress with Data
+    Stage
+    IV
+> Gerbemon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,15 @@
+Blitz Greymon
+Ultimate | Virus
+power 170
+
+-- evolves to --
+> Omegamon Alter-S
+  DMC:
+    jogress with Cres Garurumon from
+    Ver.2
+
+-- line --
+roster
+
+-- sources --
+dmc-v1, digiflip, humulos-dmc

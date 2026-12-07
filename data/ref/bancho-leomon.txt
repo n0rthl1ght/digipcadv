@@ -1,0 +1,14 @@
+Bancho Leomon
+Ultimate | Vaccine
+power 180
+
+-- evolves to --
+> Chaosmon
+  DMC:
+    jogress with Darkdramon from Ver.4
+
+-- line --
+roster
+
+-- sources --
+humulos-dmc

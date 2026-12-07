@@ -1,0 +1,23 @@
+Woodmon
+Adult | Virus
+power 44
+
+-- evolves to --
+> Jyureimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Delumon
+  PEN:
+    jogress with Vaccine Stage IV
+> Gerbemon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

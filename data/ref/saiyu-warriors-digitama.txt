@@ -1,0 +1,13 @@
+Saiyu Warriors Digitama
+Digitama | Free
+
+-- evolves to --
+> Fukamon
+  HUM:
+    no requirements
+
+-- line --
+humulos-swac
+
+-- sources --
+humulos:swac:digitama

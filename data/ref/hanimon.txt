@@ -1,0 +1,27 @@
+Hanimon
+Child | Data
+power 20
+
+-- evolves to --
+> Kokeshimon
+  PEN:
+    condition hearts 1+, effort hearts
+    2+
+> Fugamon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-1
+> Manekimon
+  PEN:
+    condition hearts 0, effort hearts
+    4
+> Shellmon
+  PEN:
+    condition hearts 0, effort hearts
+    0-3
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

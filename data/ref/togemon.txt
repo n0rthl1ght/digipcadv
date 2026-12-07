@@ -1,0 +1,25 @@
+Togemon
+Adult | Data
+power 55
+
+-- evolves to --
+> Lilimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Aero V-dramon
+  PEN:
+    jogress with Vaccine Stage IV
+> Blossomon
+  PEN:
+    jogress with Data Stage IV
+> Jyureimon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

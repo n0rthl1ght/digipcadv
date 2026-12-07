@@ -1,0 +1,16 @@
+Hououmon
+Ultimate | Vaccine
+power 150
+
+-- evolves to --
+> Mitamamon
+  PEN:
+    jogress with Marin Angemon from
+    the
+    Deep Savers Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

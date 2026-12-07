@@ -1,0 +1,32 @@
+Megadramon
+Perfect | Virus
+power 100
+
+-- evolves to --
+> Darkdramon
+  DMC:
+    care mistakes 0-1, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Mugendramon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Hi Andromon
+  PEN:
+    jogress with Vaccine Stage V
+> Zeke Greymon
+  PEN:
+    jogress with Jogress with Data or
+    Virus Stage V
+> Brigadramon
+  PEN:
+    jogress with Jogress with Data or
+    Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc, humulos-penc

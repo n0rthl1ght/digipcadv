@@ -1,0 +1,23 @@
+Sanzomon
+Perfect | Vaccine
+power 110
+
+-- evolves to --
+> Erlangmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Nezhamon
+  PEN:
+    jogress with Virus Stage V
+> Takutoumon
+  PEN:
+    jogress with Vaccine or Data Stage
+    V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

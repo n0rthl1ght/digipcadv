@@ -1,0 +1,23 @@
+V-dramon
+Adult | Vaccine
+power 48
+
+-- evolves to --
+> Aero V-dramon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Garudamon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Delumon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

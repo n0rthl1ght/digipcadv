@@ -1,0 +1,22 @@
+Jyureimon
+Perfect | Virus
+power 96
+
+-- evolves to --
+> Pinochimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Rosemon
+  PEN:
+    jogress with Vaccine Stage V
+> Hydramon
+  PEN:
+    jogress with Data or Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

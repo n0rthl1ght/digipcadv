@@ -1,0 +1,33 @@
+Cho-Hakkaimon
+Perfect | Data
+power 80
+
+-- evolves to --
+> Shagaramon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Seiten Gokuwmon
+  PEN:
+    jogress with Gokuwmon from the
+    Saiyu
+    Warriors Pendulum Color
+    jogress with Sagomon from the
+    Saiyu
+    Warriors Pendulum Color
+> Jougamon
+  PEN:
+    jogress with Vaccine Stage V
+> Nezhamon
+  PEN:
+    jogress with Data Stage V
+> Dijiangmon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

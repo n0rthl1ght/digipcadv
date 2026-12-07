@@ -1,0 +1,20 @@
+Chimairamon
+Perfect | Data
+power 100
+
+-- evolves to --
+> Bancho Leomon
+  DMC:
+    care mistakes 0-1, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Millenniumon
+  DMC:
+    jogress with Mugendramon from
+    Ver.5
+
+-- line --
+roster
+
+-- sources --
+humulos-dmc

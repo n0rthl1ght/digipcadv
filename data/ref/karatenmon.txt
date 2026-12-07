@@ -1,0 +1,22 @@
+Karatenmon
+Perfect | Virus
+power 80
+
+-- evolves to --
+> Tengumon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Ravmon
+  PEN:
+    jogress with Vaccine Stage V
+> Zanbamon
+  PEN:
+    jogress with Data or Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

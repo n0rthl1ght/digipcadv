@@ -1,0 +1,27 @@
+Vamdemon
+Perfect | Virus
+power 92
+
+-- evolves to --
+> Callismon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Piemon
+  PEN:
+    jogress with Data or Virus Stage V
+> Boltmon
+  PEN:
+    jogress with Vaccine Stage V
+> Voltobautamon
+  PEN:
+    jogress with Piemon from the
+    Nightmare
+    Soldiers Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

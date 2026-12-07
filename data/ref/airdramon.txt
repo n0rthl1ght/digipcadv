@@ -1,0 +1,15 @@
+Airdramon
+Adult | Vaccine
+power 50
+
+-- evolves to --
+> Metal Greymon (Virus)
+  DMC:
+    battles 15+, win ratio roll, 80%+
+    win
+
+-- line --
+roster
+
+-- sources --
+dmc-v1, digiflip, humulos-dmc

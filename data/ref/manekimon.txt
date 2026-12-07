@@ -1,0 +1,23 @@
+Manekimon
+Adult | Vaccine
+power 55
+
+-- evolves to --
+> Darumamon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Yatagaramon (2006)
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Sekkamon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

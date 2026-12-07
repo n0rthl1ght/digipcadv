@@ -1,0 +1,22 @@
+Tonosama Gekomon
+Perfect | Virus
+power 84
+
+-- evolves to --
+> Metal Etemon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> El Doradimon
+  PEN:
+    jogress with Vaccine Stage V
+> Gran Kuwagamon
+  PEN:
+    jogress with Data or Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

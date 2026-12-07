@@ -1,0 +1,23 @@
+Atlur Kabuterimon
+Perfect | Vaccine
+power 96
+
+-- evolves to --
+> Herakle Kabuterimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Blastmon
+  PEN:
+    jogress with Vaccine or Data Stage
+    V
+> El Doradimon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

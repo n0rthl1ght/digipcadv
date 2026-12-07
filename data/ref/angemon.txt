@@ -1,0 +1,27 @@
+Angemon
+Adult | Vaccine
+power 50
+
+-- evolves to --
+> Skull Greymon
+  DMC:
+    battles 15+, win ratio roll, 80%+
+    win
+> Holy Angemon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Angewomon
+  PEN:
+    jogress with Vaccine Stage IV
+> Asuramon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc, humulos-penc

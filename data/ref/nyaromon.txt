@@ -1,0 +1,29 @@
+Nyaromon
+Baby II | Free
+power 2
+
+-- evolves to --
+> Agumon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-3
+    condition hearts 1+, effort hearts
+    4
+> Gabumon
+  PEN:
+    condition hearts 0, effort hearts
+    1+
+> Plotmon
+  PEN:
+    condition hearts 0, effort hearts
+    0
+> Gammamon
+  PEN:
+    condition hearts 1+, effort hearts
+    4
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-penc

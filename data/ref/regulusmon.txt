@@ -1,0 +1,22 @@
+Regulusmon
+Perfect | Virus
+power 150
+
+-- evolves to --
+> Arcturusmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Siriusmon
+  PEN:
+    jogress with Vaccine Stage V
+> Metal Garurumon
+  PEN:
+    jogress with Data or Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

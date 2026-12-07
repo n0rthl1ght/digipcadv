@@ -1,0 +1,16 @@
+Coronamon
+Child | Vaccine
+
+-- evolves to --
+> Firamon
+  CUR:
+    no requirements
+> Leomon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-penc

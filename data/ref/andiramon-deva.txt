@@ -1,0 +1,25 @@
+Andiramon (Deva)
+Perfect | Data
+power 88
+
+-- evolves to --
+> Jougamon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Erlangmon
+  PEN:
+    jogress with Vaccine Stage V
+> Shagaramon
+  PEN:
+    jogress with Data Stage V
+> Dijiangmon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

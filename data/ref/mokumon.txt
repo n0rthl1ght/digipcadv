@@ -1,0 +1,17 @@
+Mokumon
+Baby I | Free
+power 1
+
+-- evolves to --
+> Peti Meramon
+  PEN:
+    no requirements
+> Sunmon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

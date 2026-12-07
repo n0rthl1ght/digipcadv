@@ -1,0 +1,25 @@
+Kokeshimon
+Adult | Data
+power 50
+
+-- evolves to --
+> Karakurumon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Darumamon
+  PEN:
+    jogress with Vaccine Stage IV
+> Marin Bullmon
+  PEN:
+    jogress with Data Stage IV
+> Oboromon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

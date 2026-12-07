@@ -1,0 +1,27 @@
+Kabuterimon
+Adult | Vaccine
+power 50
+
+-- evolves to --
+> Skull Greymon
+  DMC:
+    battles 15+, win ratio roll, 80%+
+    win
+> Atlur Kabuterimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Angewomon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Piccolomon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc, humulos-penc

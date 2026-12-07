@@ -1,0 +1,23 @@
+Huankunmon
+Perfect | Vaccine
+power 96
+
+-- evolves to --
+> Xiangpengmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Shagaramon
+  PEN:
+    jogress with Vaccine or Data Stage
+    V
+> Dijiangmon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,12 @@
+Rosemon
+Ultimate | Data
+power 155
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

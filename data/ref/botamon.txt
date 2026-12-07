@@ -1,0 +1,16 @@
+Botamon
+Baby I | Free
+
+-- evolves to --
+> Koromon
+  DEV:
+    no requirements
+  DMC:
+    no requirements
+
+-- line --
+agumon-original
+
+-- sources --
+digiad-line, dmc-v1, digiflip,
+humulos-dmc

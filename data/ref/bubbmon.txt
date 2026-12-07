@@ -1,0 +1,14 @@
+Bubbmon
+Baby I | Free
+power 1
+
+-- evolves to --
+> Mochimon
+  PEN:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

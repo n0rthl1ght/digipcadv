@@ -1,0 +1,19 @@
+Kaguyamon
+Ultimate | Data
+power 160
+
+-- evolves to --
+> Enmamon
+  PEN:
+    online battles 20+
+    jogress with Amaterasumon from the
+    Toho Braves Pendulum Color
+    jogress with Ryugumon from the
+    Toho
+    Braves Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

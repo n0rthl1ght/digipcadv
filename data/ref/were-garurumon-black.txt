@@ -1,0 +1,17 @@
+Were Garurumon (Black)
+Perfect | Virus
+power 96 (derived)
+
+-- evolves to --
+> Mercurymon
+  CUR:
+    no requirements
+> Metal Garurumon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,17 @@
+Tengumon
+Ultimate | Virus
+power 165
+
+-- evolves to --
+> Enmamon
+  PEN:
+    online battles 20+
+    jogress with Seiten Gokuwmon from
+    the
+    Saiyu Warriors Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

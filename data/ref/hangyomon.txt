@@ -1,0 +1,25 @@
+Hangyomon
+Perfect | Data
+power 80
+
+-- evolves to --
+> Plesiomon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Marin Angemon
+  PEN:
+    jogress with Vaccine Stage V
+> Jumbo Gamemon
+  PEN:
+    jogress with Data Stage V
+> Cthyllamon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

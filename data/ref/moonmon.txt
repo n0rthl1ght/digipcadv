@@ -1,0 +1,14 @@
+Moonmon
+Baby II | Free
+power 2 (derived)
+
+-- evolves to --
+> Lunamon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

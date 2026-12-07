@@ -1,0 +1,14 @@
+Bearmon
+Child | Vaccine
+power 20 (derived)
+
+-- evolves to --
+> Gryzmon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

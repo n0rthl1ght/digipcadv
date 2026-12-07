@@ -1,0 +1,14 @@
+Ariemon
+Ultimate | Data
+power 145
+
+-- evolves to --
+> Enmamon
+  PEN:
+    online battles 20+
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

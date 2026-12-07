@@ -1,0 +1,25 @@
+Mega Seadramon
+Perfect | Data
+power 92
+
+-- evolves to --
+> Metal Seadramon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Marin Angemon
+  PEN:
+    jogress with Vaccine Stage V
+> Jumbo Gamemon
+  PEN:
+    jogress with Data Stage V
+> Pukumon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

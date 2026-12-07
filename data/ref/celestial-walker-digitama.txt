@@ -1,0 +1,13 @@
+Celestial Walker Digitama
+Digitama | Free
+
+-- evolves to --
+> Mokumon
+  HUM:
+    no requirements
+
+-- line --
+humulos-cwac
+
+-- sources --
+humulos:cwac:digitama

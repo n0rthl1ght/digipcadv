@@ -1,0 +1,23 @@
+Dokugumon
+Adult | Virus
+power 55
+
+-- evolves to --
+> Lady Devimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Vamdemon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+> Pumpmon
+  PEN:
+    jogress with Vaccine Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

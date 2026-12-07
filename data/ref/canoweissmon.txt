@@ -1,0 +1,22 @@
+Canoweissmon
+Perfect | Vaccine
+power 120
+
+-- evolves to --
+> Siriusmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> War Greymon
+  PEN:
+    jogress with Vaccine Stage V
+> Arcturusmon
+  PEN:
+    jogress with Data or Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

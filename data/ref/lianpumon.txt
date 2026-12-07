@@ -1,0 +1,25 @@
+Lianpumon
+Adult | Data
+power 50
+
+-- evolves to --
+> Xingtianmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Sanzomon
+  PEN:
+    jogress with Vaccine Stage IV
+> Andiramon (Deva)
+  PEN:
+    jogress with Data Stage IV
+> Sagomon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

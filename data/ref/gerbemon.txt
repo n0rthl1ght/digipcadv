@@ -1,0 +1,27 @@
+Gerbemon
+Perfect | Virus
+power 80
+
+-- evolves to --
+> Hydramon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Rafflesimon
+  PEN:
+    jogress with Jogress with Vaccine
+    Stage V
+> Zephagamon
+  PEN:
+    jogress with Jogress with Vaccine
+    Stage V
+> Pinochimon
+  PEN:
+    jogress with Data or Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

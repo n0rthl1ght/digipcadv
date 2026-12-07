@@ -1,0 +1,17 @@
+Saber Leomon
+Ultimate | Data
+power 170
+
+-- evolves to --
+> Tlalocmon
+  PEN:
+    jogress with Metal Etemon from the
+    Nature Spirits Pendulum Color
+    jogress with El Doradimon from the
+    Nature Spirits Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

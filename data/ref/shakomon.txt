@@ -1,0 +1,27 @@
+Shakomon
+Child | Virus
+power 15
+
+-- evolves to --
+> Ikkakumon
+  PEN:
+    condition hearts 1+, effort hearts
+    4
+> Seadramon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-3
+> Gesomon
+  PEN:
+    condition hearts 0, effort hearts
+    3+
+> Octmon
+  PEN:
+    condition hearts 0, effort hearts
+    0-2
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

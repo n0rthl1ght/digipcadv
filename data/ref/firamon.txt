@@ -1,0 +1,13 @@
+Firamon
+Adult | Vaccine
+
+-- evolves to --
+> Flaremon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-penc

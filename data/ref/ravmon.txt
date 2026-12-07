@@ -1,0 +1,17 @@
+Ravmon
+Ultimate | Vaccine
+power 155
+
+-- evolves to --
+> Enmamon
+  PEN:
+    online battles 20+
+> Ravmon: Burst Mode
+  PEN:
+    mode change
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

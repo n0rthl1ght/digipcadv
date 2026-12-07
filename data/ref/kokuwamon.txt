@@ -1,0 +1,37 @@
+Kokuwamon
+Child | Data
+power 14
+
+-- evolves to --
+> Thunderballmon
+  PEN:
+    condition hearts 1+, effort hearts
+    2-3
+    condition hearts 1+, effort hearts
+    4
+> Guardromon
+  PEN:
+    condition hearts 1+, effort hearts
+    0-1
+> Tankmon
+  PEN:
+    condition hearts 0, effort hearts
+    4
+> Clockmon
+  PEN:
+    condition hearts 0, effort hearts
+    2-3
+> Revolmon
+  PEN:
+    condition hearts 0, effort hearts
+    0-1
+> Hi-Commandramon
+  PEN:
+    condition hearts 1+, effort hearts
+    4
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

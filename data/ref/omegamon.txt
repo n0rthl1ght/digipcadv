@@ -1,0 +1,12 @@
+Omegamon
+Super Ultimate | Vaccine
+power 200
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-penc

@@ -1,0 +1,15 @@
+Drimogemon
+Adult | Data
+power 45
+
+-- evolves to --
+> Giromon
+  DMC:
+    battles 15+, win ratio roll, 80%+
+    win
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

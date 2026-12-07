@@ -1,0 +1,14 @@
+Dijiangmon
+Ultimate | Virus
+power 150
+
+-- evolves to --
+> Shakamon
+  PEN:
+    online battles 20+
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

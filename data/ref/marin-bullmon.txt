@@ -1,0 +1,25 @@
+Marin Bullmon
+Perfect | Data
+power 92
+
+-- evolves to --
+> Ryugumon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Amaterasumon
+  PEN:
+    jogress with Vaccine Stage V
+> Kaguyamon
+  PEN:
+    jogress with Data Stage V
+> Yukinamon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

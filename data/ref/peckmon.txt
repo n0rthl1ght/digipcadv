@@ -1,0 +1,23 @@
+Peckmon
+Adult | Vaccine
+power 32
+
+-- evolves to --
+> Yatagaramon (2006)
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Shishimamon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Karatenmon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

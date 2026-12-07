@@ -1,0 +1,13 @@
+Digi-Egg
+Digitama | ?
+
+-- evolves to --
+> Botamon
+  DEV:
+    no requirements
+
+-- line --
+agumon-original
+
+-- sources --
+digiad-line

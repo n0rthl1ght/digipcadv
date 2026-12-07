@@ -1,0 +1,12 @@
+Demon
+Ultimate | Virus
+power 160
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

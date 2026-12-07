@@ -1,0 +1,25 @@
+Triceramon
+Perfect | Data
+power 100
+
+-- evolves to --
+> Saber Leomon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Herakle Kabuterimon
+  PEN:
+    jogress with Vaccine Stage V
+> El Doradimon
+  PEN:
+    jogress with Data Stage V
+> Metal Etemon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,25 @@
+Thunderballmon
+Adult | Data
+power 55
+
+-- evolves to --
+> Big Mamemon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Cyberdramon
+  PEN:
+    jogress with Vaccine Stage IV
+> Knightmon
+  PEN:
+    jogress with Data Stage IV
+> Waru Monzaemon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

@@ -1,0 +1,23 @@
+Zudomon
+Perfect | Vaccine
+power 88
+
+-- evolves to --
+> Vikemon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Marin Angemon
+  PEN:
+    jogress with Vaccine or Data Stage
+    V
+> Jumbo Gamemon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

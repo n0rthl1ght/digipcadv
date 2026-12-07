@@ -1,0 +1,41 @@
+Metal Greymon (Vaccine)
+Perfect | Vaccine
+power 100
+
+-- evolves to --
+> War Greymon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+    jogress with Jogress with Vaccine
+    or
+    Data Stage V
+> Zeke Greymon
+  PEN:
+    jogress with Vaccine or Data Stage
+    V
+> Mugendramon
+  PEN:
+    jogress with Virus Stage V
+> Siriusmon
+  PEN:
+    jogress with Jogress with Vaccine
+    or
+    Data Stage V
+> Quantumon
+  PEN:
+    jogress with Jogress with Virus
+    Stage
+    V
+> Arcturusmon
+  PEN:
+    jogress with Jogress with Virus
+    Stage
+    V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

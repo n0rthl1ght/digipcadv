@@ -1,0 +1,13 @@
+Yuramon
+Baby I | Free
+
+-- evolves to --
+> Tanemon
+  DMC:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

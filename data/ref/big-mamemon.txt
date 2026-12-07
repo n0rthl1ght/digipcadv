@@ -1,0 +1,25 @@
+Big Mamemon
+Perfect | Data
+power 84
+
+-- evolves to --
+> Metal Garurumon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Ragnamon
+  PEN:
+    jogress with Vaccine Stage V
+> Hi Andromon
+  PEN:
+    jogress with Data Stage V
+> Venom Vamdemon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

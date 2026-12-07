@@ -1,0 +1,16 @@
+Crescemon
+Perfect | Data
+
+-- evolves to --
+> Dianamon
+  CUR:
+    no requirements
+> Skull Mammon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-penc

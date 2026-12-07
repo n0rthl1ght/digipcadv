@@ -1,0 +1,19 @@
+Koromon
+Baby II | Free
+
+-- evolves to --
+> Agumon
+  DEV:
+    no requirements
+  DMC:
+    care mistakes 0-3
+> Betamon
+  DMC:
+    care mistakes 4+
+
+-- line --
+agumon-original
+
+-- sources --
+digiad-line, dmc-v1, digiflip,
+humulos-dmc

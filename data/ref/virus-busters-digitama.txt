@@ -1,0 +1,13 @@
+Virus Busters Digitama
+Digitama | Free
+
+-- evolves to --
+> Nyaromon
+  HUM:
+    no requirements
+
+-- line --
+humulos-vbuc
+
+-- sources --
+humulos:vbuc:digitama

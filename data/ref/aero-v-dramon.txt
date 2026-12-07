@@ -1,0 +1,23 @@
+Aero V-dramon
+Perfect | Vaccine
+power 105
+
+-- evolves to --
+> Ulforce V-dramon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Hououmon
+  PEN:
+    jogress with Vaccine or Data Stage
+    V
+> Rafflesimon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

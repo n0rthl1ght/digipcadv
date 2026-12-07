@@ -1,0 +1,35 @@
+Greymon
+Adult | Vaccine
+power 50
+
+-- evolves to --
+> Metal Greymon (Virus)
+  DMC:
+    battles 15+, win ratio roll, 80%+
+    win
+> Metal Greymon (Vaccine)
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Cyberdramon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Big Mamemon
+  PEN:
+    jogress with Virus Stage IV
+> Asuramon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Metal Mamemon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+agumon-original
+
+-- sources --
+digiad-line, dmc-v1, digiflip,
+humulos-dmc, humulos-penc

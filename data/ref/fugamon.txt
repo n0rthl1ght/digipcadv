@@ -1,0 +1,23 @@
+Fugamon
+Adult | Virus
+power 48
+
+-- evolves to --
+> Karatenmon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Marin Bullmon
+  PEN:
+    jogress with Vaccine Stage IV
+> Oboromon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

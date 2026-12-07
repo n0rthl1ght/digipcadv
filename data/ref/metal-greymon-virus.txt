@@ -1,0 +1,16 @@
+Metal Greymon (Virus)
+Perfect | Virus
+power 100
+
+-- evolves to --
+> Blitz Greymon
+  DMC:
+    care mistakes 0-1, battles 15+,
+    win
+    ratio roll, 80%+ win
+
+-- line --
+roster
+
+-- sources --
+dmc-v1, humulos-dmc

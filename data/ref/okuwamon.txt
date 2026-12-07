@@ -1,0 +1,22 @@
+Okuwamon
+Perfect | Virus
+power 92
+
+-- evolves to --
+> Gran Kuwagamon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Saber Leomon
+  PEN:
+    jogress with Vaccine Stage V
+> Metal Etemon
+  PEN:
+    jogress with Data or Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

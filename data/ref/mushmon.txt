@@ -1,0 +1,29 @@
+Mushmon
+Child | Virus
+power 14
+
+-- evolves to --
+> V-dramon
+  PEN:
+    care mistakes 0-2, effort hearts 4
+> Woodmon
+  PEN:
+    care mistakes 0-2, effort hearts
+    0-3
+> Togemon
+  PEN:
+    care mistakes 3+, effort hearts 3+
+> Red Vegimon
+  PEN:
+    care mistakes 3+, effort hearts
+    1-2
+    care mistakes 3+, effort hearts 0
+> Galemon
+  PEN:
+    care mistakes 3+, effort hearts 0
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

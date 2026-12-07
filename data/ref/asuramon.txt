@@ -1,0 +1,23 @@
+Asuramon
+Perfect | Vaccine
+power 80
+
+-- evolves to --
+> Dominimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> War Greymon
+  PEN:
+    jogress with Vaccine or Data Stage
+    V
+> Metal Garurumon
+  PEN:
+    jogress with Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

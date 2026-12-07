@@ -1,0 +1,13 @@
+Nature Spirits Digitama
+Digitama | Free
+
+-- evolves to --
+> Bubbmon
+  HUM:
+    no requirements
+
+-- line --
+humulos-nspc
+
+-- sources --
+humulos:nspc:digitama

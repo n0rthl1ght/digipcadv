@@ -1,0 +1,21 @@
+Ogremon
+Adult | Virus
+power 50
+
+-- evolves to --
+> Andromon
+  DMC:
+    training 0-31, battles 15+, win
+    ratio
+    roll, 80%+ win
+> Chimairamon
+  DMC:
+    training 32+, battles 15+, win
+    ratio
+    roll, 80%+ win
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc, humulos-penc

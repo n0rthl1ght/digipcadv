@@ -1,0 +1,13 @@
+Deep Savers Digitama
+Digitama | Free
+
+-- evolves to --
+> Pitchmon
+  HUM:
+    no requirements
+
+-- line --
+humulos-dsac
+
+-- sources --
+humulos:dsac:digitama

@@ -1,0 +1,12 @@
+Jumbo Gamemon
+Ultimate | Data
+power 140
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

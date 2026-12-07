@@ -1,0 +1,30 @@
+Tankmon
+Adult | Data
+power 44
+
+-- evolves to --
+> Metal Greymon (Vaccine)
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Cargodramon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Andromon
+  PEN:
+    jogress with Vaccine Stage IV
+> Big Mamemon
+  PEN:
+    jogress with Data Stage IV
+> Megadramon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

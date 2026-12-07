@@ -1,0 +1,16 @@
+Pagumon
+Baby II | Free
+
+-- evolves to --
+> Gazimon
+  DMC:
+    care mistakes 0-3
+> Gizamon
+  DMC:
+    care mistakes 4+
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

@@ -1,0 +1,16 @@
+Marin Angemon
+Ultimate | Vaccine
+power 160
+
+-- evolves to --
+> Mitamamon
+  PEN:
+    jogress with Hououmon from the
+    Wind
+    Guardians Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

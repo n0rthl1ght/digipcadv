@@ -1,0 +1,23 @@
+Mechanorimon
+Adult | Virus
+power 40
+
+-- evolves to --
+> Waru Monzaemon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Big Mamemon
+  PEN:
+    jogress with Vaccine Stage IV
+> Megadramon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

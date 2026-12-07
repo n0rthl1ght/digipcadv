@@ -1,0 +1,23 @@
+Takutoumon
+Ultimate | Vaccine
+power 170
+
+-- evolves to --
+> Takutoumon: Wrath Mode
+  PEN:
+    mode change
+> Shakamon
+  PEN:
+    online battles 20+
+    jogress with Erlangmon from the
+    Saiyu
+    Warriors Pendulum Color
+    jogress with Nezhamon from the
+    Saiyu
+    Warriors Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

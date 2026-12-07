@@ -1,0 +1,13 @@
+Punimon
+Baby I | Free
+
+-- evolves to --
+> Tsunomon
+  DMC:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

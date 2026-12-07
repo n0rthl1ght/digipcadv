@@ -1,0 +1,14 @@
+Pitchmon
+Baby I | Free
+power 1
+
+-- evolves to --
+> Pukamon
+  PEN:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-penc

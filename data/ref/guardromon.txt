@@ -1,0 +1,23 @@
+Guardromon
+Adult | Virus
+power 50
+
+-- evolves to --
+> Megadramon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Knightmon
+  PEN:
+    jogress with Vaccine Stage IV
+> Waru Monzaemon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

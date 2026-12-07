@@ -1,0 +1,15 @@
+Hi Andromon
+Ultimate | Vaccine
+power 150
+
+-- evolves to --
+> Chaosdramon
+  PEN:
+    jogress with Mugendramon from the
+    Metal Empire Pendulum Color
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc, humulos-penc

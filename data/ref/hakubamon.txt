@@ -1,0 +1,23 @@
+Hakubamon
+Adult | Vaccine
+power 60
+
+-- evolves to --
+> Sanzomon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Huankunmon
+  PEN:
+    jogress with Vaccine or Data Stage
+    IV
+> Cho-Hakkaimon
+  PEN:
+    jogress with Virus Stage IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

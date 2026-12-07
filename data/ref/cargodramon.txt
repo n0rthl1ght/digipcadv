@@ -1,0 +1,22 @@
+Cargodramon
+Perfect | Virus
+power 110
+
+-- evolves to --
+> Brigadramon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> War Greymon
+  PEN:
+    jogress with Vaccine Stage V
+> Mugendramon
+  PEN:
+    jogress with Data or Virus Stage V
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

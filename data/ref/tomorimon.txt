@@ -1,0 +1,14 @@
+Tomorimon
+Baby I | Free
+power 1
+
+-- evolves to --
+> Onibimon
+  PEN:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

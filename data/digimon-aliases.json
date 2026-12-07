@@ -1,0 +1,8 @@
+{
+ "_comment": "Verified name equivalences across sources. Keys are non-canonical spellings, values are the spelling the database keeps. Only add a pair when the two names are provably the same species; different forms such as 'Agumon (Black)' or 'Metal Greymon (Virus)' must stay separate.",
+ "MetalGreymon": "Metal Greymon",
+ "WarGreymon": "War Greymon",
+ "Yukimibotamon": "Yukimi Botamon",
+ "Yukimibotamon Egg": "Yukimi Botamon Egg",
+ "Omegamon Alter S": "Omegamon Alter-S"
+}

@@ -1,0 +1,14 @@
+Jougamon
+Ultimate | Vaccine
+power 160
+
+-- evolves to --
+> Shakamon
+  PEN:
+    online battles 20+
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

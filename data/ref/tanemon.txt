@@ -1,0 +1,16 @@
+Tanemon
+Baby II | Free
+
+-- evolves to --
+> Piyomon
+  DMC:
+    care mistakes 0-3
+> Palmon
+  DMC:
+    care mistakes 4+
+
+-- line --
+roster
+
+-- sources --
+digiflip, humulos-dmc

@@ -1,0 +1,12 @@
+Anubimon
+Ultimate | Vaccine
+power 140
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

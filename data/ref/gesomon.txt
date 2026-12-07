@@ -1,0 +1,23 @@
+Gesomon
+Adult | Virus
+power 32
+
+-- evolves to --
+> Marin Devimon
+  PEN:
+    condition hearts 1+, battles 15+,
+    win
+    ratio roll, 80%+ win
+> Anomalocarimon
+  PEN:
+    jogress with Vaccine Stage IV
+> Dagomon
+  PEN:
+    jogress with Data or Virus Stage
+    IV
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

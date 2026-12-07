@@ -1,0 +1,14 @@
+Sunmon
+Baby II | Free
+power 2 (derived)
+
+-- evolves to --
+> Coronamon
+  CUR:
+    no requirements
+
+-- line --
+roster
+
+-- sources --
+humulos-penc

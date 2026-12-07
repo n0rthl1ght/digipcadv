@@ -1,0 +1,12 @@
+Vikemon
+Ultimate | Free
+power 150
+
+-- evolves to --
+(none recorded)
+
+-- line --
+roster
+
+-- sources --
+humulos-penc
