@@ -4213,7 +4213,9 @@ void battle_game() {
   // Draw the projectile last: at impact it shares the target sprite with the
   // burst, and must stay visible above that effect rather than read as a claw hit.
   if (show_fireball) draw_battle_fireball(fireball_x, 63, fireball_colour, !player_phase);
-  if (show_miss) text_center(effect_x, 41, "MISS", YELLOW);
+  // Centred between the fighters, not under the target: at the target's side it sat
+  // under that side's HP reading and was read as part of it.
+  if (show_miss) text_center(120, 41, "MISS", YELLOW);
   ui.drawFastHLine(8, 94, 224, GREEN);
   textf(8, 106, CYAN, "HP %u/%u DMG %u", shown_player_hp,
         player_form ? digiadv::battle_max_hp(*player_form, state.battle_stat[0]) : 0,
@@ -6718,7 +6720,7 @@ void link_draw() {
     if (show_skill_impact) draw_battle_skill_splash(impact_x, 65, fireball_colour);
     // Its own row under the action caption and above the pets, as in the local fight:
     // drawn over a sprite the word was unreadable and looked like a hit marker.
-    if (show_miss) text_center(impact_x, 41, "MISS", YELLOW);
+    if (show_miss) text_center(120, 41, "MISS", YELLOW);
 
     ui.drawFastHLine(8, 81, 224, DIM);
     if (link_battle_visual.animating) {
