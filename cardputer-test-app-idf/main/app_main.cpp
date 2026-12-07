@@ -536,6 +536,39 @@ void text_right(int right_x, int y, const char* v, uint16_t c = PALE) {
 void text_center(int center_x, int y, const char* v, uint16_t c = PALE) {
   text(center_x - ui.textWidth(v) / 2, y, v, c);
 }
+// Draws one string inside a fixed box. A name wider than its half used to run into the
+// neighbouring name, which in a link fight means two long species names printed over
+// each other. Here the text is clipped to the box and, when it does not fit, sweeps
+// from the start of the box to its end: hold, travel, hold, start over.
+void text_marquee(int x, int y, int width, const char* v, uint16_t c, bool right_aligned) {
+  const int total = ui.textWidth(v);
+  if (total <= width) {
+    if (right_aligned) text_right(x + width, y, v, c);
+    else text(x, y, v, c);
+    return;
+  }
+  constexpr std::uint32_t kHoldMs = 700u;
+  constexpr int kSpeedPxPerSec = 32;
+  const int travel = total - width + 16;   // a small gap before it loops back
+  const std::uint32_t travel_ms =
+      static_cast<std::uint32_t>(travel) * 1000u / static_cast<std::uint32_t>(kSpeedPxPerSec);
+  const std::uint32_t cycle = 2u * kHoldMs + travel_ms;
+  const std::uint32_t phase = millis() % cycle;
+  int offset = 0;
+  if (phase >= kHoldMs) {
+    const std::uint32_t moving = phase - kHoldMs;
+    offset = moving >= travel_ms ? travel
+                                 : static_cast<int>(moving * kSpeedPxPerSec / 1000u);
+  }
+  int pen = 0;
+  for (const char* ch = v; *ch; ++ch) {
+    const char glyph[2] = {*ch, '\0'};
+    const int w = ui.textWidth(glyph);
+    const int draw_x = x + pen - offset;
+    if (draw_x + w > x && draw_x < x + width) text(draw_x, y, glyph, c);
+    pen += w;
+  }
+}
 void text_big(int x, int y, const char* v, uint16_t c) {
   ui.setTextSize(2);
   ui.setTextColor(c, TFT_BLACK);
@@ -6586,8 +6619,9 @@ void link_draw() {
     const char* my_name = digiadv::kBattleForms[session.mine.form_index].name;
     const char* peer_name = session.peer_known
                                 ? digiadv::kBattleForms[session.peer.form_index].name : "?";
-    text(8, 19, my_name, CYAN);
-    text_right(232, 19, peer_name, CYAN);
+    // One half each, so a long species name cannot print over its neighbour.
+    text_marquee(8, 19, 108, my_name, CYAN, false);
+    text_marquee(124, 19, 108, peer_name, CYAN, true);
 
     std::uint16_t host_hp = session.battle.player_hp;
     std::uint16_t guest_hp = session.battle.enemy_hp;
@@ -6722,7 +6756,9 @@ void link_draw() {
     if (show_skill_impact) draw_battle_skill_splash(impact_x, 65, fireball_colour);
     // Its own row under the action caption and above the pets, as in the local fight:
     // drawn over a sprite the word was unreadable and looked like a hit marker.
-    if (show_miss) text_center(120, 45, "MISS", YELLOW);
+    // Below the caption row, in the empty band between the two fighters: centred at
+    // x=120 it cannot touch either pet, whose sprites stand at x=36 and x=172.
+    if (show_miss) text_center(120, 52, "MISS", YELLOW);
 
     ui.drawFastHLine(8, 81, 224, DIM);
     if (link_battle_visual.animating) {
@@ -6737,7 +6773,9 @@ void link_draw() {
             : action == digiadv::BattleCommand::Skill ? "SKILL" : "ATTACK";
         char caption[24];
         snprintf(caption, sizeof(caption), "FOE %s", what);
-        text_center(120, 36, caption, PALE);
+        // Its own row between the HP readings and the fighters: at 33 it shared a line
+        // with those readings and looked glued to them.
+        text_center(120, 41, caption, PALE);
       }
     } else if (session.skip_request_pending) {
       text(8, 84, "NO RESPONSE - SKIP REQUESTED", YELLOW);
