@@ -4237,7 +4237,9 @@ void battle_game() {
           : action == digiadv::BattleCommand::Skill ? "SKILL" : "ATTACK";
       char caption[24];
       snprintf(caption, sizeof(caption), "FOE %s", what);
-      text_center(120, 46, caption, PALE);
+      // On the HP line, between the two readings: the band is empty there and the
+      // fighters are lower, so the caption never covers a sprite.
+      text_center(120, 25, caption, PALE);
     }
   } else {
     char skill[18];
@@ -6640,16 +6642,29 @@ void link_draw() {
           const int offset = lunge(turn_ms);
           if (local_turn) my_x += offset;
           else peer_x -= offset;
-        } else if (attacker_action == digiadv::BattleCommand::Skill && turn_ms < 330u) {
+        } else if (attacker_action == digiadv::BattleCommand::Skill &&
+                   turn_ms < kBattleActionMs) {
+          // Same window as the local fight's projectile: the whole action, not a third of
+          // it. At 12 fps a 330 ms window was two frames, so a peer cast could pass
+          // unseen while the local one (which uses kBattleActionMs) always showed.
           const int start_x = local_turn ? my_x + 34 : peer_x - 4;
           const int end_x = local_turn ? peer_x + 5 : my_x + 24;
-          fireball_x = start_x + static_cast<int>((end_x - start_x) * turn_ms / 330u);
+          const std::uint32_t travel_ms = turn_ms < kBattleSkillImpactMs
+              ? turn_ms : kBattleSkillImpactMs;
+          fireball_x = start_x + static_cast<int>((end_x - start_x) *
+                                                  static_cast<int>(travel_ms) /
+                                                  static_cast<int>(kBattleSkillImpactMs));
           const auto& attacker_form = host_turn
               ? digiadv::kBattleForms[host_left ? session.mine.form_index : session.peer.form_index]
               : digiadv::kBattleForms[host_left ? session.peer.form_index : session.mine.form_index];
           fireball_colour = battle_attribute_colour(attacker_form.attribute);
           show_fireball = true;
           fireball_moving_left = !local_turn;
+          // The opponent's cast was invisible in this game: the local fight lifts the CPU
+          // pet for a moment and sparkles, and a link cast had nothing at all.
+          if (!local_turn && turn_ms < kBattleApproachMs) {
+            peer_x -= ((turn_ms / 90u) & 1u) ? 2 : 0;
+          }
         }
         const std::uint16_t damage = host_turn ? link_battle_visual.host_damage
                                                : link_battle_visual.guest_damage;
@@ -6701,7 +6716,7 @@ void link_draw() {
             : action == digiadv::BattleCommand::Skill ? "SKILL" : "ATTACK";
         char caption[24];
         snprintf(caption, sizeof(caption), "FOE %s", what);
-        text_center(120, 46, caption, PALE);
+        text_center(120, 37, caption, PALE);
       }
     } else if (session.skip_request_pending) {
       text(8, 84, "NO RESPONSE - SKIP REQUESTED", YELLOW);
@@ -6921,6 +6936,21 @@ void link_tick() {
         ? link_ui.session.my_action : link_ui.session.peer_action;
     link_battle_visual.guest_action = link_ui.session.role == digiadv::LinkRole::Host
         ? link_ui.session.peer_action : link_ui.session.my_action;
+    // One line per exchange, so "the opponent's skill did not animate" can be answered
+    // from the card: it says what each side was recorded as doing.
+    {
+      const auto name_of = [](digiadv::BattleCommand command) {
+        switch (command) {
+          case digiadv::BattleCommand::Defend: return "defend";
+          case digiadv::BattleCommand::Skill: return "skill";
+          default: return "attack";
+        }
+      };
+      log_event("link exchange %u: host %s, guest %s%s",
+                static_cast<unsigned>(battle.exchanges), name_of(link_battle_visual.host_action),
+                name_of(link_battle_visual.guest_action),
+                link_battle_visual.guest_action_skipped ? " (guest skipped)" : "");
+    }
     link_battle_visual.animating = true;
     link_battle_visual.action_deadline_ms = 0;
   }
