@@ -6593,11 +6593,19 @@ void link_draw() {
     if (link_battle_visual.animating) {
       host_hp = link_battle_visual.host_hp_before;
       guest_hp = link_battle_visual.guest_hp_before;
-      if (elapsed >= kBattleImpactMs) {
+      // A skill lands when its projectile arrives, a melee swing when the pet gets
+      // there, and the bar drops on that same frame. The local fight already timed it
+      // per command; the link fight used the melee moment for everything, so a skill
+      // took HP away before the orb had even crossed the screen.
+      const std::uint32_t host_impact = link_battle_visual.host_action ==
+              digiadv::BattleCommand::Skill ? kBattleSkillImpactMs : kBattleImpactMs;
+      const std::uint32_t guest_impact = link_battle_visual.guest_action ==
+              digiadv::BattleCommand::Skill ? kBattleSkillImpactMs : kBattleImpactMs;
+      if (elapsed >= host_impact) {
         guest_hp = guest_hp > link_battle_visual.host_damage
             ? static_cast<std::uint16_t>(guest_hp - link_battle_visual.host_damage) : 0;
       }
-      if (elapsed >= kBattleTurnMs + kBattleImpactMs) {
+      if (elapsed >= kBattleTurnMs + guest_impact) {
         host_hp = host_hp > link_battle_visual.guest_damage
             ? static_cast<std::uint16_t>(host_hp - link_battle_visual.guest_damage) : 0;
       }
@@ -6612,7 +6620,9 @@ void link_draw() {
     int my_x = 36;
     int peer_x = 172;
     bool show_impact = false;
+    bool show_skill_impact = false;
     bool show_shield = false;
+    bool show_miss = false;
     bool show_fireball = false;
     bool fireball_moving_left = false;
     int impact_x = 120;
@@ -6626,8 +6636,9 @@ void link_draw() {
           ? link_battle_visual.host_action : link_battle_visual.guest_action;
       const digiadv::BattleCommand defender_action = host_turn
           ? link_battle_visual.guest_action : link_battle_visual.host_action;
+      const bool attacker_missed = host_turn ? link_battle_visual.host_missed
+                                             : link_battle_visual.guest_missed;
       const std::uint32_t turn_ms = host_turn ? elapsed : elapsed - kBattleTurnMs;
-      const std::uint32_t phase_ms = turn_ms < kBattleActionMs ? turn_ms : kBattleImpactMs;
       // Same approach/hold/return shape as the local fight, so a link battle does
       // not snap the attacker back to its corner either.
       const auto lunge = [](std::uint32_t t) {
@@ -6666,15 +6677,31 @@ void link_draw() {
             peer_x -= ((turn_ms / 90u) & 1u) ? 2 : 0;
           }
         }
-        const std::uint16_t damage = host_turn ? link_battle_visual.host_damage
-                                               : link_battle_visual.guest_damage;
-        if (damage > 0 && phase_ms >= kBattleImpactMs) {
-          const int shake = ((phase_ms / 30u) & 1u) ? 3 : -3;
-          if (local_turn) peer_x += shake;
-          else my_x += shake;
-          impact_x = local_turn ? peer_x + 16 : my_x + 16;
-          show_shield = defender_action == digiadv::BattleCommand::Defend;
-          show_impact = !show_shield && attacker_action == digiadv::BattleCommand::Melee;
+        const std::uint32_t impact_ms = attacker_action == digiadv::BattleCommand::Skill
+            ? kBattleSkillImpactMs : kBattleImpactMs;
+        const int target_x = local_turn ? peer_x + 16 : my_x + 16;
+        impact_x = target_x;
+        // Hit, guard and miss all live in the same short window, as in the local fight:
+        // it opens when the blow lands and closes when the action ends, so nothing
+        // lingers through the reading pause. MISS used to be drawn for the whole
+        // exchange, which is why it read as "shown after the turn".
+        if (turn_ms >= impact_ms && turn_ms < kBattleActionMs) {
+          if (defender_action == digiadv::BattleCommand::Defend && !attacker_missed) {
+            show_shield = true;
+          } else if (attacker_missed) {
+            show_miss = true;
+          } else {
+            const std::uint16_t damage = host_turn ? link_battle_visual.host_damage
+                                                   : link_battle_visual.guest_damage;
+            if (damage > 0) {
+              const int shake = ((turn_ms / 30u) & 1u) ? 3 : -3;
+              if (local_turn) peer_x += shake;
+              else my_x += shake;
+              impact_x = target_x + shake;
+              if (attacker_action == digiadv::BattleCommand::Skill) show_skill_impact = true;
+              else show_impact = true;
+            }
+          }
         }
       }
     }
@@ -6688,20 +6715,10 @@ void link_draw() {
       draw_battle_fireball(fireball_x, 61, fireball_colour, fireball_moving_left);
     if (show_shield) draw_battle_shield(impact_x, 61);
     if (show_impact) draw_battle_impact(impact_x, 61);
-    // A miss looked exactly like a hit that dealt no damage: the local fight already
-    // says MISS, and a link battle has to say it too.
-    if (link_battle_visual.animating) {
-      const bool host_turn = elapsed < kBattleTurnMs;
-      const bool attacker_missed = host_turn ? link_battle_visual.host_missed
-                                             : link_battle_visual.guest_missed;
-      const auto attacker_action = host_turn ? link_battle_visual.host_action
-                                             : link_battle_visual.guest_action;
-      const bool skipped = !host_turn && link_battle_visual.guest_action_skipped;
-      if (attacker_missed && !skipped &&
-          attacker_action != digiadv::BattleCommand::Defend) {
-        text_center(impact_x, 46, "MISS", YELLOW);
-      }
-    }
+    if (show_skill_impact) draw_battle_skill_splash(impact_x, 61, fireball_colour);
+    // Same height relation as the local fight: the word sits just above the target's
+    // head instead of across its face.
+    if (show_miss) text_center(impact_x, 40, "MISS", YELLOW);
 
     ui.drawFastHLine(8, 81, 224, DIM);
     if (link_battle_visual.animating) {
