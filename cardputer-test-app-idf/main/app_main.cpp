@@ -4228,16 +4228,16 @@ void battle_game() {
     // Only the OPPONENT's action is captioned (owner's choice): the player pressed the
     // button and knows what they chose, but the foe's guard or skill is otherwise
     // invisible. The player's own turn leaves the row empty.
-    if (!player_phase) {
+    // Centred between the fighters, just under the two health bars: that band is empty in
+    // both fights. Only an actual action is named — a defeated foe shows nothing, and a
+    // miss is already drawn over the target.
+    if (!player_phase && !state.battle_last_enemy_action_skipped) {
       const auto action = state.battle_last_enemy_command;
-      const bool missed = state.battle_last_enemy_missed;
-      const bool skipped = state.battle_last_enemy_action_skipped;
-      const char* what = skipped ? "DEFEATED"
-          : action == digiadv::BattleCommand::Defend ? "DEFEND"
+      const char* what = action == digiadv::BattleCommand::Defend ? "DEFEND"
           : action == digiadv::BattleCommand::Skill ? "SKILL" : "ATTACK";
-      char caption[32];
-      snprintf(caption, sizeof(caption), "FOE %s%s", what, missed ? " - MISS" : "");
-      text(8, 84, caption, missed ? YELLOW : PALE);
+      char caption[24];
+      snprintf(caption, sizeof(caption), "FOE %s", what);
+      text_center(120, 46, caption, PALE);
     }
   } else {
     char skill[18];
@@ -6696,18 +6696,16 @@ void link_draw() {
                                     : link_battle_visual.guest_action;
       const bool missed = host_turn ? link_battle_visual.host_missed
                                     : link_battle_visual.guest_missed;
-      // Same rule as the local fight: caption the opponent, stay quiet on your own turn.
-      if (!local_turn) {
-        char caption[32];
-        if (link_battle_visual.guest_action_skipped) {
-          snprintf(caption, sizeof(caption), "FOE DEFEATED");
-        } else {
-          const char* what = action == digiadv::BattleCommand::Defend ? "DEFEND"
-              : action == digiadv::BattleCommand::Skill ? "SKILL" : "ATTACK";
-          snprintf(caption, sizeof(caption), "FOE %s%s", what, missed ? " - MISS" : "");
-        }
-        text(8, 84, caption, missed ? YELLOW : PALE);
+      // Same rule and the same place as the local fight: the opponent's action only,
+      // centred under the bars; nothing for a defeated foe and nothing about the miss.
+      if (!local_turn && !link_battle_visual.guest_action_skipped) {
+        const char* what = action == digiadv::BattleCommand::Defend ? "DEFEND"
+            : action == digiadv::BattleCommand::Skill ? "SKILL" : "ATTACK";
+        char caption[24];
+        snprintf(caption, sizeof(caption), "FOE %s", what);
+        text_center(120, 46, caption, PALE);
       }
+      (void)missed;
     } else if (session.skip_request_pending) {
       text(8, 84, "NO RESPONSE - SKIP REQUESTED", YELLOW);
     } else if (session.my_action_ready) {
