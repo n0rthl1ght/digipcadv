@@ -4213,7 +4213,7 @@ void battle_game() {
   // Draw the projectile last: at impact it shares the target sprite with the
   // burst, and must stay visible above that effect rather than read as a claw hit.
   if (show_fireball) draw_battle_fireball(fireball_x, 63, fireball_colour, !player_phase);
-  if (show_miss) text_center(effect_x, 44, "MISS", YELLOW);
+  if (show_miss) text_center(effect_x, 41, "MISS", YELLOW);
   ui.drawFastHLine(8, 94, 224, GREEN);
   textf(8, 106, CYAN, "HP %u/%u DMG %u", shown_player_hp,
         player_form ? digiadv::battle_max_hp(*player_form, state.battle_stat[0]) : 0,
@@ -6582,8 +6582,8 @@ void link_draw() {
     const char* my_name = digiadv::kBattleForms[session.mine.form_index].name;
     const char* peer_name = session.peer_known
                                 ? digiadv::kBattleForms[session.peer.form_index].name : "?";
-    text(8, 20, my_name, CYAN);
-    text_right(232, 20, peer_name, CYAN);
+    text(8, 19, my_name, CYAN);
+    text_right(232, 19, peer_name, CYAN);
 
     std::uint16_t host_hp = session.battle.player_hp;
     std::uint16_t guest_hp = session.battle.enemy_hp;
@@ -6612,10 +6612,10 @@ void link_draw() {
     }
     const std::uint16_t my_hp = host_left ? host_hp : guest_hp;
     const std::uint16_t peer_hp = host_left ? guest_hp : host_hp;
-    bar(8, 29, 104, my_hp * 100 / my_max);
-    textf(8, 37, PALE, "%u/%u", my_hp, my_max);
-    bar(128, 29, 104, peer_hp * 100 / peer_max);
-    textf(172, 37, PALE, "%u/%u", peer_hp, peer_max);
+    bar(8, 27, 104, my_hp * 100 / my_max);
+    textf(8, 33, PALE, "%u/%u", my_hp, my_max);
+    bar(128, 27, 104, peer_hp * 100 / peer_max);
+    textf(172, 33, PALE, "%u/%u", peer_hp, peer_max);
 
     int my_x = 36;
     int peer_x = 172;
@@ -6707,18 +6707,18 @@ void link_draw() {
     }
     const int sprite_frame_id = sprite_frame();
     const char* my_sprite = digiadv::kBattleForms[session.mine.form_index].name;
-    if (!draw_sd_sprite(my_sprite, my_x, 45, sprite_frame_id, true))
-      original_line_sprite_at_stage(line_stage_for_species(my_sprite), my_x, 45, 1, true);
-    if (!draw_sd_sprite(peer_name, peer_x, 45, sprite_frame_id, false))
-      original_line_sprite_at_stage(line_stage_for_species(peer_name), peer_x, 45);
+    if (!draw_sd_sprite(my_sprite, my_x, 49, sprite_frame_id, true))
+      original_line_sprite_at_stage(line_stage_for_species(my_sprite), my_x, 49, 1, true);
+    if (!draw_sd_sprite(peer_name, peer_x, 49, sprite_frame_id, false))
+      original_line_sprite_at_stage(line_stage_for_species(peer_name), peer_x, 49);
     if (show_fireball)
-      draw_battle_fireball(fireball_x, 61, fireball_colour, fireball_moving_left);
-    if (show_shield) draw_battle_shield(impact_x, 61);
-    if (show_impact) draw_battle_impact(impact_x, 61);
-    if (show_skill_impact) draw_battle_skill_splash(impact_x, 61, fireball_colour);
-    // Same height relation as the local fight: the word sits just above the target's
-    // head instead of across its face.
-    if (show_miss) text_center(impact_x, 40, "MISS", YELLOW);
+      draw_battle_fireball(fireball_x, 65, fireball_colour, fireball_moving_left);
+    if (show_shield) draw_battle_shield(impact_x, 65);
+    if (show_impact) draw_battle_impact(impact_x, 65);
+    if (show_skill_impact) draw_battle_skill_splash(impact_x, 65, fireball_colour);
+    // Its own row under the action caption and above the pets, as in the local fight:
+    // drawn over a sprite the word was unreadable and looked like a hit marker.
+    if (show_miss) text_center(impact_x, 41, "MISS", YELLOW);
 
     ui.drawFastHLine(8, 81, 224, DIM);
     if (link_battle_visual.animating) {
@@ -6733,7 +6733,7 @@ void link_draw() {
             : action == digiadv::BattleCommand::Skill ? "SKILL" : "ATTACK";
         char caption[24];
         snprintf(caption, sizeof(caption), "FOE %s", what);
-        text_center(120, 37, caption, PALE);
+        text_center(120, 33, caption, PALE);
       }
     } else if (session.skip_request_pending) {
       text(8, 84, "NO RESPONSE - SKIP REQUESTED", YELLOW);
@@ -6941,13 +6941,13 @@ void link_tick() {
     link_battle_visual.guest_hp_before = battle.last_enemy_hp_before;
     link_battle_visual.host_damage = battle.last_player_damage;
     link_battle_visual.guest_damage = battle.last_enemy_damage;
-    // The model stores the miss of "player" and "enemy"; which of those is the host
-    // depends on the role this device plays in the session.
-    const bool host_is_player = link_ui.session.role == digiadv::LinkRole::Host;
-    link_battle_visual.host_missed = host_is_player ? battle.last_player_missed
-                                                   : battle.last_enemy_missed;
-    link_battle_visual.guest_missed = host_is_player ? battle.last_enemy_missed
-                                                    : battle.last_player_missed;
+    // The canonical battle puts the host on the "player" side on BOTH devices
+    // (digiadv_link.cpp, begin_canonical_battle), so these are not remapped by role.
+    // Remapping them swapped host and guest on the joining card, which captioned a
+    // landed hit as MISS whenever the guest's own swing had missed in the same
+    // exchange -- the damage was right, the word was not.
+    link_battle_visual.host_missed = battle.last_player_missed;
+    link_battle_visual.guest_missed = battle.last_enemy_missed;
     link_battle_visual.guest_action_skipped = battle.last_enemy_action_skipped;
     link_battle_visual.host_action = link_ui.session.role == digiadv::LinkRole::Host
         ? link_ui.session.my_action : link_ui.session.peer_action;
@@ -6956,16 +6956,18 @@ void link_tick() {
     // One line per exchange, so "the opponent's skill did not animate" can be answered
     // from the card: it says what each side was recorded as doing.
     {
-      const auto name_of = [](digiadv::BattleCommand command) {
-        switch (command) {
-          case digiadv::BattleCommand::Defend: return "defend";
-          case digiadv::BattleCommand::Skill: return "skill";
-          default: return "attack";
-        }
+      const auto describe = [](digiadv::BattleCommand command, bool missed) {
+        const char* action = command == digiadv::BattleCommand::Defend ? "defend"
+            : command == digiadv::BattleCommand::Skill ? "skill" : "attack";
+        return missed ? (command == digiadv::BattleCommand::Skill ? "skill-miss"
+                                       : command == digiadv::BattleCommand::Defend ? "defend"
+                                                                                  : "attack-miss")
+                      : action;
       };
       log_event("link exchange %u: host %s, guest %s%s",
-                static_cast<unsigned>(battle.exchanges), name_of(link_battle_visual.host_action),
-                name_of(link_battle_visual.guest_action),
+                static_cast<unsigned>(battle.exchanges),
+                describe(link_battle_visual.host_action, link_battle_visual.host_missed),
+                describe(link_battle_visual.guest_action, link_battle_visual.guest_missed),
                 link_battle_visual.guest_action_skipped ? " (guest skipped)" : "");
     }
     link_battle_visual.animating = true;
