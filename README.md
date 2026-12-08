@@ -406,7 +406,9 @@ an 80 %+ win ratio**, so battles matter exactly where the arena is the gate.
 ### Care, sleep, death
 
 * Hunger and strength meters drain over time; an unanswered call gives ten
-  minutes before it counts as a care mistake.
+  minutes before it counts as a care mistake. Food answers the hunger call;
+  **a passed training session answers the strength call** and returns two of its
+  four hearts.
 * Sleep has no schedule: put the pet to bed any time, no penalty. Needs, stage
   and death clocks pause; energy and HP recover 1 per minute; sleep ends when
   both are full. Waking early costs a sleep disturbance, not a care mistake.

@@ -44,6 +44,29 @@ extern "C" int run_tests() {
   check(a.stat_pool[0] == 5, 18);
   check(a.battle_stat[0] == 3, 23);
 
+  // A passed session answers the strength call: two hearts back, light out. The
+  // meter used to drain with nothing that could refill it.
+  LocalState t; t.stage = 3;
+  t.strength_hearts = 0;
+  t.strength_call = true;
+  t.strength_call_ms = 5000;
+  t.training_mode = TrainingMode::Stamina;
+  training_begin(t);
+  play_perfect(t);
+  check(t.training_session.grade == 3, 40);
+  check(t.strength_hearts == 2, 41);
+  check(!t.strength_call && t.strength_call_ms == 0, 42);
+
+  // A failed run leaves the meter alone, so the call stays lit.
+  LocalState u; u.stage = 3;
+  u.strength_hearts = 0;
+  u.strength_call = true;
+  u.training_mode = TrainingMode::Stamina;
+  training_begin(u);
+  while (!u.training_finished) training_update(u, 20);  // never jump
+  check(u.strength_hearts == 0, 43);
+  check(u.strength_call, 44);
+
   // A poor run awards nothing but still spends energy.
   LocalState b; b.stage = 3;
   b.training_mode = TrainingMode::Stamina;

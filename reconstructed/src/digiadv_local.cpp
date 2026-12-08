@@ -2093,6 +2093,17 @@ void training_score(LocalState& state, std::uint8_t points) {
     //   * Good stat gain is round(average / 50); Perfect is +3, evaluated only
     //     when EV > 0. The Perfect bonus is the current game-design rule.
     const auto grade = state.training_session.grade;
+    // A passed session answers an empty strength meter the same way feeding answers
+    // hunger: the reverse notes give two strength hearts for a successful training
+    // (classic profile, 13+ presses in the window). Without this the meter could only
+    // drain, so its call was impossible to answer and booked a mistake every four
+    // awake hours.
+    if (grade >= 2 && state.strength_hearts < 4) {
+      const unsigned filled = static_cast<unsigned>(state.strength_hearts) + 2u;
+      state.strength_hearts = static_cast<std::uint8_t>(filled > 4u ? 4u : filled);
+      state.strength_call = false;
+      state.strength_call_ms = 0;
+    }
     state.last_stat_gain = 0;
     const auto trials = training_required_trials(
         static_cast<std::uint8_t>(state.training_session.mode));
