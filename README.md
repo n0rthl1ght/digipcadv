@@ -309,8 +309,8 @@ Meal, Healing Medicine) with counts, the hunger bar, and the effect line for the
 selected item; `S` opens the shop, `B` the bag.
 
 **TRAINING** — six modes, arrows select, `Enter` starts a run. Each run costs
-energy; the result screen prints the grade, average, EV award, the stat gain and
-the pool it landed in.
+**3 energy** (see *Stamina* below); the result screen prints the grade, average,
+EV award, the stat gain and the pool it landed in.
 
 **BATTLE** — `Start local battle` or `Online battle`. The fight screen shows both
 health bars, `FOE HP current/max`, damage numbers, and the three commands
@@ -407,10 +407,7 @@ an 80 %+ win ratio**, so battles matter exactly where the arena is the gate.
 
 * Hunger drains over time; an unanswered call gives ten minutes before it counts
   as a care mistake. Food answers the call.
-* **Stamina is energy.** Training costs 3 points, a battle 5. When energy reaches
-  zero the pet lies down on its own and the case flashes a **blue** light — there
-  is no care mistake for it. Sleep restores one point a minute, and the pet wakes
-  when energy and HP are both full. Food restores energy too.
+* Stamina is energy; see *Stamina* below for costs and what happens at zero.
 * Sleep has no schedule: put the pet to bed any time, no penalty. Needs, stage
   and death clocks pause; energy and HP recover 1 per minute; sleep ends when
   both are full. Waking early costs a sleep disturbance, not a care mistake.
@@ -420,6 +417,30 @@ an 80 %+ win ratio**, so battles matter exactly where the arena is the gate.
   pauses the death timers.
 * Neglect: stage IV/V with 5+ mistakes after the stage timer and no evolution
   available; stage VI+ after 48 h in the form.
+
+### Stamina (energy)
+
+Energy is the pet's stamina: the lightning meter on the home strip, 0–100, one
+cube per 20 points. It is the only resource that limits how much a pet can do.
+
+* **Drain.** One point per minute of waking time, on every screen, and it keeps
+  draining while the app is on another page. Filling it back to 100 buys an hour
+  of pause before the next point goes.
+* **Costs.** A training run costs **3** energy, charged before the mini-game
+  starts. A battle costs **5**, charged once when the fight opens, whether it is
+  a local fight or an online one. Healing Medicine costs 5 energy and is refused
+  below that; HP Potion costs none.
+* **No DP is charged to fight.** DP leaves the wallet only in the shop. A won
+  fight *pays* 5 DP (cap 999); a loss pays nothing.
+* **At zero the pet lies down by itself.** The case flashes **blue** (350 ms on,
+  350 ms off) as a notification — this is not a care mistake, and no counter is
+  touched. Sleep returns one point a minute, and the pet wakes when energy and HP
+  are both full. Food answers hunger; energy comes back from **Nutritious Meal**
+  (+10 stamina), not from plain meat.
+* **The old strength meter is gone.** It drained on its own timer, its amber call
+  could not be answered by anything in the game, and accepting the call only ever
+  meant another care mistake. Its save byte is still written so cards from older
+  builds load unchanged, but nothing in the game reads or changes it any more.
 
 ### Jogress and mode change
 
@@ -435,9 +456,9 @@ an 80 %+ win ratio**, so battles matter exactly where the arena is the gate.
 ### Who fights
 
 Babies never fight: the CPU picker, the partner slot and the link handshake all
-refuse stage I/II, so a baby cannot be dragged into the arena. Fighting costs
-energy, not DP. A win pays **5 DP** (cap 999); a loss pays nothing but records
-the loss.
+refuse stage I/II, so a baby cannot be dragged into the arena. Entering a fight
+costs **5 energy** and no DP; the button stays disabled below 5. A win pays
+**5 DP** (cap 999); a loss pays nothing but records the loss.
 
 ### The numbers
 
