@@ -154,6 +154,10 @@ void acknowledge_event_led() {
       (state.injured || g_dirt > 0)) {
     g_condition_led_acknowledged = true;
   }
+  // The stamina light is not acknowledged by a key: it stays while the pet has no
+  // energy, which is exactly when the player is pressing keys to get out of the
+  // fight that spent it. It goes out by itself once recovery has started.
+  if (g_led_event == LedEvent::Tired && state.energy == 0) return;
   g_led_event = LedEvent::None;
   g_led_last_color = -1;
   g_led_last_write_ms = 0;
@@ -8102,8 +8106,12 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
         // has already laid the pet down, and the blue light says why. Compared against
         // the last observed value so every arrival at zero is caught, whichever action
         // spent the last point.
-        if (g_last_energy != 0xFF && g_last_energy > 0 && state.energy == 0)
+        if (state.energy > 0 && g_led_event == LedEvent::Tired) g_led_event = LedEvent::None;
+        if (g_last_energy != 0xFF && g_last_energy > 0 && state.energy == 0) {
           led_event(LedEvent::Tired);
+          log_event("stamina empty: sleeping=%d, led=%d", state.sleeping ? 1 : 0,
+                    M5.Led.isEnabled() ? 1 : 0);
+        }
         g_last_energy = state.energy;
         if (partner_active) {
           digiadv::tick_needs(partner, evo_dt);
