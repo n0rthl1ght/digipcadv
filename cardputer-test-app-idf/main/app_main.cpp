@@ -5751,7 +5751,9 @@ bool console_command(const char* line) {
     return true;
   }
   if (is("care")) {
-    state.hunger_hearts = 4;
+    // Hunger is 0..100 since save version 15; four was the old 0..4 heart scale and
+    // left the pet one step from starving every time this command ran.
+    state.hunger_hearts = 100;
     state.strength_hearts = 4;
     state.energy = 100;
     state.bond = 100;
