@@ -8113,6 +8113,17 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
                     M5.Led.isEnabled() ? 1 : 0);
         }
         g_last_energy = state.energy;
+        // Out of stamina: the fight or the run that spent it finishes first, then the
+        // pet is taken home (where it is already asleep). Nothing is cut mid-session.
+        if (state.energy == 0 && !g_evo.active) {
+          const bool session_running = state.screen == LocalScreen::BattleGame ||
+              state.screen == LocalScreen::TrainingGame;
+          if (!session_running && state.screen != LocalScreen::Home) {
+            state.screen = LocalScreen::Home;
+            log_event("stamina empty: back home to sleep");
+            draw();
+          }
+        }
         if (partner_active) {
           digiadv::tick_needs(partner, evo_dt);
           digiadv::tick_sleep(partner, evo_dt);

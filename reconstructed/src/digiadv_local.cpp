@@ -1904,7 +1904,14 @@ void tick_needs(LocalState& state, std::uint32_t dt_ms, const NeedsConfig& confi
     // Stamina spent to nothing is not a mistake: the pet lies down by itself. The
     // firmware flashes the blue light on this transition; sleep then restores one
     // point a minute, and the pet wakes when energy and HP are both full.
-    if (state.energy == 0 && !state.sleeping) {
+    // A fight or a training run that is still in progress is allowed to finish: going
+    // to sleep mid-session froze the pet under the player's hands. The sleep lands as
+    // soon as the session ends, and the firmware walks back to the home screen then.
+    // The screen, not just the flag: the result of a finished run is still part of the
+    // session, and the player has to be able to read it.
+    const bool session_running = state.screen == LocalScreen::BattleGame ||
+        state.screen == LocalScreen::TrainingGame;
+    if (state.energy == 0 && !state.sleeping && !session_running) {
       state.sleeping = true;
       state.manual_sleep = false;
       state.sleep_z_ms = 0;

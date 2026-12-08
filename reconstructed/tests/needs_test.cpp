@@ -153,6 +153,19 @@ extern "C" int run_tests() {
   check(tired.mistakes == 0, 52);
   check(!needs_calling(tired), 53);
 
+  // --- a session in progress is allowed to finish -------------------------
+  // The pet must not fall asleep under the player's hands: on the battle or the
+  // training screen the collapse waits, and the screen returns home afterwards.
+  LocalState busy;
+  busy.stage = 3; set_species(busy, "Agumon");
+  busy.energy = 1;
+  busy.screen = LocalScreen::BattleGame;
+  tick_needs(busy, 60000, slow);
+  check(busy.energy == 0 && !busy.sleeping, 54);
+  busy.screen = LocalScreen::Home;
+  tick_needs(busy, 1000, slow);
+  check(busy.sleeping, 55);
+
   // Food points map to four whole-heart units (minimum one for nonzero food).
   check(fullness_to_hearts(0) == 0, 20);
   check(fullness_to_hearts(25) == 1, 21);
