@@ -43,7 +43,7 @@ hidden `millis()` inside the model. That makes a 12-hour evolution testable in
 milliseconds.
 
 ```
-tick_needs      hunger/strength drain, calls, energy decay
+tick_needs      hunger drain and its call, energy decay and auto-sleep
 tick_sleep      rest recovery, wake conditions, disturbances
 tick_evolution  stage clock, gate checks, branch selection
 tick_death_clock starvation/injury/neglect timers

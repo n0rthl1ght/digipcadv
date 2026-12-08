@@ -59,10 +59,12 @@ uint32_t g_agility_last_tilt_step_ms = 0;
 uint32_t g_agility_last_keyboard_step_ms = 0;
 int g_agility_keyboard_direction = 0;
 
-enum class LedEvent : uint8_t { None, Need, Evolution, Death };
+enum class LedEvent : uint8_t { None, Need, Tired, Evolution, Death };
 LedEvent g_led_event = LedEvent::None;
 uint32_t g_led_event_start_ms = 0;
 int32_t g_led_last_color = -1;
+// Last energy reading, so running out is announced whichever spend did it.
+std::uint8_t g_last_energy = 0xFF;
 uint32_t g_led_last_write_ms = 0;
 bool g_led_was_indicating = false;
 extern bool g_sound;
@@ -137,7 +139,8 @@ void led_event(LedEvent event) {
   }
   // Higher-severity notifications may replace an event already in progress.
   if (event == LedEvent::Death || g_led_event == LedEvent::None ||
-      event == LedEvent::Evolution || g_led_event == LedEvent::Need) {
+      event == LedEvent::Evolution || event == LedEvent::Tired ||
+      g_led_event == LedEvent::Need) {
     g_led_event = event;
     g_led_event_start_ms = millis();
     g_led_last_color = -1;
@@ -189,6 +192,11 @@ void tick_event_led() {
   switch (g_led_event) {
     case LedEvent::Need:
       if ((elapsed % 600) < 250) { r = 255; g = 90; }
+      break;
+    case LedEvent::Tired:
+      // Blue for "out of stamina, the pet is sleeping now": a different colour from
+      // the amber hunger call and the red death blink, so the three cannot be confused.
+      if ((elapsed % 700) < 350) { b = 255; }
       break;
     case LedEvent::Evolution:
       // Keep evolution unmistakably green and continuously visible until a key
@@ -8090,6 +8098,13 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
         // input event (passive drain or sleep recovery). Redraw as soon as the
         // displayed value changes instead of relying on an unrelated screen event.
         if (!was_calling && digiadv::needs_calling(state)) { beep(); led_event(LedEvent::Need); }  // alarm
+        // Stamina ran out — by decay, by a training session or by a battle: the model
+        // has already laid the pet down, and the blue light says why. Compared against
+        // the last observed value so every arrival at zero is caught, whichever action
+        // spent the last point.
+        if (g_last_energy != 0xFF && g_last_energy > 0 && state.energy == 0)
+          led_event(LedEvent::Tired);
+        g_last_energy = state.energy;
         if (partner_active) {
           digiadv::tick_needs(partner, evo_dt);
           digiadv::tick_sleep(partner, evo_dt);

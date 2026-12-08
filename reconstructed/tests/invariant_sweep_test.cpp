@@ -56,7 +56,6 @@ void invariants(const LocalState& pet) {
 
 extern "C" int run_tests() {
   needs.hunger_interval_ms = 60u * 1000u;
-  needs.strength_interval_ms = 60u * 1000u;
   needs.call_grace_ms = 10u * 60u * 1000u;
   death.starve_ms = 12u * 60u * 1000u;
   death.injured_ms = 6u * 60u * 1000u;

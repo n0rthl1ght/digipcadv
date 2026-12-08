@@ -1804,7 +1804,7 @@ bool disturb_sleep(LocalState& state) {
 }
 
 bool needs_calling(const LocalState& state) {
-  return state.hunger_call || state.strength_call;
+  return state.hunger_call;   // strength's call is gone: stamina is energy now
 }
 
 std::uint8_t fullness_to_hearts(std::uint8_t fullness) {
@@ -1901,6 +1901,16 @@ void tick_needs(LocalState& state, std::uint32_t dt_ms, const NeedsConfig& confi
       state.energy_decay_ms -= 60000u;
       if (state.energy > 0) --state.energy;
     }
+    // Stamina spent to nothing is not a mistake: the pet lies down by itself. The
+    // firmware flashes the blue light on this transition; sleep then restores one
+    // point a minute, and the pet wakes when energy and HP are both full.
+    if (state.energy == 0 && !state.sleeping) {
+      state.sleeping = true;
+      state.manual_sleep = false;
+      state.sleep_z_ms = 0;
+      state.pet_hop = 0;
+      state.energy_decay_ms = 0;
+    }
   }
   if (state.hunger_call) {
     if (hunger_just_raised) {
@@ -1919,37 +1929,9 @@ void tick_needs(LocalState& state, std::uint32_t dt_ms, const NeedsConfig& confi
     }
   }
 
-  // --- strength -----------------------------------------------------------
-  bool strength_just_raised = false;
-  state.strength_timer_ms += dt_ms;
-  while (config.strength_interval_ms &&
-         state.strength_timer_ms >= config.strength_interval_ms) {
-    state.strength_timer_ms -= config.strength_interval_ms;
-    if (state.strength_hearts > 0) {
-      --state.strength_hearts;
-      if (state.strength_hearts == 0 && !state.strength_call) {
-        state.strength_call = true;
-        state.strength_call_ms = 0;
-        strength_just_raised = true;
-      }
-    }
-  }
-  if (state.strength_call) {
-    if (strength_just_raised) {
-      state.strength_call_ms = state.strength_timer_ms;
-      state.strength_timer_ms = 0;
-    } else {
-      state.strength_call_ms += dt_ms;
-    }
-    if (state.strength_call_ms >= config.call_grace_ms) {
-      // Hunger and strength emptying at the same time count as two mistakes, so
-      // each meter books its own.
-      ++state.mistakes;
-      state.strength_call = false;
-      state.strength_call_ms = 0;
-      state.strength_timer_ms = 0;
-    }
-  }
+  // Strength is no longer a meter of its own: stamina is energy (owner decision
+  // 2026-12-08). Training costs three points of energy, a battle five, and running
+  // out puts the pet to sleep below instead of booking a care mistake.
 }
 
 void care_action(LocalState& state) {
@@ -2093,17 +2075,6 @@ void training_score(LocalState& state, std::uint8_t points) {
     //   * Good stat gain is round(average / 50); Perfect is +3, evaluated only
     //     when EV > 0. The Perfect bonus is the current game-design rule.
     const auto grade = state.training_session.grade;
-    // A passed session answers an empty strength meter the same way feeding answers
-    // hunger: the reverse notes give two strength hearts for a successful training
-    // (classic profile, 13+ presses in the window). Without this the meter could only
-    // drain, so its call was impossible to answer and booked a mistake every four
-    // awake hours.
-    if (grade >= 2 && state.strength_hearts < 4) {
-      const unsigned filled = static_cast<unsigned>(state.strength_hearts) + 2u;
-      state.strength_hearts = static_cast<std::uint8_t>(filled > 4u ? 4u : filled);
-      state.strength_call = false;
-      state.strength_call_ms = 0;
-    }
     state.last_stat_gain = 0;
     const auto trials = training_required_trials(
         static_cast<std::uint8_t>(state.training_session.mode));

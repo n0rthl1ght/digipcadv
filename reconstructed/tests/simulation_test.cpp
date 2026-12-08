@@ -31,7 +31,6 @@ EggConfig egg_cfg;
 
 void init() {
   needs.hunger_interval_ms = 60u * 1000u;
-  needs.strength_interval_ms = 60u * 1000u;
   needs.call_grace_ms = 10u * 60u * 1000u;
   hatch_cfg.hatch_ms = 60u * 1000u;
   death_cfg.starve_ms = 12u * 60u * 1000u;
@@ -66,7 +65,7 @@ extern "C" int run_tests() {
   // and counter reset-on-feeding are covered by needs_test.
   step(pet, 20 * 60);
   check(!pet.hunger_call && !pet.strength_call, 2);   // calls burned out
-  check(pet.mistakes >= 2, 3);                        // one per meter, at least
+  check(pet.mistakes >= 1, 3);                        // hunger books one; stamina is energy now
   pet.hunger_empty_count = 20;
   const DeathCause cause = death_cause(pet, EggProduct::PendulumColor, death_cfg);
   check(cause == DeathCause::StarvationCount, 4);
@@ -86,7 +85,7 @@ extern "C" int run_tests() {
   for (int minute = 0; minute < 20; ++minute) {
     pet.item_count = 4;                               // keep the bag stocked
     feed(pet);                                        // answer every call
-    pet.strength_hearts = 4;                          // training keeps strength up
+    pet.energy = 100;                                 // and keeps the stamina topped up
     step(pet, 60);
   }
   check(death_cause(pet, EggProduct::PendulumColor, death_cfg) == DeathCause::None, 9);

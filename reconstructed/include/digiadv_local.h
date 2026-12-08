@@ -563,7 +563,6 @@ bool apply_jogress(LocalState& state, const char* self, const char* to,
 // The 10-minute grace period is the documented time before a call becomes a mistake.
 struct NeedsConfig {
   std::uint32_t hunger_interval_ms = 0;
-  std::uint32_t strength_interval_ms = 60u * 60u * 1000u;
   std::uint32_t call_grace_ms = 10u * 60u * 1000u;
   std::uint8_t hearts = 4;
 };

@@ -17,7 +17,6 @@ extern "C" int run_tests() {
   // Compressed timings so the test runs instantly: 1 s per hunger heart, 2 s grace.
   NeedsConfig cfg;
   cfg.hunger_interval_ms = 1000;
-  cfg.strength_interval_ms = 1000;
   cfg.call_grace_ms = 2000;
 
   // --- hearts fall one per interval, then the call light comes on ----------
@@ -42,7 +41,6 @@ extern "C" int run_tests() {
   b.stage = 3; set_species(b, "Agumon");   // an egg does not eat
   b.item_count = 1;
   NeedsConfig hunger_only = cfg;
-  hunger_only.strength_interval_ms = 0;
   tick_needs(b, 5000, hunger_only);      // meter empty, call lit
   check(b.hunger_call, 8);
   feed(b);                               // answer it
@@ -64,12 +62,10 @@ extern "C" int run_tests() {
   check(full.hunger_full_pause_ms == 60u * 60u * 1000u, 31);
   check(full.energy == 100 && full.energy_full_pause_ms == 60u * 60u * 1000u, 32);
   check(full.energy_decay_ms == 0, 38);
-  NeedsConfig no_strength_decay = cfg;
-  no_strength_decay.strength_interval_ms = 0;
-  tick_needs(full, 60u * 60u * 1000u, no_strength_decay);
+  tick_needs(full, 60u * 60u * 1000u, cfg);
   check(full.hunger_hearts == 100 && full.hunger_full_pause_ms == 0, 33);
   check(full.energy == 100 && full.energy_full_pause_ms == 0, 34);
-  tick_needs(full, 1000, no_strength_decay);
+  tick_needs(full, 1000, cfg);
   check(full.hunger_hearts == 75, 35);
 
   // All Child Digimon use the Child-stage median (43 minutes).
@@ -97,13 +93,15 @@ extern "C" int run_tests() {
   tick_needs(uniform_stage, 60u * 1000u);
   check(uniform_stage.hunger_hearts == 75, 42);
 
-  // --- hunger and strength empty together count separately ----------------
+  // --- the call light is hunger only now ----------------------------------
+  // Stamina became energy (owner decision 2026-12-08): there is no strength meter
+  // left to drain, so an empty stomach books exactly one mistake.
   LocalState c;
   c.stage = 3; set_species(c, "Agumon");   // an egg does not eat
   tick_needs(c, 5000, cfg);
-  check(c.hunger_call && c.strength_call, 12);
+  check(c.hunger_call && !needs_calling(c) == false, 12);
   tick_needs(c, 2000, cfg);
-  check(c.mistakes == 2, 13);            // one per meter, as the source states
+  check(c.mistakes == 1, 13);
 
   // --- hunger and strength timers pause during sleep -----------------------
   LocalState d;
@@ -111,11 +109,8 @@ extern "C" int run_tests() {
   d.sleeping = true;
   d.hunger_hearts = 25;
   d.hunger_timer_ms = 700;
-  d.strength_hearts = 2;
-  d.strength_timer_ms = 400;
   tick_needs(d, 5000, cfg);
   check(d.hunger_hearts == 25 && d.hunger_timer_ms == 700, 14);
-  check(d.strength_hearts == 2 && d.strength_timer_ms == 400, 18);
   check(!d.hunger_call && d.mistakes == 0, 15);
   disturb_sleep(d);
   tick_needs(d, 300, cfg);
@@ -133,18 +128,30 @@ extern "C" int run_tests() {
   LocalState f;
   f.stage = 3; set_species(f, "Agumon");   // an egg does not eat
   f.hunger_hearts = 0;
-  f.strength_hearts = 0;
   f.hunger_call = true;
-  f.strength_call = true;
   for (int i = 0; i < 6; ++i) {
     tick_needs(f, 2000, cfg);
-    // re-arm so each cycle books another pair of mistakes
+    // re-arm so each cycle books another mistake
     f.hunger_hearts = 0;
-    f.strength_hearts = 0;
     f.hunger_call = true;
-    f.strength_call = true;
   }
   check(f.mistakes >= 5, 18);
+
+  // --- stamina is energy: running out is not a mistake --------------------
+  // The pet lies down by itself and the firmware flashes the blue light. Ten
+  // points drain one per minute, so ten minutes of awake time empties it.
+  LocalState tired;
+  tired.stage = 3; set_species(tired, "Agumon");
+  tired.energy = 2;
+  tired.energy_decay_ms = 0;
+  NeedsConfig slow = cfg;
+  slow.hunger_interval_ms = 0;      // isolate energy from hunger
+  tick_needs(tired, 60000, slow);
+  check(!tired.sleeping && tired.energy == 1, 50);
+  tick_needs(tired, 60000, slow);
+  check(tired.sleeping && tired.energy == 0, 51);
+  check(tired.mistakes == 0, 52);
+  check(!needs_calling(tired), 53);
 
   // Food points map to four whole-heart units (minimum one for nonzero food).
   check(fullness_to_hearts(0) == 0, 20);

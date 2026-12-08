@@ -388,7 +388,7 @@ an 80 %+ win ratio**, so battles matter exactly where the arena is the gate.
 
 ### Counters
 
-* **Care mistakes** — a missed hunger/strength call adds one; a full floor of
+* **Care mistakes** — a missed hunger call adds one; a full floor of
   droppings adds one.
 * **Training count** — sessions completed in the current form.
 * **Proficiency** — see above.
@@ -405,10 +405,12 @@ an 80 %+ win ratio**, so battles matter exactly where the arena is the gate.
 
 ### Care, sleep, death
 
-* Hunger and strength meters drain over time; an unanswered call gives ten
-  minutes before it counts as a care mistake. Food answers the hunger call;
-  **a passed training session answers the strength call** and returns two of its
-  four hearts.
+* Hunger drains over time; an unanswered call gives ten minutes before it counts
+  as a care mistake. Food answers the call.
+* **Stamina is energy.** Training costs 3 points, a battle 5. When energy reaches
+  zero the pet lies down on its own and the case flashes a **blue** light — there
+  is no care mistake for it. Sleep restores one point a minute, and the pet wakes
+  when energy and HP are both full. Food restores energy too.
 * Sleep has no schedule: put the pet to bed any time, no penalty. Needs, stage
   and death clocks pause; energy and HP recover 1 per minute; sleep ends when
   both are full. Waking early costs a sleep disturbance, not a care mistake.
