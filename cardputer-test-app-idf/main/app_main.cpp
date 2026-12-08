@@ -5279,7 +5279,7 @@ void console_help(const char* arg) {
     console_add("melee uses MEL ATK vs MEL DEF");
     console_add("skill uses RNG ATK vs RNG DEF");
     console_add("defend deals nothing, doubles DEF");
-    console_add("fight costs 5 energy; a win pays 3 DP");
+    console_add("fight costs 5 energy; a win pays 5 DP");
     console_add("40 exchanges max, more HP wins");
     console_addf("wins %u / battles %u", state.wins, state.battles);
     return;
