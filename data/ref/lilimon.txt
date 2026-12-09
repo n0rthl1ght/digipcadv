@@ -2,24 +2,27 @@ Lilimon
 Perfect | Data
 power 100
 
+-- evolves from --
+> Galemon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Kiwimon
+  Pendulum Digitama: jogress with
+  Jogress with Data Stage IV
+> Togemon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Rosemon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Hououmon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Rafflesimon
-  PEN:
-    jogress with Data Stage V
+  Pendulum Digitama: jogress with Data
+  Stage V
 > Hydramon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

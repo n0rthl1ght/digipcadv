@@ -2,21 +2,29 @@ Canoweissmon
 Perfect | Vaccine
 power 120
 
+-- evolves from --
+> Betel Gammamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Igamon
+  Pendulum Digitama: jogress with
+  Jogress with Vaccine Stage IV
+> Kaus Gammamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Vaccine Stage IV
+> Wezen Gammamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Vaccine Stage IV
+
 -- evolves to --
 > Siriusmon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > War Greymon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Arcturusmon
-  PEN:
-    jogress with Data or Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V

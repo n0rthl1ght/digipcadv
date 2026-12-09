@@ -2,13 +2,10 @@ Choromon
 Baby I | Free
 power 1
 
+-- evolves from --
+> Metal Empire Digitama
+  Digitama: no requirements
+
 -- evolves to --
 > Caprimon
-  PEN:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: no requirements

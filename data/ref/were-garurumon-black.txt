@@ -2,16 +2,12 @@ Were Garurumon (Black)
 Perfect | Virus
 power 96 (derived)
 
+-- evolves from --
+> Garurumon (Black)
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 > Mercurymon
-  CUR:
-    no requirements
+  CWaC/ASeC Digitama: no requirements
 > Metal Garurumon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  CWaC/ASeC Digitama: no requirements

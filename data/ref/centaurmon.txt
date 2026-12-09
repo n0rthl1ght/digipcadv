@@ -2,14 +2,13 @@ Centaurmon
 Adult | Data
 power 45
 
+-- evolves from --
+> Patamon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 5-23, overfeed 2+, sleep
+  disturbance 0-2
+
 -- evolves to --
 > Giromon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
-
--- line --
-roster
-
--- sources --
-humulos-dmc, humulos-penc
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win

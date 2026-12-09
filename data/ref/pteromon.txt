@@ -2,26 +2,21 @@ Pteromon
 Child | Data
 power 25
 
+-- evolves from --
+> Pyocomon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4
+
 -- evolves to --
 > Galemon
-  PEN:
-    condition hearts 1+, effort hearts
-    2+
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 2+
 > V-dramon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-1
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-1
 > Birdramon
-  PEN:
-    condition hearts 0, effort hearts
-    1+
+  Pendulum Digitama: condition hearts
+  0, effort hearts 1+
 > Togemon
-  PEN:
-    condition hearts 0, effort hearts
-    0
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0

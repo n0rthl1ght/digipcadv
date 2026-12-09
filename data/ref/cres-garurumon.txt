@@ -2,14 +2,12 @@ Cres Garurumon
 Ultimate | Data
 power 150
 
+-- evolves from --
+> Metal Mamemon
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
+
 -- evolves to --
 > Omegamon Alter-S
-  DMC:
-    jogress with Blitz Greymon from
-    Ver.1
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: jogress with Blitz
+  Greymon from Ver.1

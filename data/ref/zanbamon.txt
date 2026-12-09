@@ -2,13 +2,21 @@ Zanbamon
 Ultimate | Virus
 power 140
 
+-- evolves from --
+> Darumamon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Karatenmon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+> Oboromon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Shishimamon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+
 -- evolves to --
 > Enmamon
-  PEN:
-    online battles 20+
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: online battles
+  20+

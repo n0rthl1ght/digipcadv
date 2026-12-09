@@ -2,24 +2,27 @@ Blossomon
 Perfect | Data
 power 92
 
+-- evolves from --
+> Birdramon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Kiwimon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Togemon
+  Pendulum Digitama: jogress with Data
+  Stage IV
+
 -- evolves to --
 > Rafflesimon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Ulforce V-dramon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Griffomon
-  PEN:
-    jogress with Data Stage V
+  Pendulum Digitama: jogress with Data
+  Stage V
 > Hydramon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

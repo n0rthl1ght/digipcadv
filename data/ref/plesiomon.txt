@@ -2,15 +2,22 @@ Plesiomon
 Ultimate | Data
 power 155
 
+-- evolves from --
+> Anomalocarimon
+  Pendulum Digitama: jogress with Data
+  Stage V
+> Dagomon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Hangyomon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Whamon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+
 -- evolves to --
 > Aegisdramon
-  PEN:
-    jogress with Metal Seadramon from
-    the
-    Deep Savers Pendulum Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Metal Seadramon from the Deep Savers
+  Pendulum Color

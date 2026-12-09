@@ -2,30 +2,24 @@ Pico Devimon
 Child | Virus
 power 20
 
+-- evolves from --
+> Peti Meramon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0
+
 -- evolves to --
 > Devimon
-  PEN:
-    condition hearts 1+, effort hearts
-    4
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4
 > Meramon
-  PEN:
-    condition hearts 1+, effort hearts
-    3
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3
 > Dokugumon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-2
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
 > Wizarmon
-  PEN:
-    condition hearts 0, effort hearts
-    3+
+  Pendulum Digitama: condition hearts
+  0, effort hearts 3+
 > Bakemon
-  PEN:
-    condition hearts 0, effort hearts
-    0-2
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-2

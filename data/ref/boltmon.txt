@@ -2,11 +2,22 @@ Boltmon
 Ultimate | Data
 power 145
 
+-- evolves from --
+> Death Meramon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Mammon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Pumpmon
+  Pendulum Digitama: jogress with Data
+  Stage V
+> Soloogarmon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Vamdemon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

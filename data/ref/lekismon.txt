@@ -1,13 +1,10 @@
 Lekismon
 Adult | Data
 
+-- evolves from --
+> Lunamon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 > Crescemon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-penc
+  CWaC/ASeC Digitama: no requirements

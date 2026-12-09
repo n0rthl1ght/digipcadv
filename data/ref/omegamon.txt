@@ -2,11 +2,16 @@ Omegamon
 Super Ultimate | Vaccine
 power 200
 
+-- evolves from --
+> Metal Garurumon
+  Pendulum Digitama: jogress with War
+  Greymon from the Metal Empire or
+  Virus Busters Pendulum Color
+> War Greymon
+  Pendulum Digitama: jogress with
+  Metal Garurumon from the Metal
+  Empire or Virus Busters Pendulum
+  Color
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-penc

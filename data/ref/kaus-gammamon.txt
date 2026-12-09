@@ -2,22 +2,22 @@ Kaus Gammamon
 Adult | Data
 power 57
 
+-- evolves from --
+> Gabumon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-1
+> Gammamon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
+
 -- evolves to --
 > Canoweissmon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Vaccine Stage IV
 > Were Garurumon
-  PEN:
-    jogress with Data Stage IV
+  Pendulum Digitama: jogress with Data
+  Stage IV
 > Regulusmon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

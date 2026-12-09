@@ -2,11 +2,9 @@ Master Blimpmon
 Perfect | Data
 power 96 (derived)
 
+-- evolves from --
+> Blimpmon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

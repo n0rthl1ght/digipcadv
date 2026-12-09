@@ -2,16 +2,35 @@ Seiten Gokuwmon
 Ultimate | Virus
 power 180
 
+-- evolves from --
+> Cho-Hakkaimon
+  Pendulum Digitama: jogress with
+  Gokuwmon from the Saiyu Warriors
+  Pendulum Color or jogress with
+  Sagomon from the Saiyu Warriors
+  Pendulum Color
+> Gokuwmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Cho-Hakkaimon from the Saiyu
+  Warriors Pendulum Color or jogress
+  with Sagomon from the Saiyu Warriors
+  Pendulum Color
+> Pandamon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Sagomon
+  Pendulum Digitama: jogress with
+  Cho-Hakkaimon from the Saiyu
+  Warriors Pendulum Color or jogress
+  with Gokuwmon from the Saiyu
+  Warriors Pendulum Color
+> Xingtianmon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+
 -- evolves to --
 > Shakamon
-  PEN:
-    online battles 20+
-    jogress with Tengumon from the
-    Toho
-    Braves Pendulum Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: online battles
+  20+ or jogress with Tengumon from
+  the Toho Braves Pendulum Color

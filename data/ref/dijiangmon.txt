@@ -2,13 +2,24 @@ Dijiangmon
 Ultimate | Virus
 power 150
 
+-- evolves from --
+> Andiramon (Deva)
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Cho-Hakkaimon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Gokuwmon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+> Huankunmon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Xingtianmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Shakamon
-  PEN:
-    online battles 20+
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: online battles
+  20+

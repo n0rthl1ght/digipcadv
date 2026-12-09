@@ -2,11 +2,14 @@ Zephagamon
 Ultimate | Data
 power 180
 
+-- evolves from --
+> Gerbemon
+  Pendulum Digitama: jogress with
+  Jogress with Vaccine Stage V
+> Grand Galemon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Data Stage V
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

@@ -2,11 +2,15 @@ Proximamon
 Super Ultimate | Virus
 power 205
 
+-- evolves from --
+> Arcturusmon
+  Pendulum Digitama: jogress with
+  Siriusmon from the Virus Busters
+  Pendulum Color
+> Siriusmon
+  Pendulum Digitama: jogress with
+  Arcturusmon from the Virus Busters
+  Pendulum Color
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

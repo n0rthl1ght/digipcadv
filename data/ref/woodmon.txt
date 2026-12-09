@@ -2,22 +2,24 @@ Woodmon
 Adult | Virus
 power 44
 
+-- evolves from --
+> Mushmon
+  Pendulum Digitama: care mistakes
+  0-2, effort hearts 0-3
+> Palmon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-1
+> Piyomon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 3+
+
 -- evolves to --
 > Jyureimon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Delumon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Gerbemon
-  PEN:
-    jogress with Data or Virus Stage
-    IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV

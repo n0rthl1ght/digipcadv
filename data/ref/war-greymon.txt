@@ -2,17 +2,34 @@ War Greymon
 Ultimate | Vaccine
 power 155
 
+-- evolves from --
+> Asuramon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
+> Canoweissmon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Cargodramon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Holy Angemon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Knightmon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Metal Greymon (Vaccine)
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Jogress with Vaccine or Data
+  Stage V
+> Metal Mamemon
+  Pendulum Digitama: jogress with
+  Jogress with Vaccine Stage V
+
 -- evolves to --
 > Omegamon
-  PEN:
-    jogress with Metal Garurumon from
-    the
-    Metal Empire or Virus Busters
-    Pendulum
-    Color
-
--- line --
-agumon-original
-
--- sources --
-digiad-line, humulos-penc
+  Pendulum Digitama: jogress with
+  Metal Garurumon from the Metal
+  Empire or Virus Busters Pendulum
+  Color

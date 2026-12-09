@@ -2,22 +2,27 @@ Sanzomon
 Perfect | Vaccine
 power 110
 
+-- evolves from --
+> Hakubamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Lianpumon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Turuiemon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Xiquemon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
+
 -- evolves to --
 > Erlangmon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Nezhamon
-  PEN:
-    jogress with Virus Stage V
+  Pendulum Digitama: jogress with
+  Virus Stage V
 > Takutoumon
-  PEN:
-    jogress with Vaccine or Data Stage
-    V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V

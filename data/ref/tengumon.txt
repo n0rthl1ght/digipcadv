@@ -2,16 +2,20 @@ Tengumon
 Ultimate | Virus
 power 165
 
+-- evolves from --
+> Karatenmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Oboromon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+> Yatagaramon (2006)
+  Pendulum Digitama: jogress with
+  Virus Stage V
+
 -- evolves to --
 > Enmamon
-  PEN:
-    online battles 20+
-    jogress with Seiten Gokuwmon from
-    the
-    Saiyu Warriors Pendulum Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: online battles
+  20+ or jogress with Seiten Gokuwmon
+  from the Saiyu Warriors Pendulum
+  Color

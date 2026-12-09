@@ -2,32 +2,33 @@ Cho-Hakkaimon
 Perfect | Data
 power 80
 
+-- evolves from --
+> Hakubamon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Kinkakumon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Turuiemon
+  Pendulum Digitama: jogress with Data
+  Stage IV
+
 -- evolves to --
 > Shagaramon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Seiten Gokuwmon
-  PEN:
-    jogress with Gokuwmon from the
-    Saiyu
-    Warriors Pendulum Color
-    jogress with Sagomon from the
-    Saiyu
-    Warriors Pendulum Color
+  Pendulum Digitama: jogress with
+  Gokuwmon from the Saiyu Warriors
+  Pendulum Color or jogress with
+  Sagomon from the Saiyu Warriors
+  Pendulum Color
 > Jougamon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Nezhamon
-  PEN:
-    jogress with Data Stage V
+  Pendulum Digitama: jogress with Data
+  Stage V
 > Dijiangmon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

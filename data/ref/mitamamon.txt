@@ -2,11 +2,15 @@ Mitamamon
 Super Ultimate | Vaccine
 power 205
 
+-- evolves from --
+> Hououmon
+  Pendulum Digitama: jogress with
+  Marin Angemon from the Deep Savers
+  Pendulum Color
+> Marin Angemon
+  Pendulum Digitama: jogress with
+  Hououmon from the Wind Guardians
+  Pendulum Color
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

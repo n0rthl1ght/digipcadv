@@ -2,24 +2,27 @@ Togemon
 Adult | Data
 power 55
 
+-- evolves from --
+> Mushmon
+  Pendulum Digitama: care mistakes 3+,
+  effort hearts 3+
+> Palmon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 2+
+> Pteromon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0
+
 -- evolves to --
 > Lilimon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Aero V-dramon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Blossomon
-  PEN:
-    jogress with Data Stage IV
+  Pendulum Digitama: jogress with Data
+  Stage IV
 > Jyureimon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

@@ -2,13 +2,9 @@ Cerberumon
 Perfect | Vaccine
 power 96 (derived)
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Mercurymon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  CWaC/ASeC Digitama: no requirements

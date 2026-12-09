@@ -2,18 +2,21 @@ Ryugumon
 Ultimate | Data
 power 180
 
+-- evolves from --
+> Karakurumon
+  Pendulum Digitama: jogress with Data
+  Stage V
+> Marin Bullmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Sekkamon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+
 -- evolves to --
 > Enmamon
-  PEN:
-    online battles 20+
-    jogress with Amaterasumon from the
-    Toho Braves Pendulum Color
-    jogress with Kaguyamon from the
-    Toho
-    Braves Pendulum Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: online battles
+  20+ or jogress with Amaterasumon
+  from the Toho Braves Pendulum Color
+  or jogress with Kaguyamon from the
+  Toho Braves Pendulum Color

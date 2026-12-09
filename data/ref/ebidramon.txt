@@ -2,24 +2,27 @@ Ebidramon
 Adult | Data
 power 55
 
+-- evolves from --
+> Ganimon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 4
+> Gomamon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 3+
+> Jellymon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-1
+
 -- evolves to --
 > Hangyomon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Zudomon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Anomalocarimon
-  PEN:
-    jogress with Data Stage IV
+  Pendulum Digitama: jogress with Data
+  Stage IV
 > Marin Devimon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

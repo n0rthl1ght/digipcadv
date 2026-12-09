@@ -2,11 +2,20 @@ Chaosdramon
 Super Ultimate | Virus
 power 200
 
+-- evolves from --
+> Darkdramon
+  Ver.1-5 Digitama: jogress with
+  Mugendramon from Ver.5
+> Hi Andromon
+  Pendulum Digitama: jogress with
+  Mugendramon from the Metal Empire
+  Pendulum Color
+> Mugendramon
+  Ver.1-5 Digitama: jogress with
+  Darkdramon from Ver.4
+  Pendulum Digitama: jogress with Hi
+  Andromon from the Metal Empire
+  Pendulum Color
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-dmc, humulos-penc

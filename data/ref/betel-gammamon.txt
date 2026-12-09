@@ -2,22 +2,21 @@ Betel Gammamon
 Adult | Vaccine
 power 60
 
+-- evolves from --
+> Agumon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 1-3
+> Gammamon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3-4
+
 -- evolves to --
 > Canoweissmon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Metal Greymon (Vaccine)
-  PEN:
-    jogress with Vaccine or Data Stage
-    IV
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
 > Metal Mamemon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

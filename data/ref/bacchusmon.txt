@@ -2,11 +2,8 @@ Bacchusmon
 Ultimate | Virus
 power 160 (derived)
 
--- evolves to --
+-- evolves from --
 (none recorded)
 
--- line --
-roster
-
--- sources --
-humulos-penc
+-- evolves to --
+(none recorded)

@@ -1,13 +1,9 @@
 Saiyu Warriors Digitama
 Digitama | Free
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Fukamon
-  HUM:
-    no requirements
-
--- line --
-humulos-swac
-
--- sources --
-humulos:swac:digitama
+  Digitama: no requirements

@@ -2,13 +2,18 @@ Ariemon
 Ultimate | Data
 power 145
 
+-- evolves from --
+> Darumamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Sekkamon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Shishimamon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
+
 -- evolves to --
 > Enmamon
-  PEN:
-    online battles 20+
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: online battles
+  20+

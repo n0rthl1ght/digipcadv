@@ -2,13 +2,10 @@ Sunmon
 Baby II | Free
 power 2 (derived)
 
+-- evolves from --
+> Mokumon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 > Coronamon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  CWaC/ASeC Digitama: no requirements

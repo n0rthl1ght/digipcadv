@@ -2,11 +2,16 @@ Demon
 Ultimate | Virus
 power 160
 
+-- evolves from --
+> Death Meramon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Fantomon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Lady Devimon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

@@ -2,11 +2,42 @@ Enmamon
 Super Ultimate | Virus
 power 205
 
+-- evolves from --
+> Amaterasumon
+  Pendulum Digitama: online battles
+  20+ or jogress with Kaguyamon from
+  the Toho Braves Pendulum Color or
+  jogress with Ryugumon from the Toho
+  Braves Pendulum Color
+> Ariemon
+  Pendulum Digitama: online battles
+  20+
+> Kaguyamon
+  Pendulum Digitama: online battles
+  20+ or jogress with Amaterasumon
+  from the Toho Braves Pendulum Color
+  or jogress with Ryugumon from the
+  Toho Braves Pendulum Color
+> Ravmon
+  Pendulum Digitama: online battles
+  20+
+> Ryugumon
+  Pendulum Digitama: online battles
+  20+ or jogress with Amaterasumon
+  from the Toho Braves Pendulum Color
+  or jogress with Kaguyamon from the
+  Toho Braves Pendulum Color
+> Tengumon
+  Pendulum Digitama: online battles
+  20+ or jogress with Seiten Gokuwmon
+  from the Saiyu Warriors Pendulum
+  Color
+> Yukinamon
+  Pendulum Digitama: online battles
+  20+
+> Zanbamon
+  Pendulum Digitama: online battles
+  20+
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

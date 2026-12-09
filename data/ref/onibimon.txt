@@ -2,26 +2,20 @@ Onibimon
 Baby II | Free
 power 2
 
+-- evolves from --
+> Tomorimon
+  Pendulum Digitama: no requirements
+
 -- evolves to --
 > Wankomon
-  PEN:
-    condition hearts 1+, effort hearts
-    3+
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3+
 > Hanimon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-2
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
 > Gasamon
-  PEN:
-    condition hearts 0, effort hearts
-    2+
+  Pendulum Digitama: condition hearts
+  0, effort hearts 2+
 > Renamon
-  PEN:
-    condition hearts 0, effort hearts
-    0-1
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-1

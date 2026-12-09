@@ -2,27 +2,28 @@ Lady Devimon
 Perfect | Virus
 power 105
 
+-- evolves from --
+> Bakemon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
+> Devimon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
+> Dokugumon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Piemon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Demon
-  PEN:
-    jogress with Data or Virus Stage V
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
 > Noble Pumpmon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Mastemon
-  PEN:
-    jogress with Angewomon from the
-    Nature
-    Spirits or Virus Busters Pendulum
-    Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Angewomon from the Nature Spirits or
+  Virus Busters Pendulum Color

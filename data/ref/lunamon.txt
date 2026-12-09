@@ -1,13 +1,10 @@
 Lunamon
 Child | Data
 
+-- evolves from --
+> Moonmon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 > Lekismon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-penc
+  CWaC/ASeC Digitama: no requirements

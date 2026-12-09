@@ -2,61 +2,54 @@ Gabumon
 Child | Data
 power 30
 
+-- evolves from --
+> Nyaromon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 1+
+> Tsunomon
+  Ver.1-5 Digitama: care mistakes 0-3
+
 -- evolves to --
 > Kabuterimon
-  DMC:
-    care mistakes 0-3, training 48+
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 48+
 > Garurumon
-  DMC:
-    care mistakes 4+, training 5-31,
-    overfeed 3+, sleep disturbance 4-5
-  PEN:
-    condition hearts 1+, effort hearts
-    4
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 5-31, overfeed 3+, sleep
+  disturbance 4-5
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4
 > Angemon
-  DMC:
-    care mistakes 0-3, training 0-47
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 0-47
 > Yukidarumon
-  DMC:
-    care mistakes 4+, training 32+,
-    overfeed 3+, sleep disturbance 6+
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 32+, overfeed 3+, sleep
+  disturbance 6+
 > Vegimon
-  DMC:
-    care mistakes 4+, training 0-4
-    care mistakes 4+, overfeed 0-2
-    care mistakes 4+, training 5-31,
-    overfeed 3+, sleep disturbance 0-3
-    care mistakes 4+, training 5-31,
-    overfeed 3+, sleep disturbance 6+
-    care mistakes 4+, training 32+,
-    overfeed 3+, sleep disturbance 0-5
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 0-4 or care mistakes 4+,
+  overfeed 0-2 or care mistakes 4+,
+  training 5-31, overfeed 3+, sleep
+  disturbance 0-3 or care mistakes 4+,
+  training 5-31, overfeed 3+, sleep
+  disturbance 6+ or care mistakes 4+,
+  training 32+, overfeed 3+, sleep
+  disturbance 0-5
 > Tailmon
-  PEN:
-    condition hearts 1+, effort hearts
-    2-3
-    condition hearts 1+, effort hearts
-    0-1
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 2-3 or condition
+  hearts 1+, effort hearts 0-1
 > Leomon
-  PEN:
-    condition hearts 0, effort hearts
-    4
+  Pendulum Digitama: condition hearts
+  0, effort hearts 4
 > Igamon
-  PEN:
-    condition hearts 0, effort hearts
-    0-1
-    condition hearts 0, effort hearts
-    2-3
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-1 or condition
+  hearts 0, effort hearts 2-3
 > Kaus Gammamon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-1
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-1
 > Wezen Gammamon
-  PEN:
-    condition hearts 0, effort hearts
-    2-3
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 2-3

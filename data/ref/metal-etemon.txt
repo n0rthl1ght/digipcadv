@@ -2,16 +2,24 @@ Metal Etemon
 Ultimate | Virus
 power 140
 
+-- evolves from --
+> Angewomon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Okuwamon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+> Tonosama Gekomon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Triceramon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+
 -- evolves to --
 > Tlalocmon
-  PEN:
-    jogress with Saber Leomon from the
-    Nature Spirits Pendulum Color
-    jogress with El Doradimon from the
-    Nature Spirits Pendulum Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Saber Leomon from the Nature Spirits
+  Pendulum Color or jogress with El
+  Doradimon from the Nature Spirits
+  Pendulum Color

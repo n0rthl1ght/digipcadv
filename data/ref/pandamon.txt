@@ -2,24 +2,29 @@ Pandamon
 Perfect | Data
 power 100
 
+-- evolves from --
+> Garurumon (Black)
+  CWaC/ASeC Digitama: no requirements
+> Gawappamon
+  Pendulum Digitama: jogress with Data
+  Stage IV
+> Ginkakumon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Hanumon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
+
 -- evolves to --
 > Nezhamon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Erlangmon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Shagaramon
-  PEN:
-    jogress with Data Stage V
+  Pendulum Digitama: jogress with Data
+  Stage V
 > Seiten Gokuwmon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

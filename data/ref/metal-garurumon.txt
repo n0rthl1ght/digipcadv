@@ -2,16 +2,37 @@ Metal Garurumon
 Ultimate | Data
 power 145
 
+-- evolves from --
+> Andromon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Asuramon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Big Mamemon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Holy Angemon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+> Metal Mamemon
+  Pendulum Digitama: jogress with Data
+  Stage V
+> Regulusmon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+> Waru Monzaemon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Were Garurumon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Data Stage V
+> Were Garurumon (Black)
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 > Omegamon
-  PEN:
-    jogress with War Greymon from the
-    Metal Empire or Virus Busters
-    Pendulum
-    Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with War
+  Greymon from the Metal Empire or
+  Virus Busters Pendulum Color

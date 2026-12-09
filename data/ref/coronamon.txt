@@ -1,16 +1,12 @@
 Coronamon
 Child | Vaccine
 
+-- evolves from --
+> Sunmon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 > Firamon
-  CUR:
-    no requirements
+  CWaC/ASeC Digitama: no requirements
 > Leomon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-penc
+  CWaC/ASeC Digitama: no requirements

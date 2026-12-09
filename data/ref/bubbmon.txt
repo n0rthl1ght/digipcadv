@@ -2,13 +2,10 @@ Bubbmon
 Baby I | Free
 power 1
 
+-- evolves from --
+> Nature Spirits Digitama
+  Digitama: no requirements
+
 -- evolves to --
 > Mochimon
-  PEN:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: no requirements

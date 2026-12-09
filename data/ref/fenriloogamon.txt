@@ -2,11 +2,10 @@ Fenriloogamon
 Ultimate | Virus
 power 180
 
+-- evolves from --
+> Soloogarmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

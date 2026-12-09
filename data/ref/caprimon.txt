@@ -2,28 +2,21 @@ Caprimon
 Baby II | Free
 power 2
 
+-- evolves from --
+> Choromon
+  Pendulum Digitama: no requirements
+
 -- evolves to --
 > Hagurumon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-1
-    condition hearts 1+, effort hearts
-    2+
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-1 or condition
+  hearts 1+, effort hearts 2+
 > Kokuwamon
-  PEN:
-    condition hearts 0, effort hearts
-    2+
+  Pendulum Digitama: condition hearts
+  0, effort hearts 2+
 > Toy Agumon
-  PEN:
-    condition hearts 0, effort hearts
-    0-1
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-1
 > Commandramon
-  PEN:
-    condition hearts 1+, effort hearts
-    2+
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 2+

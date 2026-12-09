@@ -2,28 +2,21 @@ Pukamon
 Baby II | Free
 power 2
 
+-- evolves from --
+> Pitchmon
+  Pendulum Digitama: no requirements
+
 -- evolves to --
 > Gomamon
-  PEN:
-    condition hearts 1+, effort hearts
-    4
-    condition hearts 1+, effort hearts
-    0-3
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4 or condition
+  hearts 1+, effort hearts 0-3
 > Ganimon
-  PEN:
-    condition hearts 0, effort hearts
-    2+
+  Pendulum Digitama: condition hearts
+  0, effort hearts 2+
 > Shakomon
-  PEN:
-    condition hearts 0, effort hearts
-    0-1
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-1
 > Jellymon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-3
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-penc
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-3

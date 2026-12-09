@@ -2,37 +2,46 @@ Angewomon
 Perfect | Vaccine
 power 105
 
+-- evolves from --
+> Angemon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Garurumon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Igamon
+  Pendulum Digitama: jogress with
+  Jogress with Virus Stage IV
+> Kabuterimon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
+> Starmon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Tailmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Holydramon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Herakle Kabuterimon
-  PEN:
-    jogress with Vaccine or Data Stage
-    V
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
 > Metal Etemon
-  PEN:
-    jogress with Virus Stage V
+  Pendulum Digitama: jogress with
+  Virus Stage V
 > Mastemon
-  PEN:
-    jogress with Lady Devimon from the
-    Nightmare Soliders Pendulum Color
-    jogress with Lady Devimon from the
-    Nightmare Soldiers Pendulum Color
+  Pendulum Digitama: jogress with Lady
+  Devimon from the Nightmare Soliders
+  Pendulum Color or jogress with Lady
+  Devimon from the Nightmare Soldiers
+  Pendulum Color
 > Quantumon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
-    jogress with Data or Virus Stage V
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Data or Virus Stage V
 > Dominimon
-  PEN:
-    jogress with Vaccine Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Vaccine Stage V

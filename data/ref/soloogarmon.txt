@@ -2,21 +2,18 @@ Soloogarmon
 Perfect | Virus
 power 110
 
+-- evolves from --
+> Loogarmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Fenriloogamon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Callismon
-  PEN:
-    jogress with Data or Virus Stage V
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
 > Boltmon
-  PEN:
-    jogress with Vaccine Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Vaccine Stage V

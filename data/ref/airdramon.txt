@@ -2,14 +2,13 @@ Airdramon
 Adult | Vaccine
 power 50
 
+-- evolves from --
+> Betamon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 8-31, overfeed 0-3, sleep
+  disturbance 9+
+
 -- evolves to --
 > Metal Greymon (Virus)
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
-
--- line --
-roster
-
--- sources --
-dmc-v1, digiflip, humulos-dmc
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win

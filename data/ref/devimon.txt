@@ -2,27 +2,30 @@ Devimon
 Adult | Virus
 power 50
 
+-- evolves from --
+> Agumon
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 0-31
+> Betamon
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 48+
+> Candmon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-3
+> Pico Devimon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4
+
 -- evolves to --
 > Metal Greymon (Virus)
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
 > Vamdemon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Lady Devimon
-  PEN:
-    jogress with Data or Virus Stage
-    IV
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
 > Death Meramon
-  PEN:
-    jogress with Vaccine Stage IV
-
--- line --
-roster
-
--- sources --
-dmc-v1, digiflip, humulos-dmc,
-humulos-penc
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV

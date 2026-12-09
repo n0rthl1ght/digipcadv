@@ -2,21 +2,27 @@ Holy Angemon
 Perfect | Vaccine
 power 110
 
+-- evolves from --
+> Angemon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Garurumon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Gulus Gammamon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
+> Tailmon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+
 -- evolves to --
 > Dominimon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > War Greymon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Metal Garurumon
-  PEN:
-    jogress with Data or Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V

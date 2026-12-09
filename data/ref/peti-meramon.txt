@@ -2,28 +2,21 @@ Peti Meramon
 Baby II | Free
 power 2
 
+-- evolves from --
+> Mokumon
+  Pendulum Digitama: no requirements
+
 -- evolves to --
 > Bakumon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-2
-    condition hearts 1+, effort hearts
-    3+
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2 or condition
+  hearts 1+, effort hearts 3+
 > Candmon
-  PEN:
-    condition hearts 0, effort hearts
-    1+
+  Pendulum Digitama: condition hearts
+  0, effort hearts 1+
 > Pico Devimon
-  PEN:
-    condition hearts 0, effort hearts
-    0
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0
 > Loogamon
-  PEN:
-    condition hearts 1+, effort hearts
-    3+
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3+

@@ -2,35 +2,31 @@ Gizamon
 Child | Virus
 power 25
 
+-- evolves from --
+> Pagumon
+  Ver.1-5 Digitama: care mistakes 4+
+
 -- evolves to --
 > Flymon
-  DMC:
-    care mistakes 0-3, training 0-7
-    care mistakes 0-3, training 24-31
-    care mistakes 0-3, training 8-23,
-    overfeed 4+
-    care mistakes 0-3, training 8-23,
-    sleep disturbance 0-2
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 0-7 or care mistakes 0-3,
+  training 24-31 or care mistakes 0-3,
+  training 8-23, overfeed 4+ or care
+  mistakes 0-3, training 8-23, sleep
+  disturbance 0-2
 > Deltamon
-  DMC:
-    care mistakes 4+, training 24+,
-    overfeed 4+, sleep disturbance 0-2
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 24+, overfeed 4+, sleep
+  disturbance 0-2
 > Devidramon
-  DMC:
-    care mistakes 0-3, training 32+
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 32+
 > Tuskmon
-  DMC:
-    care mistakes 0-3, training 8-23,
-    overfeed 0-3, sleep disturbance 3+
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 8-23, overfeed 0-3, sleep
+  disturbance 3+
 > Raremon
-  DMC:
-    care mistakes 4+, training 0-23
-    care mistakes 4+, overfeed 0-3
-    care mistakes 4+, sleep
-    disturbance 3+
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 0-23 or care mistakes 4+,
+  overfeed 0-3 or care mistakes 4+,
+  sleep disturbance 3+

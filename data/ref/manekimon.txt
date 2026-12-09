@@ -2,22 +2,21 @@ Manekimon
 Adult | Vaccine
 power 55
 
+-- evolves from --
+> Gasamon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3+
+> Hanimon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 4
+
 -- evolves to --
 > Darumamon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Yatagaramon (2006)
-  PEN:
-    jogress with Vaccine or Data Stage
-    IV
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
 > Sekkamon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

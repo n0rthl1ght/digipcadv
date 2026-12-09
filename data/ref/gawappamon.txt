@@ -2,24 +2,24 @@ Gawappamon
 Adult | Data
 power 44
 
+-- evolves from --
+> Fujamon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0
+> Kamemon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3+
+
 -- evolves to --
 > Sagomon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Huankunmon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Pandamon
-  PEN:
-    jogress with Data Stage IV
+  Pendulum Digitama: jogress with Data
+  Stage IV
 > Xingtianmon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

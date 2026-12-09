@@ -2,14 +2,13 @@ Tyranomon
 Adult | Data
 power 45
 
+-- evolves from --
+> Agumon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 5-15, overfeed 3+, sleep
+  disturbance 4-5
+
 -- evolves to --
 > Mamemon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
-
--- line --
-roster
-
--- sources --
-dmc-v1, digiflip, humulos-dmc
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win

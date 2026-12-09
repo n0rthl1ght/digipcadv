@@ -1,13 +1,10 @@
 Punimon
 Baby I | Free
 
+-- evolves from --
+> Ver.2 Digitama
+  Digitama: no requirements
+
 -- evolves to --
 > Tsunomon
-  DMC:
-    no requirements
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: no requirements

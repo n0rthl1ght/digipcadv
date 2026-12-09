@@ -2,11 +2,9 @@ Sirenmon
 Perfect | Data
 power 96 (derived)
 
+-- evolves from --
+> Dobermon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

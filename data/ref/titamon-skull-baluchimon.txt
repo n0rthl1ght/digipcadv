@@ -2,11 +2,8 @@ Titamon + Skull Baluchimon
 Super Ultimate | Virus
 power 205 (derived)
 
--- evolves to --
+-- evolves from --
 (none recorded)
 
--- line --
-roster
-
--- sources --
-humulos-penc
+-- evolves to --
+(none recorded)

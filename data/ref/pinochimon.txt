@@ -2,18 +2,24 @@ Pinochimon
 Ultimate | Virus
 power 145
 
+-- evolves from --
+> Delumon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Gerbemon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+> Grand Galemon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Jyureimon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Cernumon
-  PEN:
-    jogress with Griffomon from the
-    Wind
-    Guardians Pendulum Color
-    jogress with Hydramon from the
-    Wind
-    Guardians Pendulum Color
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-penc
+  Pendulum Digitama: jogress with
+  Griffomon from the Wind Guardians
+  Pendulum Color or jogress with
+  Hydramon from the Wind Guardians
+  Pendulum Color

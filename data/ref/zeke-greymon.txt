@@ -2,11 +2,19 @@ Zeke Greymon
 Ultimate | Virus
 power 160
 
+-- evolves from --
+> Knightmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Megadramon
+  Pendulum Digitama: jogress with
+  Jogress with Data or Virus Stage V
+> Metal Greymon (Vaccine)
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
+> Waru Monzaemon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

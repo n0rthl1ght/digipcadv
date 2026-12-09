@@ -2,24 +2,36 @@ Pumpmon
 Perfect | Data
 power 100
 
+-- evolves from --
+> Bakemon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Dokugumon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Garurumon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Hanumon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Meramon
+  Pendulum Digitama: jogress with Data
+  Stage IV
+> Wizarmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Noble Pumpmon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Boltmon
-  PEN:
-    jogress with Data Stage V
+  Pendulum Digitama: jogress with Data
+  Stage V
 > Anubimon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Piemon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

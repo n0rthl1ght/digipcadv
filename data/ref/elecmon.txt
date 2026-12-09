@@ -2,37 +2,31 @@ Elecmon
 Child | Data
 power 25
 
+-- evolves from --
+> Tsunomon
+  Ver.1-5 Digitama: care mistakes 4+
+
 -- evolves to --
 > Birdramon
-  DMC:
-    care mistakes 0-3, training 0-47
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 0-47
 > Whamon
-  DMC:
-    care mistakes 4+, training 32+,
-    overfeed 6+, sleep disturbance 4+
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 32+, overfeed 6+, sleep
+  disturbance 4+
 > Angemon
-  DMC:
-    care mistakes 0-3, training 48+
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 48+
 > Yukidarumon
-  DMC:
-    care mistakes 4+, training 8-31,
-    overfeed 0-5, sleep disturbance 6+
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 8-31, overfeed 0-5, sleep
+  disturbance 6+
 > Vegimon
-  DMC:
-    care mistakes 4+, training 0-7
-    care mistakes 4+, training 32+,
-    overfeed 0-5
-    care mistakes 4+, training 8-31,
-    overfeed 6+
-    care mistakes 4+, training 32+,
-    sleep
-    disturbance 0-3
-    care mistakes 4+, training 8-31,
-    sleep
-    disturbance 0-5
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 0-7 or care mistakes 4+,
+  training 32+, overfeed 0-5 or care
+  mistakes 4+, training 8-31, overfeed
+  6+ or care mistakes 4+, training
+  32+, sleep disturbance 0-3 or care
+  mistakes 4+, training 8-31, sleep
+  disturbance 0-5

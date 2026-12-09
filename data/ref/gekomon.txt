@@ -2,22 +2,24 @@ Gekomon
 Adult | Virus
 power 36
 
+-- evolves from --
+> Gottsumon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-2
+> Otamamon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-1
+> Tentomon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-2
+
 -- evolves to --
 > Tonosama Gekomon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Triceramon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Okuwamon
-  PEN:
-    jogress with Data or Virus Stage
-    IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV

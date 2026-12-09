@@ -2,11 +2,8 @@ Skull Seadramon
 Perfect | Virus
 power 96 (derived)
 
--- evolves to --
+-- evolves from --
 (none recorded)
 
--- line --
-roster
-
--- sources --
-humulos-penc
+-- evolves to --
+(none recorded)

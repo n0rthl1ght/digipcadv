@@ -1,13 +1,9 @@
 Ver.4 Digitama
 Digitama | Free
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Yuramon
-  HUM:
-    no requirements
-
--- line --
-humulos-c4
-
--- sources --
-humulos:c4:digitama
+  Digitama: no requirements

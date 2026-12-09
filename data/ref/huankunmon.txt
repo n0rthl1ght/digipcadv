@@ -2,22 +2,27 @@ Huankunmon
 Perfect | Vaccine
 power 96
 
+-- evolves from --
+> Gawappamon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Hakubamon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
+> Kinkakumon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Xiquemon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Xiangpengmon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Shagaramon
-  PEN:
-    jogress with Vaccine or Data Stage
-    V
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
 > Dijiangmon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

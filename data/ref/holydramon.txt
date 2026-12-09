@@ -2,11 +2,16 @@ Holydramon
 Ultimate | Vaccine
 power 155
 
+-- evolves from --
+> Angewomon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Lamortmon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
+> Piccolomon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

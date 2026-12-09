@@ -2,22 +2,21 @@ Ginkakumon
 Adult | Virus
 power 40
 
+-- evolves from --
+> Fujamon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-1
+> Kakamon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-1
+
 -- evolves to --
 > Pandamon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Andiramon (Deva)
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Xingtianmon
-  PEN:
-    jogress with Data or Virus Stage
-    IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV

@@ -2,22 +2,27 @@ Zudomon
 Perfect | Vaccine
 power 88
 
+-- evolves from --
+> Ebidramon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Ikkakumon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Rukamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Tesla Jellymon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+
 -- evolves to --
 > Vikemon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Marin Angemon
-  PEN:
-    jogress with Vaccine or Data Stage
-    V
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
 > Jumbo Gamemon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

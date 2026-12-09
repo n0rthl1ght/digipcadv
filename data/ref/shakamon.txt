@@ -2,11 +2,41 @@ Shakamon
 Super Ultimate | Vaccine
 power 205
 
+-- evolves from --
+> Dijiangmon
+  Pendulum Digitama: online battles
+  20+
+> Erlangmon
+  Pendulum Digitama: online battles
+  20+ or jogress with Nezhamon from
+  the Saiyu Warriors Pendulum Color or
+  jogress with Takutoumon from the
+  Saiyu Warriors Pendulum Color
+> Jougamon
+  Pendulum Digitama: online battles
+  20+
+> Nezhamon
+  Pendulum Digitama: online battles
+  20+ or jogress with Erlangmon from
+  the Saiyu Warriors Pendulum Color or
+  jogress with Takutoumon from the
+  Saiyu Warriors Pendulum Color
+> Seiten Gokuwmon
+  Pendulum Digitama: online battles
+  20+ or jogress with Tengumon from
+  the Toho Braves Pendulum Color
+> Shagaramon
+  Pendulum Digitama: online battles
+  20+
+> Takutoumon
+  Pendulum Digitama: online battles
+  20+ or jogress with Erlangmon from
+  the Saiyu Warriors Pendulum Color or
+  jogress with Nezhamon from the Saiyu
+  Warriors Pendulum Color
+> Xiangpengmon
+  Pendulum Digitama: online battles
+  20+
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

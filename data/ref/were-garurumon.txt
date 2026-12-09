@@ -2,34 +2,48 @@ Were Garurumon
 Perfect | Vaccine
 power 96
 
+-- evolves from --
+> Garurumon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Garurumon (Black)
+  CWaC/ASeC Digitama: no requirements
+> Hanumon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
+> Igamon
+  Pendulum Digitama: jogress with Data
+  Stage IV
+> Kaus Gammamon
+  Pendulum Digitama: jogress with Data
+  Stage IV
+> Loogarmon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Meramon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Tailmon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
+
 -- evolves to --
 > Anubimon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Skull Mammon
-  PEN:
-    jogress with Vaccine or Data Stage
-    V
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
 > Noble Pumpmon
-  PEN:
-    jogress with Virus Stage V
+  Pendulum Digitama: jogress with
+  Virus Stage V
 > Metal Garurumon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
-    jogress with Data Stage V
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Data Stage V
 > Dominimon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Quantumon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

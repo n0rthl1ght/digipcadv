@@ -2,19 +2,13 @@ Garurumon (Black)
 Adult | Virus
 power 48 (derived)
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Were Garurumon (Black)
-  CUR:
-    no requirements
+  CWaC/ASeC Digitama: no requirements
 > Pandamon
-  CUR:
-    no requirements
+  CWaC/ASeC Digitama: no requirements
 > Were Garurumon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  CWaC/ASeC Digitama: no requirements

@@ -2,33 +2,30 @@ Betamon
 Child | Virus
 power 25
 
+-- evolves from --
+> Koromon
+  Ver.1-5 Digitama: care mistakes 4+
+
 -- evolves to --
 > Airdramon
-  DMC:
-    care mistakes 4+, training 8-31,
-    overfeed 0-3, sleep disturbance 9+
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 8-31, overfeed 0-3, sleep
+  disturbance 9+
 > Seadramon
-  DMC:
-    care mistakes 4+, training 8-31,
-    overfeed 4+, sleep disturbance 0-8
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 8-31, overfeed 4+, sleep
+  disturbance 0-8
 > Devimon
-  DMC:
-    care mistakes 0-3, training 48+
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 48+
 > Meramon
-  DMC:
-    care mistakes 0-3, training 0-47
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 0-47
 > Numemon
-  DMC:
-    care mistakes 4+, training 0-7
-    care mistakes 4+, training 32+
-    care mistakes 4+, training 8-31,
-    overfeed 4+, sleep disturbance 9+
-    care mistakes 4+, training 8-31,
-    overfeed 0-3, sleep disturbance
-    0-8
-
--- line --
-roster
-
--- sources --
-dmc-v1, digiflip, humulos-dmc
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 0-7 or care mistakes 4+,
+  training 32+ or care mistakes 4+,
+  training 8-31, overfeed 4+, sleep
+  disturbance 9+ or care mistakes 4+,
+  training 8-31, overfeed 0-3, sleep
+  disturbance 0-8

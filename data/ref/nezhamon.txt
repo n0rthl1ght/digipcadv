@@ -2,22 +2,26 @@ Nezhamon
 Ultimate | Data
 power 165
 
+-- evolves from --
+> Cho-Hakkaimon
+  Pendulum Digitama: jogress with Data
+  Stage V
+> Gokuwmon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Pandamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Sanzomon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+
 -- evolves to --
 > Nezhamon: Crimson Mode
-  PEN:
-    mode change
+  Pendulum Digitama: mode change
 > Shakamon
-  PEN:
-    online battles 20+
-    jogress with Erlangmon from the
-    Saiyu
-    Warriors Pendulum Color
-    jogress with Takutoumon from the
-    Saiyu
-    Warriors Pendulum Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: online battles
+  20+ or jogress with Erlangmon from
+  the Saiyu Warriors Pendulum Color or
+  jogress with Takutoumon from the
+  Saiyu Warriors Pendulum Color

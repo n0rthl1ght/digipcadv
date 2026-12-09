@@ -2,11 +2,19 @@ Jumbo Gamemon
 Ultimate | Data
 power 140
 
+-- evolves from --
+> Anomalocarimon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Hangyomon
+  Pendulum Digitama: jogress with Data
+  Stage V
+> Mega Seadramon
+  Pendulum Digitama: jogress with Data
+  Stage V
+> Zudomon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

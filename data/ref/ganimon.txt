@@ -2,30 +2,24 @@ Ganimon
 Child | Data
 power 20
 
+-- evolves from --
+> Pukamon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 2+
+
 -- evolves to --
 > Rukamon
-  PEN:
-    condition hearts 1+, effort hearts
-    3+
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3+
 > Seadramon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-2
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
 > Ebidramon
-  PEN:
-    condition hearts 0, effort hearts
-    4
+  Pendulum Digitama: condition hearts
+  0, effort hearts 4
 > Coelamon
-  PEN:
-    condition hearts 0, effort hearts
-    2-3
+  Pendulum Digitama: condition hearts
+  0, effort hearts 2-3
 > Gesomon
-  PEN:
-    condition hearts 0, effort hearts
-    0-1
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-1

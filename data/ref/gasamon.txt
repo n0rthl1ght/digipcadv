@@ -2,26 +2,21 @@ Gasamon
 Child | Virus
 power 15
 
+-- evolves from --
+> Onibimon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 2+
+
 -- evolves to --
 > Manekimon
-  PEN:
-    condition hearts 1+, effort hearts
-    3+
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3+
 > Shellmon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-2
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
 > Musyamon
-  PEN:
-    condition hearts 0, effort hearts
-    1+
+  Pendulum Digitama: condition hearts
+  0, effort hearts 1+
 > Peckmon
-  PEN:
-    condition hearts 0, effort hearts
-    0
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0

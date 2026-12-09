@@ -2,22 +2,21 @@ Dokugumon
 Adult | Virus
 power 55
 
+-- evolves from --
+> Loogamon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
+> Pico Devimon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
+
 -- evolves to --
 > Lady Devimon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Vamdemon
-  PEN:
-    jogress with Data or Virus Stage
-    IV
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
 > Pumpmon
-  PEN:
-    jogress with Vaccine Stage IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV

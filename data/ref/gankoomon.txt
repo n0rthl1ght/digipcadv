@@ -2,11 +2,10 @@ Gankoomon
 Ultimate | Data
 power 170
 
+-- evolves from --
+> Digitamamon
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-dmc

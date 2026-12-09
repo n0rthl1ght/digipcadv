@@ -2,11 +2,13 @@ Millenniumon
 Super Ultimate | Virus
 power 200
 
+-- evolves from --
+> Chimairamon
+  Ver.1-5 Digitama: jogress with
+  Mugendramon from Ver.5
+> Mugendramon
+  Ver.1-5 Digitama: jogress with
+  Chimairamon from Ver.3
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-dmc

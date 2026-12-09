@@ -2,11 +2,10 @@ Bancho Mamemon
 Ultimate | Data
 power 150
 
+-- evolves from --
+> Mamemon
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-dmc-v1, digiflip, humulos-dmc

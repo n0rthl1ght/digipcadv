@@ -2,14 +2,21 @@ Nanimon
 Adult | Virus
 power 40
 
+-- evolves from --
+> Palmon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 0-23 or care mistakes 4+,
+  overfeed 0-3 or care mistakes 4+,
+  sleep disturbance 3+
+> Piyomon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 0-4 or care mistakes 4+,
+  overfeed 0-1 or care mistakes 4+,
+  sleep disturbance 5+ or care
+  mistakes 4+, training 5-23, sleep
+  disturbance 3-4
+
 -- evolves to --
 > Digitamamon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win

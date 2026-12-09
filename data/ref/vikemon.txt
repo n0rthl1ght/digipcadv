@@ -2,11 +2,16 @@ Vikemon
 Ultimate | Free
 power 150
 
+-- evolves from --
+> Anomalocarimon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Whamon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
+> Zudomon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

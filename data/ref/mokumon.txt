@@ -2,16 +2,14 @@ Mokumon
 Baby I | Free
 power 1
 
+-- evolves from --
+> Celestial Walker Digitama
+  Digitama: no requirements
+> Nightmare Soldiers Digitama
+  Digitama: no requirements
+
 -- evolves to --
 > Peti Meramon
-  PEN:
-    no requirements
+  Pendulum Digitama: no requirements
 > Sunmon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  CWaC/ASeC Digitama: no requirements

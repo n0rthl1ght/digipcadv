@@ -2,26 +2,21 @@ Renamon
 Child | Data
 power 10
 
+-- evolves from --
+> Onibimon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-1
+
 -- evolves to --
 > Tenkomon
-  PEN:
-    condition hearts 1+, effort hearts
-    4
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4
 > Peckmon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-3
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-3
 > Siesamon
-  PEN:
-    condition hearts 0, effort hearts
-    3+
+  Pendulum Digitama: condition hearts
+  0, effort hearts 3+
 > Fugamon
-  PEN:
-    condition hearts 0, effort hearts
-    0-2
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-2

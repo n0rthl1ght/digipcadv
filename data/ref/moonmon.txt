@@ -2,13 +2,10 @@ Moonmon
 Baby II | Free
 power 2 (derived)
 
+-- evolves from --
+> Relemon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 > Lunamon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  CWaC/ASeC Digitama: no requirements

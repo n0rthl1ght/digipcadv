@@ -2,24 +2,30 @@ Andiramon (Deva)
 Perfect | Data
 power 88
 
+-- evolves from --
+> Ginkakumon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Hanumon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Lianpumon
+  Pendulum Digitama: jogress with Data
+  Stage IV
+> Turuiemon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Jougamon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Erlangmon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Shagaramon
-  PEN:
-    jogress with Data Stage V
+  Pendulum Digitama: jogress with Data
+  Stage V
 > Dijiangmon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

@@ -2,26 +2,33 @@ Leomon
 Adult | Vaccine
 power 50
 
+-- evolves from --
+> Agumon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0 or condition
+  hearts 1+, effort hearts 1-2
+> Coronamon
+  CWaC/ASeC Digitama: no requirements
+> Gabumon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 4
+> Palmon
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 32+
+> Piyomon
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 0-31
+
 -- evolves to --
 > Megadramon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
 > Asuramon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Metal Greymon (Vaccine)
-  PEN:
-    jogress with Vaccine or Data Stage
-    IV
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
 > Metal Mamemon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

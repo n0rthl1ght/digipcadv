@@ -2,13 +2,10 @@ Relemon
 Baby I | Free
 power 1 (derived)
 
+-- evolves from --
+> Astral Sentinel Digitama
+  Digitama: no requirements
+
 -- evolves to --
 > Moonmon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  CWaC/ASeC Digitama: no requirements

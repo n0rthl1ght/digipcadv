@@ -2,20 +2,27 @@ Mugendramon
 Ultimate | Virus
 power 170
 
+-- evolves from --
+> Cargodramon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+> Megadramon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Metal Greymon (Vaccine)
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Metal Tyranomon
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
+
 -- evolves to --
 > Millenniumon
-  DMC:
-    jogress with Chimairamon from
-    Ver.3
+  Ver.1-5 Digitama: jogress with
+  Chimairamon from Ver.3
 > Chaosdramon
-  DMC:
-    jogress with Darkdramon from Ver.4
-  PEN:
-    jogress with Hi Andromon from the
-    Metal Empire Pendulum Color
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Ver.1-5 Digitama: jogress with
+  Darkdramon from Ver.4
+  Pendulum Digitama: jogress with Hi
+  Andromon from the Metal Empire
+  Pendulum Color

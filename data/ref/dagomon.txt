@@ -2,21 +2,27 @@ Dagomon
 Perfect | Virus
 power 96
 
+-- evolves from --
+> Coelamon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Gesomon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
+> Octmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Seadramon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+
 -- evolves to --
 > Pukumon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Plesiomon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Cthyllamon
-  PEN:
-    jogress with Data or Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V

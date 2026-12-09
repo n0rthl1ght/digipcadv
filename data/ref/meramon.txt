@@ -2,29 +2,37 @@ Meramon
 Adult | Data
 power 45
 
+-- evolves from --
+> Agumon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 16+, overfeed 3+, sleep
+  disturbance 6+
+> Bakumon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
+> Betamon
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 0-47
+> Candmon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-3
+> Pico Devimon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3
+
 -- evolves to --
 > Mamemon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
 > Death Meramon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Pumpmon
-  PEN:
-    jogress with Data Stage IV
+  Pendulum Digitama: jogress with Data
+  Stage IV
 > Were Garurumon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Fantomon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-dmc-v1, digiflip, humulos-dmc,
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

@@ -2,24 +2,30 @@ Karakurumon
 Perfect | Data
 power 110
 
+-- evolves from --
+> Kokeshimon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Musyamon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Shellmon
+  Pendulum Digitama: jogress with Data
+  Stage IV
+> Siesamon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+
 -- evolves to --
 > Kaguyamon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Ravmon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Ryugumon
-  PEN:
-    jogress with Data Stage V
+  Pendulum Digitama: jogress with Data
+  Stage V
 > Yukinamon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

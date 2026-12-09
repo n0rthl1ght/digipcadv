@@ -2,13 +2,18 @@ Yukinamon
 Ultimate | Virus
 power 150
 
+-- evolves from --
+> Karakurumon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Marin Bullmon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Sekkamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Enmamon
-  PEN:
-    online battles 20+
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: online battles
+  20+

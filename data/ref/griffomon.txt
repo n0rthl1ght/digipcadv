@@ -2,18 +2,21 @@ Griffomon
 Ultimate | Data
 power 140
 
+-- evolves from --
+> Blossomon
+  Pendulum Digitama: jogress with Data
+  Stage V
+> Delumon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Garudamon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+
 -- evolves to --
 > Cernumon
-  PEN:
-    jogress with Pinochimon from the
-    Wind
-    Guardians Pendulum Color
-    jogress with Hydramon from the
-    Wind
-    Guardians Pendulum Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Pinochimon from the Wind Guardians
+  Pendulum Color or jogress with
+  Hydramon from the Wind Guardians
+  Pendulum Color

@@ -2,11 +2,21 @@ Skull Mammon
 Ultimate | Vaccine
 power 170
 
+-- evolves from --
+> Crescemon
+  CWaC/ASeC Digitama: no requirements
+> Death Meramon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Mammon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Skull Greymon
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
+> Were Garurumon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc

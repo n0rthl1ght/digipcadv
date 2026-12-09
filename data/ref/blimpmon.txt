@@ -2,13 +2,9 @@ Blimpmon
 Adult | Data
 power 48 (derived)
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Master Blimpmon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  CWaC/ASeC Digitama: no requirements

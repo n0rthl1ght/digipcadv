@@ -2,11 +2,11 @@ Mercurymon
 Ultimate | Virus
 power 160 (derived)
 
+-- evolves from --
+> Cerberumon
+  CWaC/ASeC Digitama: no requirements
+> Were Garurumon (Black)
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

@@ -2,11 +2,22 @@ Noble Pumpmon
 Ultimate | Data
 power 165
 
+-- evolves from --
+> Death Meramon
+  Pendulum Digitama: jogress with Data
+  Stage V
+> Fantomon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Lady Devimon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Pumpmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Were Garurumon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

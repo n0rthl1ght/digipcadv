@@ -2,20 +2,22 @@ Hi-Commandramon
 Adult | Virus
 power 60
 
+-- evolves from --
+> Commandramon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-3
+> Hagurumon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0
+> Kokuwamon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4
+
 -- evolves to --
 > Cargodramon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
-    jogress with Data or Virus Stage
-    IV
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Data or Virus Stage IV
 > Megadramon
-  PEN:
-    jogress with Vaccine Stage IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV

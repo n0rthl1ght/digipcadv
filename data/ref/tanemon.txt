@@ -1,16 +1,12 @@
 Tanemon
 Baby II | Free
 
+-- evolves from --
+> Yuramon
+  Ver.1-5 Digitama: no requirements
+
 -- evolves to --
 > Piyomon
-  DMC:
-    care mistakes 0-3
+  Ver.1-5 Digitama: care mistakes 0-3
 > Palmon
-  DMC:
-    care mistakes 4+
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: care mistakes 4+

@@ -1,13 +1,9 @@
 Wind Guardians Digitama
 Digitama | Free
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Nyokimon
-  HUM:
-    no requirements
-
--- line --
-humulos-wguc
-
--- sources --
-humulos:wguc:digitama
+  Digitama: no requirements

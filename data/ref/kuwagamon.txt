@@ -2,25 +2,31 @@ Kuwagamon
 Adult | Virus
 power 45
 
+-- evolves from --
+> Otamamon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 2+
+> Palmon
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 8-23, overfeed 0-3, sleep
+  disturbance 3+
+> Piyomon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 24+, overfeed 2+, sleep
+  disturbance 0-4
+> Tentomon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 3+
+
 -- evolves to --
 > Piccolomon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
-  PEN:
-    jogress with Vaccine Stage IV
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Okuwamon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Tonosama Gekomon
-  PEN:
-    jogress with Data or Virus Stage
-    IV
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV

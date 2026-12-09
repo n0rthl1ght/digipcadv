@@ -2,26 +2,21 @@ Wankomon
 Child | Vaccine
 power 25
 
+-- evolves from --
+> Onibimon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3+
+
 -- evolves to --
 > Siesamon
-  PEN:
-    condition hearts 1+, effort hearts
-    3+
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3+
 > Musyamon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-2
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
 > Kokeshimon
-  PEN:
-    condition hearts 0, effort hearts
-    2+
+  Pendulum Digitama: condition hearts
+  0, effort hearts 2+
 > Tenkomon
-  PEN:
-    condition hearts 0, effort hearts
-    0-1
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-1

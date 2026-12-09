@@ -2,11 +2,10 @@ Gaioumon
 Ultimate | Virus
 power 180
 
+-- evolves from --
+> Ex-Tyranomon
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-dmc

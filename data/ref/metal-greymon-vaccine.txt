@@ -2,40 +2,47 @@ Metal Greymon (Vaccine)
 Perfect | Vaccine
 power 100
 
+-- evolves from --
+> Betel Gammamon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
+> Clockmon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Greymon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Igamon
+  Pendulum Digitama: jogress with
+  Jogress with Vaccine Stage IV
+> Leomon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
+> Tankmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Wezen Gammamon
+  Pendulum Digitama: jogress with Data
+  Stage IV
+
 -- evolves to --
 > War Greymon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
-    jogress with Jogress with Vaccine
-    or
-    Data Stage V
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Jogress with Vaccine or Data
+  Stage V
 > Zeke Greymon
-  PEN:
-    jogress with Vaccine or Data Stage
-    V
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
 > Mugendramon
-  PEN:
-    jogress with Virus Stage V
+  Pendulum Digitama: jogress with
+  Virus Stage V
 > Siriusmon
-  PEN:
-    jogress with Jogress with Vaccine
-    or
-    Data Stage V
+  Pendulum Digitama: jogress with
+  Jogress with Vaccine or Data Stage V
 > Quantumon
-  PEN:
-    jogress with Jogress with Virus
-    Stage
-    V
+  Pendulum Digitama: jogress with
+  Jogress with Virus Stage V
 > Arcturusmon
-  PEN:
-    jogress with Jogress with Virus
-    Stage
-    V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Jogress with Virus Stage V

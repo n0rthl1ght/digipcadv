@@ -2,24 +2,25 @@ Thunderballmon
 Adult | Data
 power 55
 
+-- evolves from --
+> Kokuwamon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 2-3 or condition
+  hearts 1+, effort hearts 4
+> Toy Agumon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
+
 -- evolves to --
 > Big Mamemon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Cyberdramon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Knightmon
-  PEN:
-    jogress with Data Stage IV
+  Pendulum Digitama: jogress with Data
+  Stage IV
 > Waru Monzaemon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

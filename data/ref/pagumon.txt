@@ -1,16 +1,12 @@
 Pagumon
 Baby II | Free
 
+-- evolves from --
+> Zurumon
+  Ver.1-5 Digitama: no requirements
+
 -- evolves to --
 > Gazimon
-  DMC:
-    care mistakes 0-3
+  Ver.1-5 Digitama: care mistakes 0-3
 > Gizamon
-  DMC:
-    care mistakes 4+
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: care mistakes 4+

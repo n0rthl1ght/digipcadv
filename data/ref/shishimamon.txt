@@ -2,25 +2,26 @@ Shishimamon
 Perfect | Vaccine
 power 100
 
+-- evolves from --
+> Peckmon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
+> Siesamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Tenkomon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+
 -- evolves to --
 > Amaterasumon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
-    jogress with Darumamon from the
-    Toho
-    Braves Pendulum Color
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Darumamon from the Toho Braves
+  Pendulum Color
 > Ariemon
-  PEN:
-    jogress with Vaccine or Data Stage
-    V
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
 > Zanbamon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

@@ -2,11 +2,17 @@ Mastemon
 Super Ultimate | Vaccine
 power 195
 
+-- evolves from --
+> Angewomon
+  Pendulum Digitama: jogress with Lady
+  Devimon from the Nightmare Soliders
+  Pendulum Color or jogress with Lady
+  Devimon from the Nightmare Soldiers
+  Pendulum Color
+> Lady Devimon
+  Pendulum Digitama: jogress with
+  Angewomon from the Nature Spirits or
+  Virus Busters Pendulum Color
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

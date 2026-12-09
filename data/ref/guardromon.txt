@@ -2,22 +2,24 @@ Guardromon
 Adult | Virus
 power 50
 
+-- evolves from --
+> Commandramon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4
+> Hagurumon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4
+> Kokuwamon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-1
+
 -- evolves to --
 > Megadramon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Knightmon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Waru Monzaemon
-  PEN:
-    jogress with Data or Virus Stage
-    IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV

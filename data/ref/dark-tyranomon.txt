@@ -2,14 +2,12 @@ Dark Tyranomon
 Adult | Virus
 power 50
 
+-- evolves from --
+> Gazimon
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 32+
+
 -- evolves to --
 > Metal Tyranomon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win

@@ -2,14 +2,28 @@ Vegimon
 Adult | Virus
 power 40
 
+-- evolves from --
+> Elecmon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 0-7 or care mistakes 4+,
+  training 32+, overfeed 0-5 or care
+  mistakes 4+, training 8-31, overfeed
+  6+ or care mistakes 4+, training
+  32+, sleep disturbance 0-3 or care
+  mistakes 4+, training 8-31, sleep
+  disturbance 0-5
+> Gabumon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 0-4 or care mistakes 4+,
+  overfeed 0-2 or care mistakes 4+,
+  training 5-31, overfeed 3+, sleep
+  disturbance 0-3 or care mistakes 4+,
+  training 5-31, overfeed 3+, sleep
+  disturbance 6+ or care mistakes 4+,
+  training 32+, overfeed 3+, sleep
+  disturbance 0-5
+
 -- evolves to --
 > Vademon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win

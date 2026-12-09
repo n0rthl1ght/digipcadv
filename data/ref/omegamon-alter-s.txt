@@ -2,11 +2,13 @@ Omegamon Alter-S
 Super Ultimate | Virus
 power 200
 
+-- evolves from --
+> Blitz Greymon
+  Ver.1-5 Digitama: jogress with Cres
+  Garurumon from Ver.2
+> Cres Garurumon
+  Ver.1-5 Digitama: jogress with Blitz
+  Greymon from Ver.1
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-dmc-v1, digiflip, humulos-dmc

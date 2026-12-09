@@ -2,31 +2,42 @@ Megadramon
 Perfect | Virus
 power 100
 
+-- evolves from --
+> Coelamon
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
+> Guardromon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Hi-Commandramon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Leomon
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
+> Mechanorimon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
+> Monochromon
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
+> Tankmon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+
 -- evolves to --
 > Darkdramon
-  DMC:
-    care mistakes 0-1, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
 > Mugendramon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Hi Andromon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Zeke Greymon
-  PEN:
-    jogress with Jogress with Data or
-    Virus Stage V
+  Pendulum Digitama: jogress with
+  Jogress with Data or Virus Stage V
 > Brigadramon
-  PEN:
-    jogress with Jogress with Data or
-    Virus Stage V
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: jogress with
+  Jogress with Data or Virus Stage V

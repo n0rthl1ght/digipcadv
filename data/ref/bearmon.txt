@@ -2,13 +2,9 @@ Bearmon
 Child | Vaccine
 power 20 (derived)
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Gryzmon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  CWaC/ASeC Digitama: no requirements

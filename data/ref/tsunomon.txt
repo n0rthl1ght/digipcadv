@@ -2,16 +2,12 @@ Tsunomon
 Baby II | Free
 power 2 (derived)
 
+-- evolves from --
+> Punimon
+  Ver.1-5 Digitama: no requirements
+
 -- evolves to --
 > Gabumon
-  DMC:
-    care mistakes 0-3
+  Ver.1-5 Digitama: care mistakes 0-3
 > Elecmon
-  DMC:
-    care mistakes 4+
-
--- line --
-roster
-
--- sources --
-humulos-dmc
+  Ver.1-5 Digitama: care mistakes 4+

@@ -2,26 +2,22 @@ Bakumon
 Child | Vaccine
 power 10
 
+-- evolves from --
+> Peti Meramon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2 or condition
+  hearts 1+, effort hearts 3+
+
 -- evolves to --
 > Hanumon
-  PEN:
-    condition hearts 1+, effort hearts
-    3+
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3+
 > Meramon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-2
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
 > Wizarmon
-  PEN:
-    condition hearts 0, effort hearts
-    4
+  Pendulum Digitama: condition hearts
+  0, effort hearts 4
 > Garurumon
-  PEN:
-    condition hearts 0, effort hearts
-    0-3
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-3

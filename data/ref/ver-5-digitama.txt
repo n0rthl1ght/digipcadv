@@ -1,13 +1,9 @@
 Ver.5 Digitama
 Digitama | Free
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Zurumon
-  HUM:
-    no requirements
-
--- line --
-humulos-c5
-
--- sources --
-humulos:c5:digitama
+  Digitama: no requirements

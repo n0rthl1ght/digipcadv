@@ -2,11 +2,21 @@ Quantumon
 Ultimate | Data
 power 165
 
+-- evolves from --
+> Angewomon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Data or Virus Stage V
+> Metal Greymon (Vaccine)
+  Pendulum Digitama: jogress with
+  Jogress with Virus Stage V
+> Metal Mamemon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Jogress with Virus Stage V
+> Were Garurumon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

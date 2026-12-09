@@ -2,34 +2,41 @@ Garurumon
 Adult | Vaccine
 power 45
 
+-- evolves from --
+> Bakumon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-3
+> Candmon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4
+> Gabumon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 5-31, overfeed 3+, sleep
+  disturbance 4-5
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4
+> Plotmon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0
+
 -- evolves to --
 > Metal Mamemon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
-  PEN:
-    jogress with Data Stage IV
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
+  Pendulum Digitama: jogress with Data
+  Stage IV
 > Were Garurumon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Mammon
-  PEN:
-    jogress with Vaccine or Data Stage
-    IV
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
 > Pumpmon
-  PEN:
-    jogress with Virus Stage IV
+  Pendulum Digitama: jogress with
+  Virus Stage IV
 > Holy Angemon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Angewomon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

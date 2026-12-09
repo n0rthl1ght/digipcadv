@@ -321,7 +321,19 @@ earned and any injury.
 it again before it is rested costs a sleep disturbance.
 
 **DATABASE** — the species catalogue with stage filter; `Enter` opens the
-reference sheet for the selected species, `K` assigns it as the partner.
+reference sheet for the selected species, `K` assigns it as the partner. A
+species joins the catalogue as soon as you **meet it in a fight**, local or
+online, even if you never raise it: it is listed by name but dimmed, and its
+sheet stops after the header — the evolution sections stay locked until you
+raise that species, or evolve into it.
+
+**Reference sheet** — three header lines (name, `stage | attribute`, power),
+then `-- evolves from --` and `-- evolves to --`. Every entry is a species with
+its requirements underneath, prefixed by the Digitama that produces that branch
+(`Ver.1-5 Digitama`, `Pendulum Digitama`, `Digi-Egg`, `CWaC/ASeC Digitama`):
+the same form can need different things depending on the egg. Alternatives that
+are each sufficient are joined with `or`; no line name and no source list is
+printed.
 
 **SYSTEM** — sound, brightness, LED, manual save, save info, debug overlay,
 background picker, reset progress.

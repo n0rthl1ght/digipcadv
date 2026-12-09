@@ -2,22 +2,21 @@ Fugamon
 Adult | Virus
 power 48
 
+-- evolves from --
+> Hanimon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-1
+> Renamon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-2
+
 -- evolves to --
 > Karatenmon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Marin Bullmon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Oboromon
-  PEN:
-    jogress with Data or Virus Stage
-    IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV

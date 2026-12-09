@@ -2,26 +2,35 @@ Andromon
 Perfect | Vaccine
 power 100
 
+-- evolves from --
+> Clockmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Ogremon
+  Ver.1-5 Digitama: training 0-31,
+  battles 15+, 80%+ win
+> Revolmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Shellmon
+  Ver.1-5 Digitama: training 0-31,
+  battles 15+, 80%+ win
+> Tankmon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Unimon
+  Ver.1-5 Digitama: training 0-31,
+  battles 15+, 80%+ win
+
 -- evolves to --
 > Hi Andromon
-  DMC:
-    care mistakes 0-1, battles 15+,
-    win
-    ratio roll, 80%+ win
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Ragnamon
-  PEN:
-    jogress with Vaccine or Data Stage
-    V
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
 > Metal Garurumon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

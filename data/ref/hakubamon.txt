@@ -2,22 +2,21 @@ Hakubamon
 Adult | Vaccine
 power 60
 
+-- evolves from --
+> Kamemon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 2+
+> Takinmon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-3
+
 -- evolves to --
 > Sanzomon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Huankunmon
-  PEN:
-    jogress with Vaccine or Data Stage
-    IV
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
 > Cho-Hakkaimon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

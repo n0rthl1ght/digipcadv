@@ -2,21 +2,24 @@ Jyureimon
 Perfect | Virus
 power 96
 
+-- evolves from --
+> Red Vegimon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
+> Togemon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Woodmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Pinochimon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Rosemon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Hydramon
-  PEN:
-    jogress with Data or Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V

@@ -2,36 +2,36 @@ Igamon
 Adult | Data
 power 32
 
+-- evolves from --
+> Agumon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-1 or condition
+  hearts 0, effort hearts 2-3
+> Gabumon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-1 or condition
+  hearts 0, effort hearts 2-3
+> Plotmon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0 or condition
+  hearts 0, effort hearts 1-2
+
 -- evolves to --
 > Metal Mamemon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Metal Greymon (Vaccine)
-  PEN:
-    jogress with Jogress with Vaccine
-    Stage IV
+  Pendulum Digitama: jogress with
+  Jogress with Vaccine Stage IV
 > Canoweissmon
-  PEN:
-    jogress with Jogress with Vaccine
-    Stage IV
+  Pendulum Digitama: jogress with
+  Jogress with Vaccine Stage IV
 > Were Garurumon
-  PEN:
-    jogress with Data Stage IV
+  Pendulum Digitama: jogress with Data
+  Stage IV
 > Angewomon
-  PEN:
-    jogress with Jogress with Virus
-    Stage
-    IV
+  Pendulum Digitama: jogress with
+  Jogress with Virus Stage IV
 > Regulusmon
-  PEN:
-    jogress with Jogress with Virus
-    Stage
-    IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Jogress with Virus Stage IV

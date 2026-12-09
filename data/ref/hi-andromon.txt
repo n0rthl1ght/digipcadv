@@ -2,14 +2,24 @@ Hi Andromon
 Ultimate | Vaccine
 power 150
 
+-- evolves from --
+> Andromon
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Big Mamemon
+  Pendulum Digitama: jogress with Data
+  Stage V
+> Cyberdramon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
+> Megadramon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+
 -- evolves to --
 > Chaosdramon
-  PEN:
-    jogress with Mugendramon from the
-    Metal Empire Pendulum Color
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: jogress with
+  Mugendramon from the Metal Empire
+  Pendulum Color

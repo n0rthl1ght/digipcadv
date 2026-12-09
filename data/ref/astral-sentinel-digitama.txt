@@ -1,13 +1,9 @@
 Astral Sentinel Digitama
 Digitama | Free
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Relemon
-  HUM:
-    no requirements
-
--- line --
-humulos-asec
-
--- sources --
-humulos:asec:digitama
+  Digitama: no requirements

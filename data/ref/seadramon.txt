@@ -2,29 +2,34 @@ Seadramon
 Adult | Data
 power 45
 
+-- evolves from --
+> Betamon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 8-31, overfeed 4+, sleep
+  disturbance 0-8
+> Ganimon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
+> Jellymon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 1+
+> Shakomon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-3
+
 -- evolves to --
 > Mamemon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
 > Mega Seadramon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Whamon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Hangyomon
-  PEN:
-    jogress with Data Stage IV
+  Pendulum Digitama: jogress with Data
+  Stage IV
 > Dagomon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-dmc-v1, digiflip, humulos-dmc,
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

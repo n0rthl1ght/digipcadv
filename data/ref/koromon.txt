@@ -1,19 +1,14 @@
 Koromon
 Baby II | Free
 
+-- evolves from --
+> Botamon
+  Digi-Egg: no requirements
+  Ver.1-5 Digitama: no requirements
+
 -- evolves to --
 > Agumon
-  DEV:
-    no requirements
-  DMC:
-    care mistakes 0-3
+  Digi-Egg: no requirements
+  Ver.1-5 Digitama: care mistakes 0-3
 > Betamon
-  DMC:
-    care mistakes 4+
-
--- line --
-agumon-original
-
--- sources --
-digiad-line, dmc-v1, digiflip,
-humulos-dmc
+  Ver.1-5 Digitama: care mistakes 4+

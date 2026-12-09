@@ -2,11 +2,19 @@ Rafflesimon
 Ultimate | Data
 power 165
 
+-- evolves from --
+> Aero V-dramon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Blossomon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Gerbemon
+  Pendulum Digitama: jogress with
+  Jogress with Vaccine Stage V
+> Lilimon
+  Pendulum Digitama: jogress with Data
+  Stage V
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

@@ -2,13 +2,10 @@ Pitchmon
 Baby I | Free
 power 1
 
+-- evolves from --
+> Deep Savers Digitama
+  Digitama: no requirements
+
 -- evolves to --
 > Pukamon
-  PEN:
-    no requirements
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-penc
+  Pendulum Digitama: no requirements

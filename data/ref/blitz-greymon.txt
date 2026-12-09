@@ -2,14 +2,12 @@ Blitz Greymon
 Ultimate | Virus
 power 170
 
+-- evolves from --
+> Metal Greymon (Virus)
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
+
 -- evolves to --
 > Omegamon Alter-S
-  DMC:
-    jogress with Cres Garurumon from
-    Ver.2
-
--- line --
-roster
-
--- sources --
-dmc-v1, digiflip, humulos-dmc
+  Ver.1-5 Digitama: jogress with Cres
+  Garurumon from Ver.2

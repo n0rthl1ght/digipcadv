@@ -2,15 +2,25 @@ Marin Angemon
 Ultimate | Vaccine
 power 160
 
+-- evolves from --
+> Hangyomon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Mega Seadramon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Thetismon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Whamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Zudomon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
+
 -- evolves to --
 > Mitamamon
-  PEN:
-    jogress with Hououmon from the
-    Wind
-    Guardians Pendulum Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Hououmon from the Wind Guardians
+  Pendulum Color

@@ -2,21 +2,24 @@ Okuwamon
 Perfect | Virus
 power 92
 
+-- evolves from --
+> Gekomon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
+> Kuwagamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Symbare Angoramon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+
 -- evolves to --
 > Gran Kuwagamon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Saber Leomon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Metal Etemon
-  PEN:
-    jogress with Data or Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V

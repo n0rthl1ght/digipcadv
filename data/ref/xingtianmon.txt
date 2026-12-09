@@ -2,21 +2,24 @@ Xingtianmon
 Perfect | Virus
 power 105
 
+-- evolves from --
+> Gawappamon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Ginkakumon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
+> Lianpumon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Dijiangmon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Takutoumon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Seiten Gokuwmon
-  PEN:
-    jogress with Data or Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V

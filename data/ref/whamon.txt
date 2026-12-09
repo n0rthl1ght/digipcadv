@@ -2,26 +2,34 @@ Whamon
 Perfect | Vaccine
 power 45
 
+-- evolves from --
+> Coelamon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Elecmon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 32+, overfeed 6+, sleep
+  disturbance 4+
+> Ikkakumon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
+> Rukamon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
+> Seadramon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+
 -- evolves to --
 > Metal Mamemon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
 > Marin Angemon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Vikemon
-  PEN:
-    jogress with Vaccine or Data Stage
-    V
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
 > Plesiomon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

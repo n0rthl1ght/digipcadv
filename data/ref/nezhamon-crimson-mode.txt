@@ -2,11 +2,9 @@ Nezhamon: Crimson Mode
 Super Ultimate | Data
 power 205 (derived)
 
+-- evolves from --
+> Nezhamon
+  Pendulum Digitama: mode change
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

@@ -1,13 +1,9 @@
 Nightmare Soldiers Digitama
 Digitama | Free
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Mokumon
-  HUM:
-    no requirements
-
--- line --
-humulos-nsoc
-
--- sources --
-humulos:nsoc:digitama
+  Digitama: no requirements

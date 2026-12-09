@@ -2,15 +2,22 @@ Arcturusmon
 Ultimate | Virus
 power 175
 
+-- evolves from --
+> Canoweissmon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+> Metal Greymon (Vaccine)
+  Pendulum Digitama: jogress with
+  Jogress with Virus Stage V
+> Metal Mamemon
+  Pendulum Digitama: jogress with
+  Jogress with Virus Stage V
+> Regulusmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Proximamon
-  PEN:
-    jogress with Siriusmon from the
-    Virus
-    Busters Pendulum Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Siriusmon from the Virus Busters
+  Pendulum Color

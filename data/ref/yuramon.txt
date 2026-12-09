@@ -1,13 +1,10 @@
 Yuramon
 Baby I | Free
 
+-- evolves from --
+> Ver.4 Digitama
+  Digitama: no requirements
+
 -- evolves to --
 > Tanemon
-  DMC:
-    no requirements
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: no requirements

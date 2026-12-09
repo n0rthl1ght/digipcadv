@@ -2,22 +2,23 @@ Grand Galemon
 Perfect | Data
 power 110
 
+-- evolves from --
+> Galemon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Data Stage IV
+> Kiwimon
+  Pendulum Digitama: jogress with
+  Jogress with Data Stage IV
+
 -- evolves to --
 > Zephagamon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
-    jogress with Data Stage V
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Data Stage V
 > Ulforce V-dramon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Pinochimon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

@@ -2,22 +2,25 @@ Wezen Gammamon
 Adult | Data
 power 65
 
+-- evolves from --
+> Gabumon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 2-3
+> Gammamon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-1
+> Plotmon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 1
+
 -- evolves to --
 > Canoweissmon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Vaccine Stage IV
 > Metal Greymon (Vaccine)
-  PEN:
-    jogress with Data Stage IV
+  Pendulum Digitama: jogress with Data
+  Stage IV
 > Regulusmon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

@@ -2,22 +2,21 @@ Octmon
 Adult | Virus
 power 44
 
+-- evolves from --
+> Gomamon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0
+> Shakomon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-2
+
 -- evolves to --
 > Dagomon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Hangyomon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Marin Devimon
-  PEN:
-    jogress with Data or Virus Stage
-    IV
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV

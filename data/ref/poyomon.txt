@@ -1,13 +1,10 @@
 Poyomon
 Baby I | Free
 
+-- evolves from --
+> Ver.3 Digitama
+  Digitama: no requirements
+
 -- evolves to --
 > Tokomon
-  DMC:
-    no requirements
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: no requirements

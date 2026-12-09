@@ -2,39 +2,48 @@ Metal Mamemon
 Perfect | Data
 power 85
 
+-- evolves from --
+> Betel Gammamon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Garurumon
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
+  Pendulum Digitama: jogress with Data
+  Stage IV
+> Greymon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Igamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Leomon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Whamon
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
+> Yukidarumon
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
+
 -- evolves to --
 > Cres Garurumon
-  DMC:
-    care mistakes 0-1, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
 > Quantumon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
-    jogress with Jogress with Virus
-    Stage
-    V
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win or jogress
+  with Jogress with Virus Stage V
 > War Greymon
-  PEN:
-    jogress with Jogress with Vaccine
-    Stage V
+  Pendulum Digitama: jogress with
+  Jogress with Vaccine Stage V
 > Siriusmon
-  PEN:
-    jogress with Jogress with Vaccine
-    Stage V
+  Pendulum Digitama: jogress with
+  Jogress with Vaccine Stage V
 > Metal Garurumon
-  PEN:
-    jogress with Data Stage V
+  Pendulum Digitama: jogress with Data
+  Stage V
 > Arcturusmon
-  PEN:
-    jogress with Jogress with Virus
-    Stage
-    V
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: jogress with
+  Jogress with Virus Stage V

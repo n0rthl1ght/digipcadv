@@ -2,15 +2,12 @@ Etemon
 Perfect | Virus
 power 100
 
+-- evolves from --
+> Scumon
+  Ver.1-5 Digitama: training 0-39,
+  battles 15+, 80%+ win
+
 -- evolves to --
 > Bancho Leomon
-  DMC:
-    care mistakes 0-1, battles 15+,
-    win
-    ratio roll, 80%+ win
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win

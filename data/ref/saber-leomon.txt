@@ -2,16 +2,27 @@ Saber Leomon
 Ultimate | Data
 power 170
 
+-- evolves from --
+> Jyagamon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Lamortmon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Okuwamon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Piccolomon
+  Pendulum Digitama: jogress with Data
+  Stage V
+> Triceramon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Tlalocmon
-  PEN:
-    jogress with Metal Etemon from the
-    Nature Spirits Pendulum Color
-    jogress with El Doradimon from the
-    Nature Spirits Pendulum Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Metal Etemon from the Nature Spirits
+  Pendulum Color or jogress with El
+  Doradimon from the Nature Spirits
+  Pendulum Color

@@ -2,11 +2,16 @@ Callismon
 Ultimate | Virus
 power 170
 
+-- evolves from --
+> Fantomon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+> Soloogarmon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+> Vamdemon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

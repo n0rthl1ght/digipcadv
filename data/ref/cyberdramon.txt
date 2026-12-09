@@ -2,22 +2,24 @@ Cyberdramon
 Perfect | Vaccine
 power 92
 
+-- evolves from --
+> Greymon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
+> Revolmon
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage IV
+> Thunderballmon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+
 -- evolves to --
 > Ragnamon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Hi Andromon
-  PEN:
-    jogress with Vaccine or Data Stage
-    V
+  Pendulum Digitama: jogress with
+  Vaccine or Data Stage V
 > Venom Vamdemon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

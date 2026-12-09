@@ -2,11 +2,9 @@ Aegiochusmon
 Perfect | Vaccine
 power 96 (derived)
 
+-- evolves from --
+> Aegiomon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

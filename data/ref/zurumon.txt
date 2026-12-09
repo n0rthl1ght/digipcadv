@@ -1,13 +1,10 @@
 Zurumon
 Baby I | Free
 
+-- evolves from --
+> Ver.5 Digitama
+  Digitama: no requirements
+
 -- evolves to --
 > Pagumon
-  DMC:
-    no requirements
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: no requirements

@@ -2,11 +2,9 @@ Great Gryzmon
 Perfect | Vaccine
 power 96 (derived)
 
+-- evolves from --
+> Gryzmon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

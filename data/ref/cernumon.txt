@@ -2,11 +2,25 @@ Cernumon
 Super Ultimate | Data
 power 205
 
+-- evolves from --
+> Griffomon
+  Pendulum Digitama: jogress with
+  Pinochimon from the Wind Guardians
+  Pendulum Color or jogress with
+  Hydramon from the Wind Guardians
+  Pendulum Color
+> Hydramon
+  Pendulum Digitama: jogress with
+  Griffomon from the Wind Guardians
+  Pendulum Color or jogress with
+  Pinochimon from the Wind Guardians
+  Pendulum Color
+> Pinochimon
+  Pendulum Digitama: jogress with
+  Griffomon from the Wind Guardians
+  Pendulum Color or jogress with
+  Hydramon from the Wind Guardians
+  Pendulum Color
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

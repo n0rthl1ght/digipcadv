@@ -2,13 +2,9 @@ Aegiomon
 Adult | Vaccine
 power 48 (derived)
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Aegiochusmon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  CWaC/ASeC Digitama: no requirements

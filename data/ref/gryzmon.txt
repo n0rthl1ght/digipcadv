@@ -2,16 +2,12 @@ Gryzmon
 Adult | Vaccine
 power 48 (derived)
 
+-- evolves from --
+> Bearmon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 > Nanomon
-  CUR:
-    no requirements
+  CWaC/ASeC Digitama: no requirements
 > Great Gryzmon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  CWaC/ASeC Digitama: no requirements

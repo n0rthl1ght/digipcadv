@@ -1,16 +1,13 @@
 Botamon
 Baby I | Free
 
+-- evolves from --
+> Digi-Egg
+  Digi-Egg: no requirements
+> Ver.1 Digitama
+  Digitama: no requirements
+
 -- evolves to --
 > Koromon
-  DEV:
-    no requirements
-  DMC:
-    no requirements
-
--- line --
-agumon-original
-
--- sources --
-digiad-line, dmc-v1, digiflip,
-humulos-dmc
+  Digi-Egg: no requirements
+  Ver.1-5 Digitama: no requirements

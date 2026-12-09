@@ -2,42 +2,32 @@ Plotmon
 Child | Vaccine
 power 10
 
+-- evolves from --
+> Nyaromon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0
+
 -- evolves to --
 > Tailmon
-  PEN:
-    condition hearts 1+, effort hearts
-    4
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4
 > Angemon
-  PEN:
-    condition hearts 1+, effort hearts
-    2-3
-    condition hearts 1+, effort hearts
-    1
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 2-3 or condition
+  hearts 1+, effort hearts 1
 > Garurumon
-  PEN:
-    condition hearts 1+, effort hearts
-    0
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0
 > Igamon
-  PEN:
-    condition hearts 0, effort hearts
-    0
-    condition hearts 0, effort hearts
-    1-2
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0 or condition
+  hearts 0, effort hearts 1-2
 > Greymon
-  PEN:
-    condition hearts 0, effort hearts
-    3-4
+  Pendulum Digitama: condition hearts
+  0, effort hearts 3-4
 > Wezen Gammamon
-  PEN:
-    condition hearts 1+, effort hearts
-    1
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 1
 > Gulus Gammamon
-  PEN:
-    condition hearts 0, effort hearts
-    1-2
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 1-2

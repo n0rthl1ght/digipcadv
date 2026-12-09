@@ -44,13 +44,15 @@ def wrap(text: str, width: int = WIDTH, indent: str = "") -> list[str]:
     return lines or [indent.rstrip()]
 
 
-def condition_lines(slot: dict) -> list[str]:
-    """Turn one product's requirement set into readable lines."""
+def condition_text(slot: dict) -> str:
+    """Turn one product's requirement set into one readable sentence."""
     parsed = slot.get("requirementsParsed") or {}
-    lines: list[str] = []
 
     def describe(allf: dict) -> list[str]:
         parts = []
+        # "winRatioChance" only says the card rolls a win ratio; when the minimum is
+        # also parsed, "80%+ win" says the same thing and reads better alone.
+        has_win_min = "winRatioMinPercent" in (allf or {})
         for field, value in (allf or {}).items():
             if isinstance(value, list) and len(value) == 2:
                 low, high = value
@@ -66,7 +68,8 @@ def condition_lines(slot: dict) -> list[str]:
                 }.get(field, field)
                 parts.append(f"{label} {span}")
             elif field == "winRatioChance":
-                parts.append("win ratio roll")
+                if not has_win_min:
+                    parts.append("win ratio roll")
             elif field == "winRatioMinPercent":
                 parts.append(f"{value}%+ win")
             elif field in ("slotUnlocked", "slotNotUnlocked"):
@@ -83,15 +86,53 @@ def condition_lines(slot: dict) -> list[str]:
                 continue
         return parts
 
+    # Alternatives are joined, not stacked: "anyOf" means either set works, and two
+    # bare lines under one egg read as if both were required at once.
+    alternatives: list[str] = []
     for cand in [parsed] + (parsed.get("anyOf") or []):
+        pieces: list[str] = []
         if cand.get("jogress"):
-            lines += wrap("jogress with " + str(cand["jogress"]))
-        allf = cand.get("all") or {}
-        parts = describe(allf)
+            pieces.append("jogress with " + str(cand["jogress"]))
+        parts = describe(cand.get("all") or {})
         if parts:
-            lines += wrap(", ".join(parts))
+            pieces.append(", ".join(parts))
         if cand.get("unparsed"):
-            lines += wrap(" ".join(str(u) for u in cand["unparsed"]))
+            pieces.append(" ".join(str(u) for u in cand["unparsed"]))
+        if pieces:
+            alternatives.append(" or ".join(pieces))
+    if len(alternatives) > 1:
+        return " or ".join(alternatives)
+    return alternatives[0] if alternatives else ""
+
+
+def egg_label(product: str) -> str:
+    """Which Digitama the requirement set belongs to, in plain words.
+
+    The owner asked for no line and no source on the card: what matters is that the
+    same species may need different things depending on the egg it was raised from.
+    """
+    if product == "dmc":
+        return "Ver.1-5 Digitama"
+    if product == "penc":
+        return "Pendulum Digitama"
+    if product == "digiad-line":
+        return "Digi-Egg"
+    if product.startswith("curated"):
+        return "CWaC/ASeC Digitama"
+    if product.endswith(":digitama"):
+        return "Digitama"
+    return "any Digitama"
+
+
+def edge_lines(target: str, by_product: dict) -> list[str]:
+    lines = [f"> {target}"[:WIDTH]]
+    printed = False
+    for product, slot in by_product.items():
+        body = condition_text(slot) or "no requirements"
+        printed = True
+        lines += wrap(f"{egg_label(product)}: {body}", indent="  ")
+    if not printed:
+        lines.append("  no requirements")
     return lines
 
 
@@ -101,12 +142,22 @@ def main() -> int:
     for stale in OUT.glob("*.txt"):
         stale.unlink()
 
+    species = db["species"]
+    name_of = {rec["name"]: rec for rec in species}
+
+    # Reverse index: who evolves into this species, with that edge's own requirements.
+    comes_from: dict[str, list[tuple[str, dict]]] = {rec["name"]: [] for rec in species}
+    for rec in species:
+        for edge in rec.get("evolutions", []):
+            target = edge.get("to")
+            if target in comes_from:
+                comes_from[target].append((rec["name"], edge.get("byProduct") or {}))
+
     written = 0
-    for rec in db["species"]:
+    for rec in species:
         lines: list[str] = []
         lines.append(rec["name"][:WIDTH])
-        meta = f"{rec.get('stageName') or '?'} | {rec.get('attribute') or '?'}"
-        lines += wrap(meta)
+        lines += wrap(f"{rec.get('stageName') or '?'} | {rec.get('attribute') or '?'}")
         power = None
         for entry in rec["records"].get("roster") or []:
             if entry.get("power") is not None:
@@ -117,37 +168,24 @@ def main() -> int:
             lines.append(f"power {power}")
         elif derived is not None:
             lines.append(f"power {derived} (derived)")
+
+        sources = comes_from.get(rec["name"], [])
+        lines.append("")
+        lines.append("-- evolves from --")
+        if not sources:
+            lines.append("(none recorded)")
+        else:
+            for from_name, by_product in sorted(sources):
+                lines += edge_lines(from_name, by_product)
+
         lines.append("")
         lines.append("-- evolves to --")
         if not rec["evolutions"]:
             lines.append("(none recorded)")
-
         for edge in rec["evolutions"][:12]:
-            lines.append(f"> {edge['to']}"[:WIDTH])
-            for product, slot in edge["byProduct"].items():
-                tag = {
-                    "dmc": "DMC",
-                    "penc": "PEN",
-                    "digiad-line": "DEV",
-                }.get(product, product[:3].upper())
-                body = condition_lines(slot)
-                if not body:
-                    body = ["no requirements"]
-                # One product per line header, its conditions below it: mixing the
-                # tag into the wrapped text produced lines that broke mid-phrase.
-                lines.append(f"  {tag}:")
-                for item in body:
-                    lines += wrap(item, indent="    ")
+            lines += edge_lines(edge["to"], edge.get("byProduct") or {})
         if len(rec["evolutions"]) > 12:
             lines.append(f"... {len(rec['evolutions']) - 12} more")
-        lines.append("")
-        lines.append("-- line --")
-        lines += wrap(rec.get("line") or "roster")
-        sources = [s for s in rec["sources"] if "roster" not in s]
-        if sources:
-            lines.append("")
-            lines.append("-- sources --")
-            lines += wrap(", ".join(sources))
 
         target = OUT / f"{slug(rec['name'])}.txt"
         target.write_text("\n".join(lines) + "\n", encoding="utf-8")

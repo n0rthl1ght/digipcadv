@@ -2,11 +2,13 @@ Chaosmon
 Super Ultimate | Vaccine
 power 200
 
+-- evolves from --
+> Bancho Leomon
+  Ver.1-5 Digitama: jogress with
+  Darkdramon from Ver.4
+> Darkdramon
+  Ver.1-5 Digitama: jogress with
+  Bancho Leomon from Ver.3
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-dmc

@@ -2,26 +2,20 @@ Mococomon
 Baby II | Free
 power 2
 
+-- evolves from --
+> Fukamon
+  Pendulum Digitama: no requirements
+
 -- evolves to --
 > Kakamon
-  PEN:
-    condition hearts 1+, effort hearts
-    4
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 4
 > Fujamon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-3
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-3
 > Takinmon
-  PEN:
-    condition hearts 0, effort hearts
-    1+
+  Pendulum Digitama: condition hearts
+  0, effort hearts 1+
 > Kamemon
-  PEN:
-    condition hearts 0, effort hearts
-    0
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0

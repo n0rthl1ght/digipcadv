@@ -2,18 +2,15 @@ Darkdramon
 Ultimate | Virus
 power 170
 
+-- evolves from --
+> Megadramon
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
+
 -- evolves to --
 > Chaosmon
-  DMC:
-    jogress with Bancho Leomon from
-    Ver.3
+  Ver.1-5 Digitama: jogress with
+  Bancho Leomon from Ver.3
 > Chaosdramon
-  DMC:
-    jogress with Mugendramon from
-    Ver.5
-
--- line --
-roster
-
--- sources --
-humulos-dmc
+  Ver.1-5 Digitama: jogress with
+  Mugendramon from Ver.5

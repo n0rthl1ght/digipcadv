@@ -2,11 +2,25 @@ Tlalocmon
 Super Ultimate | Data
 power 205
 
+-- evolves from --
+> El Doradimon
+  Pendulum Digitama: jogress with
+  Saber Leomon from the Nature Spirits
+  Pendulum Color or jogress with Metal
+  Etemon from the Nature Spirits
+  Pendulum Color
+> Metal Etemon
+  Pendulum Digitama: jogress with
+  Saber Leomon from the Nature Spirits
+  Pendulum Color or jogress with El
+  Doradimon from the Nature Spirits
+  Pendulum Color
+> Saber Leomon
+  Pendulum Digitama: jogress with
+  Metal Etemon from the Nature Spirits
+  Pendulum Color or jogress with El
+  Doradimon from the Nature Spirits
+  Pendulum Color
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

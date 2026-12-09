@@ -2,22 +2,23 @@ Erlangmon
 Ultimate | Vaccine
 power 145
 
+-- evolves from --
+> Andiramon (Deva)
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Pandamon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Sanzomon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Shakamon
-  PEN:
-    online battles 20+
-    jogress with Nezhamon from the
-    Saiyu
-    Warriors Pendulum Color
-    jogress with Takutoumon from the
-    Saiyu
-    Warriors Pendulum Color
+  Pendulum Digitama: online battles
+  20+ or jogress with Nezhamon from
+  the Saiyu Warriors Pendulum Color or
+  jogress with Takutoumon from the
+  Saiyu Warriors Pendulum Color
 > Erlangmon: Blast Mode
-  PEN:
-    mode change
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: mode change

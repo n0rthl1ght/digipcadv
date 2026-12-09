@@ -1,13 +1,9 @@
 Digi-Egg
 Digitama | ?
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Botamon
-  DEV:
-    no requirements
-
--- line --
-agumon-original
-
--- sources --
-digiad-line
+  Digi-Egg: no requirements

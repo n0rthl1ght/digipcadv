@@ -2,11 +2,15 @@ Aegisdramon
 Super Ultimate | Vaccine
 power 195
 
+-- evolves from --
+> Metal Seadramon
+  Pendulum Digitama: jogress with
+  Plesiomon from the Deep Savers
+  Pendulum Color
+> Plesiomon
+  Pendulum Digitama: jogress with
+  Metal Seadramon from the Deep Savers
+  Pendulum Color
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-penc

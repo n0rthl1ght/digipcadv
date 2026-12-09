@@ -2,21 +2,27 @@ Tonosama Gekomon
 Perfect | Virus
 power 84
 
+-- evolves from --
+> Gekomon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Kuwagamon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
+> Monochromon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Starmon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+
 -- evolves to --
 > Metal Etemon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > El Doradimon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Gran Kuwagamon
-  PEN:
-    jogress with Data or Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V

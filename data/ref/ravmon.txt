@@ -2,16 +2,20 @@ Ravmon
 Ultimate | Vaccine
 power 155
 
+-- evolves from --
+> Karakurumon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Karatenmon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Yatagaramon (2006)
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 > Enmamon
-  PEN:
-    online battles 20+
+  Pendulum Digitama: online battles
+  20+
 > Ravmon: Burst Mode
-  PEN:
-    mode change
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: mode change

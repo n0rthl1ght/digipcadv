@@ -2,11 +2,9 @@ Takutoumon: Wrath Mode
 Super Ultimate | Vaccine
 power 205 (derived)
 
+-- evolves from --
+> Takutoumon
+  Pendulum Digitama: mode change
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

@@ -1065,6 +1065,9 @@ constexpr std::size_t kSpeciesCount = sizeof(digiadv::kSpeciesCatalog) /
                                       sizeof(digiadv::kSpeciesCatalog[0]);
 constexpr std::size_t kSeenSpeciesBytes = (kSpeciesCount + 7u) / 8u;
 std::uint8_t g_seen_species[kSeenSpeciesBytes] = {};
+// Met in battle but never raised: listed in the catalogue with its evolution data
+// still locked. Separate from the seen bitmap so "raised" keeps its meaning.
+std::uint8_t g_met_species[kSeenSpeciesBytes] = {};
 std::uint32_t g_seen_species_generation = 0;
 
 int species_catalog_index(const char* species) {
@@ -1092,6 +1095,23 @@ bool species_is_discovered(const char* species) {
 bool egg_is_available(std::size_t index) {
   return index < digiadv::egg_count() &&
       (g_test_all_eggs || (g_egg_unlock_mask & (1u << index)) != 0);
+}
+
+bool species_is_met(const char* species) {
+  const int index = species_catalog_index(species);
+  if (index < 0) return false;
+  return (g_met_species[static_cast<std::size_t>(index) / 8u] &
+          (1u << (static_cast<unsigned>(index) % 8u))) != 0;
+}
+
+bool mark_species_met(const char* species) {
+  const int index = species_catalog_index(species);
+  if (index < 0 || digiadv::kSpeciesCatalog[index].stage == 0) return false;
+  const auto byte = static_cast<std::size_t>(index) / 8u;
+  const auto bit = static_cast<std::uint8_t>(1u << (static_cast<unsigned>(index) % 8u));
+  if (g_met_species[byte] & bit) return false;
+  g_met_species[byte] |= bit;
+  return true;
 }
 
 bool mark_species_discovered(const char* species) {
@@ -1130,6 +1150,7 @@ void save_egg_unlocks() {
   g_prefs.putUShort("eggopen", g_egg_unlock_mask);
   g_prefs.putUShort("eggpending", g_egg_notice_mask);
   g_prefs.putBytes("seenspecies", g_seen_species, sizeof(g_seen_species));
+  g_prefs.putBytes("metspecies", g_met_species, sizeof(g_met_species));
   g_prefs.end();
   save_profile_mirror();
 }
@@ -1654,6 +1675,7 @@ void reset_progress() {
   g_egg_unlock_mask = 0x0003u;
   g_egg_notice_mask = 0;
   std::memset(g_seen_species, 0, sizeof(g_seen_species));
+  std::memset(g_met_species, 0, sizeof(g_met_species));
   g_seen_species_generation = 0;
   state.screen = LocalScreen::EggSelect;
   state.cursor = 0;
@@ -1670,7 +1692,8 @@ constexpr unsigned kProfileSlot = 2;                 // 0 pet0, 1 pet1, 2 profil
 constexpr std::size_t kProfileHeaderBytes = 16;
 
 std::size_t serialize_profile(std::uint8_t* out, std::size_t capacity) {
-  const std::size_t need = kProfileHeaderBytes + sizeof(g_seen_species);
+  const std::size_t need = kProfileHeaderBytes + sizeof(g_seen_species) +
+                           sizeof(g_met_species);
   if (out == nullptr || capacity < need) return 0;
   out[0] = static_cast<std::uint8_t>(g_egg_unlock_mask & 0xFF);
   out[1] = static_cast<std::uint8_t>(g_egg_unlock_mask >> 8);
@@ -1689,6 +1712,8 @@ std::size_t serialize_profile(std::uint8_t* out, std::size_t capacity) {
   out[14] = g_life_max_stage;
   out[15] = g_life_attributes;
   std::memcpy(out + kProfileHeaderBytes, g_seen_species, sizeof(g_seen_species));
+  std::memcpy(out + kProfileHeaderBytes + sizeof(g_seen_species), g_met_species,
+              sizeof(g_met_species));
   return need;
 }
 
@@ -1711,12 +1736,15 @@ bool apply_profile(const std::uint8_t* in, std::size_t length) {
   g_life_max_stage = in[14] <= 6 ? in[14] : 0;
   g_life_attributes = in[15];
   std::memcpy(g_seen_species, in + kProfileHeaderBytes, seen_bytes);
+  // Older mirrors stop after the seen bitmap; the met bitmap is simply absent there.
+  if (length >= kProfileHeaderBytes + seen_bytes + sizeof(g_met_species))
+    std::memcpy(g_met_species, in + kProfileHeaderBytes + seen_bytes, sizeof(g_met_species));
   ++g_seen_species_generation;
   return true;
 }
 
 void save_profile_mirror() {
-  std::uint8_t buffer[kProfileHeaderBytes + sizeof(g_seen_species)];
+  std::uint8_t buffer[kProfileHeaderBytes + sizeof(g_seen_species) + sizeof(g_met_species)];
   const std::size_t written = serialize_profile(buffer, sizeof(buffer));
   if (written != 0) mirror_write(kProfileSlot, buffer, written, state.clock_seconds);
 }
@@ -1793,15 +1821,18 @@ void load_pets() {
   g_egg_notice_mask = static_cast<std::uint16_t>(g_prefs.getUShort("eggpending", 0) &
                                                 g_egg_unlock_mask & kAllEggsMask);
   std::memset(g_seen_species, 0, sizeof(g_seen_species));
+  std::memset(g_met_species, 0, sizeof(g_met_species));
   const bool seen_in_nvs = g_prefs.getBytesLength("seenspecies") == sizeof(g_seen_species);
   if (seen_in_nvs)
     g_prefs.getBytes("seenspecies", g_seen_species, sizeof(g_seen_species));
+  if (g_prefs.getBytesLength("metspecies") == sizeof(g_met_species))
+    g_prefs.getBytes("metspecies", g_met_species, sizeof(g_met_species));
   // Eggs, unlock notices, the seen-species bitmap and the settings also live on the
   // card. When NVS lost them (new partition table, full flash) the card copy is the
   // only place that progress still exists, so restore it and write it back.
   bool profile_restored = false;
   if (!seen_in_nvs) {
-    std::uint8_t profile[kProfileHeaderBytes + sizeof(g_seen_species)];
+    std::uint8_t profile[kProfileHeaderBytes + sizeof(g_seen_species) + sizeof(g_met_species)];
     std::uint32_t profile_clock = 0;
     if (mirror_read(kProfileSlot, profile, sizeof(profile), &profile_clock) &&
         apply_profile(profile, sizeof(profile))) {
@@ -1979,9 +2010,60 @@ std::size_t g_shop_origin_item = 0;                    // Bag selection to resto
 std::uint8_t g_bag_tab = 0;                             // transient inventory category
 std::uint8_t g_shop_quantity = 1;                       // quantity selected for the next purchase
 
+// A species met in battle, never raised: the header of its SD sheet is shown, the
+// evolution sections are cut off and replaced by a lock note.
+bool build_partial_reference(const char* species) {
+  if (species == nullptr) return false;
+  char slug[64];
+  if (!digiadv_sd::slug_for(species, slug, sizeof(slug))) return false;
+  char path[96];
+  snprintf(path, sizeof(path), "/DigiADV/ref/%s.txt", slug);
+  File file = SD.open(path, FILE_READ);
+  if (!file) return false;
+  g_ref_len = static_cast<int>(file.read(reinterpret_cast<std::uint8_t*>(g_ref), kRefBuffer - 1));
+  file.close();
+  if (g_ref_len <= 0) return false;
+  g_ref[g_ref_len] = '\0';
+  // Everything from the first "--" rule onwards is evolution data.
+  for (int i = 1; i + 2 < g_ref_len; ++i) {
+    if (g_ref[i - 1] == '\n' && g_ref[i] == '-' && g_ref[i + 1] == '-') {
+      g_ref_len = i;
+      g_ref[g_ref_len] = '\0';
+      break;
+    }
+  }
+  const char* lock =
+      "\n-- evolution data --\n"
+      "LOCKED\n"
+      "Met in battle, never raised.\n"
+      "Raise this Digimon, or\n"
+      "evolve into it, to open its\n"
+      "evolution data.\n";
+  const int n = static_cast<int>(std::strlen(lock));
+  if (g_ref_len + n < kRefBuffer) {
+    std::memcpy(g_ref + g_ref_len, lock, static_cast<std::size_t>(n));
+    g_ref_len += n;
+  }
+  g_ref[g_ref_len] = '\0';
+  g_ref_lines = 0;
+  g_ref_offsets[g_ref_lines++] = 0;
+  for (int i = 0; i < g_ref_len && g_ref_lines < kRefMaxLines; ++i) {
+    if (g_ref[i] == '\n') {
+      g_ref[i] = '\0';
+      g_ref_offsets[g_ref_lines++] = i + 1;
+    }
+  }
+  std::snprintf(g_ref_title, sizeof(g_ref_title), "%s", species);
+  g_ref_scroll = 0;
+  return true;
+}
+
 bool open_reference(const char* species) {
   if (!species) return false;
-  if (!species_is_discovered(species)) return build_locked_reference();
+  if (!species_is_discovered(species)) {
+    if (!species_is_met(species) || !sprite.sd_available) return build_locked_reference();
+    return build_partial_reference(species);
+  }
   if (!sprite.sd_available) return build_reference_fallback(species);
   char slug[64];
   if (!digiadv_sd::slug_for(species, slug, sizeof(slug))) return false;
@@ -5153,9 +5235,12 @@ void catalog() {
     const int y = 22 + static_cast<int>(row) * 15;
     const bool selected = index == state.catalog_cursor;
     if (selected) frame(4, y - 2, 232, 14, GREEN);
-    const char* row_name = species_is_discovered(digiadv::kSpeciesCatalog[index].name)
-        ? digiadv::kSpeciesCatalog[index].name : "???";
-    textf(10, y, selected ? YELLOW : PALE, "%s", row_name);
+    // Met in battle but never raised: listed by name, dimmed, and its evolution
+    // data stays locked until the player raises it.
+    const bool owned = species_is_discovered(digiadv::kSpeciesCatalog[index].name);
+    const bool met = owned || species_is_met(digiadv::kSpeciesCatalog[index].name);
+    const char* row_name = met ? digiadv::kSpeciesCatalog[index].name : "???";
+    textf(10, y, selected ? YELLOW : (owned ? PALE : DIM), "%s", row_name);
     char stage[8];
     if (std::strcmp(row_name, "???") == 0) snprintf(stage, sizeof(stage), "?");
     else snprintf(stage, sizeof(stage), "%u",
@@ -6066,9 +6151,12 @@ void registry() {
     const int y = 22 + static_cast<int>(row) * 15;
     const bool selected = index == state.catalog_cursor;
     if (selected) frame(4, y - 2, 232, 14, GREEN);
-    const char* row_name = species_is_discovered(digiadv::kSpeciesCatalog[index].name)
-        ? digiadv::kSpeciesCatalog[index].name : "???";
-    textf(10, y, selected ? YELLOW : PALE, "%s", row_name);
+    // Met in battle but never raised: listed by name, dimmed, and its evolution
+    // data stays locked until the player raises it.
+    const bool owned = species_is_discovered(digiadv::kSpeciesCatalog[index].name);
+    const bool met = owned || species_is_met(digiadv::kSpeciesCatalog[index].name);
+    const char* row_name = met ? digiadv::kSpeciesCatalog[index].name : "???";
+    textf(10, y, selected ? YELLOW : (owned ? PALE : DIM), "%s", row_name);
     char stage[8];
     if (std::strcmp(row_name, "???") == 0) snprintf(stage, sizeof(stage), "?");
     else snprintf(stage, sizeof(stage), "%u",
@@ -8113,6 +8201,14 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
                     M5.Led.isEnabled() ? 1 : 0);
         }
         g_last_energy = state.energy;
+        // Anyone met in the arena joins the catalogue; its evolution data stays
+        // locked until the player raises it (or evolves into it).
+        if (state.battle_active && state.battle_enemy_name[0] != '\0' &&
+            mark_species_met(state.battle_enemy_name))
+          save_egg_unlocks();
+        if (link_ui.phase == 2 && link_ui.session.peer_known &&
+            mark_species_met(digiadv::kBattleForms[link_ui.session.peer.form_index].name))
+          save_egg_unlocks();
         // Out of stamina: the fight or the run that spent it finishes first, then the
         // pet is taken home (where it is already asleep). Nothing is cut mid-session.
         if (state.energy == 0 && !g_evo.active) {

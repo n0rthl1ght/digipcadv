@@ -2,26 +2,21 @@ Jellymon
 Child | Data
 power 25
 
+-- evolves from --
+> Pukamon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-3
+
 -- evolves to --
 > Tesla Jellymon
-  PEN:
-    condition hearts 1+, effort hearts
-    2+
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 2+
 > Ebidramon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-1
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-1
 > Seadramon
-  PEN:
-    condition hearts 0, effort hearts
-    1+
+  Pendulum Digitama: condition hearts
+  0, effort hearts 1+
 > Rukamon
-  PEN:
-    condition hearts 0, effort hearts
-    0
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0

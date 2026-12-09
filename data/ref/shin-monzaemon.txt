@@ -2,11 +2,10 @@ Shin Monzaemon
 Ultimate | Vaccine
 power 170
 
+-- evolves from --
+> Monzaemon
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-dmc-v1, humulos-dmc

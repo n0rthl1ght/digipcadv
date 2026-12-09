@@ -2,15 +2,19 @@ Metal Seadramon
 Ultimate | Data
 power 165
 
+-- evolves from --
+> Marin Devimon
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
+> Mega Seadramon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Thetismon
+  Pendulum Digitama: jogress with Data
+  Stage V
+
 -- evolves to --
 > Aegisdramon
-  PEN:
-    jogress with Plesiomon from the
-    Deep
-    Savers Pendulum Color
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Plesiomon from the Deep Savers
+  Pendulum Color

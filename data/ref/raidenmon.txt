@@ -2,11 +2,10 @@ Raidenmon
 Ultimate | Virus
 power 150
 
+-- evolves from --
+> Nanomon
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-dmc

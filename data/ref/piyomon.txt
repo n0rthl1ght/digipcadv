@@ -2,49 +2,45 @@ Piyomon
 Child | Vaccine
 power 30
 
+-- evolves from --
+> Pyocomon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 2-3 or condition
+  hearts 1+, effort hearts 4
+> Tanemon
+  Ver.1-5 Digitama: care mistakes 0-3
+
 -- evolves to --
 > Monochromon
-  DMC:
-    care mistakes 0-3, training 32+
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 32+
 > Cockatrimon
-  DMC:
-    care mistakes 4+, training 5-23,
-    overfeed 2+, sleep disturbance 0-2
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 5-23, overfeed 2+, sleep
+  disturbance 0-2
 > Leomon
-  DMC:
-    care mistakes 0-3, training 0-31
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 0-31
 > Kuwagamon
-  DMC:
-    care mistakes 4+, training 24+,
-    overfeed 2+, sleep disturbance 0-4
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 24+, overfeed 2+, sleep
+  disturbance 0-4
 > Nanimon
-  DMC:
-    care mistakes 4+, training 0-4
-    care mistakes 4+, overfeed 0-1
-    care mistakes 4+, sleep
-    disturbance 5+
-    care mistakes 4+, training 5-23,
-    sleep
-    disturbance 3-4
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 0-4 or care mistakes 4+,
+  overfeed 0-1 or care mistakes 4+,
+  sleep disturbance 5+ or care
+  mistakes 4+, training 5-23, sleep
+  disturbance 3-4
 > Birdramon
-  PEN:
-    condition hearts 1+, effort hearts
-    3+
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 3+
 > Kiwimon
-  PEN:
-    condition hearts 1+, effort hearts
-    0-2
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-2
 > Woodmon
-  PEN:
-    condition hearts 0, effort hearts
-    3+
+  Pendulum Digitama: condition hearts
+  0, effort hearts 3+
 > Red Vegimon
-  PEN:
-    condition hearts 0, effort hearts
-    0-2
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-2

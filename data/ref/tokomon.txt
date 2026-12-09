@@ -1,16 +1,12 @@
 Tokomon
 Baby II | Free
 
+-- evolves from --
+> Poyomon
+  Ver.1-5 Digitama: no requirements
+
 -- evolves to --
 > Patamon
-  DMC:
-    care mistakes 0-3
+  Ver.1-5 Digitama: care mistakes 0-3
 > Kunemon
-  DMC:
-    care mistakes 4+
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: care mistakes 4+

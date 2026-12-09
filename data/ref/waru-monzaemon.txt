@@ -2,21 +2,27 @@ Waru Monzaemon
 Perfect | Virus
 power 88
 
+-- evolves from --
+> Clockmon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Guardromon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
+> Mechanorimon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Thunderballmon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+
 -- evolves to --
 > Venom Vamdemon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Metal Garurumon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Zeke Greymon
-  PEN:
-    jogress with Data or Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V

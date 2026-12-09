@@ -2,11 +2,19 @@ Venom Vamdemon
 Ultimate | Virus
 power 150
 
+-- evolves from --
+> Big Mamemon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Cyberdramon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Knightmon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Waru Monzaemon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

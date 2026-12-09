@@ -2,14 +2,13 @@ Mojyamon
 Adult | Vaccine
 power 45
 
+-- evolves from --
+> Palmon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 24+, overfeed 4+, sleep
+  disturbance 0-2
+
 -- evolves to --
 > Piccolomon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win

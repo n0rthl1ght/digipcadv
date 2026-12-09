@@ -2,11 +2,16 @@ Gran Kuwagamon
 Ultimate | Free
 power 160
 
+-- evolves from --
+> Okuwamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Piccolomon
+  Pendulum Digitama: jogress with
+  Virus Stage V
+> Tonosama Gekomon
+  Pendulum Digitama: jogress with Data
+  or Virus Stage V
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

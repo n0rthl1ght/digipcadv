@@ -2,11 +2,9 @@ Marsmon
 Ultimate | Vaccine
 power 160 (derived)
 
+-- evolves from --
+> Flaremon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

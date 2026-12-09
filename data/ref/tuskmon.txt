@@ -2,14 +2,17 @@ Tuskmon
 Adult | Virus
 power 45
 
+-- evolves from --
+> Gazimon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 24+, overfeed 2+, sleep
+  disturbance 0-4
+> Gizamon
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 8-23, overfeed 0-3, sleep
+  disturbance 3+
+
 -- evolves to --
 > Nanomon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win

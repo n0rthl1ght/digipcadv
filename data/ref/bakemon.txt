@@ -2,26 +2,32 @@ Bakemon
 Adult | Virus
 power 45
 
+-- evolves from --
+> Kunemon
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 8-23, overfeed 0-3, sleep
+  disturbance 3+
+> Loogamon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-3
+> Patamon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 24+, overfeed 2+, sleep
+  disturbance 0-4
+> Pico Devimon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 0-2
+
 -- evolves to --
 > Giromon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
 > Fantomon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Lady Devimon
-  PEN:
-    jogress with Data or Virus Stage
-    IV
+  Pendulum Digitama: jogress with Data
+  or Virus Stage IV
 > Pumpmon
-  PEN:
-    jogress with Vaccine Stage IV
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV

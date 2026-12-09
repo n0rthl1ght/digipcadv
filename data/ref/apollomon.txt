@@ -1,11 +1,9 @@
 Apollomon
 Ultimate | Vaccine
 
+-- evolves from --
+> Flaremon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-penc

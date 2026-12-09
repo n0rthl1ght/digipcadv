@@ -2,11 +2,15 @@ Voltobautamon
 Super Ultimate | Virus
 power 205
 
+-- evolves from --
+> Piemon
+  Pendulum Digitama: jogress with
+  Vamdemon from the Nightmare Soldiers
+  Pendulum Color
+> Vamdemon
+  Pendulum Digitama: jogress with
+  Piemon from the Nightmare Soldiers
+  Pendulum Color
+
 -- evolves to --
 (none recorded)
-
--- line --
-roster
-
--- sources --
-humulos-penc

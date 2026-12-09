@@ -2,24 +2,30 @@ Anomalocarimon
 Perfect | Data
 power 105
 
+-- evolves from --
+> Coelamon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Ebidramon
+  Pendulum Digitama: jogress with Data
+  Stage IV
+> Gesomon
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Ikkakumon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+
 -- evolves to --
 > Jumbo Gamemon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Vikemon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Plesiomon
-  PEN:
-    jogress with Data Stage V
+  Pendulum Digitama: jogress with Data
+  Stage V
 > Cthyllamon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

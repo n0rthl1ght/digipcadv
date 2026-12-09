@@ -1,13 +1,9 @@
 Ver.1 Digitama
 Digitama | Free
 
+-- evolves from --
+(none recorded)
+
 -- evolves to --
 > Botamon
-  HUM:
-    no requirements
-
--- line --
-humulos-c1
-
--- sources --
-humulos:c1:digitama
+  Digitama: no requirements

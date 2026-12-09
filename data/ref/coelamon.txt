@@ -2,28 +2,34 @@ Coelamon
 Adult | Data
 power 50
 
+-- evolves from --
+> Ganimon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 2-3
+> Gomamon
+  Pendulum Digitama: condition hearts
+  0, effort hearts 1-2
+> Palmon
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 0-7 or care mistakes 0-3,
+  training 24-31 or care mistakes 0-3,
+  training 8-23, overfeed 4+ or care
+  mistakes 0-3, training 8-23, sleep
+  disturbance 0-2
+
 -- evolves to --
 > Megadramon
-  DMC:
-    battles 15+, win ratio roll, 80%+
-    win
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
 > Anomalocarimon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Whamon
-  PEN:
-    jogress with Vaccine Stage IV
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
 > Mega Seadramon
-  PEN:
-    jogress with Data Stage IV
+  Pendulum Digitama: jogress with Data
+  Stage IV
 > Dagomon
-  PEN:
-    jogress with Virus Stage IV
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage IV

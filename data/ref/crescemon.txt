@@ -1,16 +1,12 @@
 Crescemon
 Perfect | Data
 
+-- evolves from --
+> Lekismon
+  CWaC/ASeC Digitama: no requirements
+
 -- evolves to --
 > Dianamon
-  CUR:
-    no requirements
+  CWaC/ASeC Digitama: no requirements
 > Skull Mammon
-  CUR:
-    no requirements
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-penc
+  CWaC/ASeC Digitama: no requirements

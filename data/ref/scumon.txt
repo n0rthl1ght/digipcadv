@@ -2,20 +2,24 @@ Scumon
 Adult | Virus
 power 40
 
+-- evolves from --
+> Kunemon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 0-23 or care mistakes 4+,
+  overfeed 0-3 or care mistakes 4+,
+  sleep disturbance 3+
+> Patamon
+  Ver.1-5 Digitama: care mistakes 4+,
+  training 0-4 or care mistakes 4+,
+  overfeed 0-1 or care mistakes 4+,
+  sleep disturbance 5+ or care
+  mistakes 4+, training 5-23, sleep
+  disturbance 3-4
+
 -- evolves to --
 > Etemon
-  DMC:
-    training 0-39, battles 15+, win
-    ratio
-    roll, 80%+ win
+  Ver.1-5 Digitama: training 0-39,
+  battles 15+, 80%+ win
 > Chimairamon
-  DMC:
-    training 40+, battles 15+, win
-    ratio
-    roll, 80%+ win
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc
+  Ver.1-5 Digitama: training 40+,
+  battles 15+, 80%+ win

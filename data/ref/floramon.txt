@@ -2,29 +2,25 @@ Floramon
 Child | Data
 power 10
 
+-- evolves from --
+> Pyocomon
+  Pendulum Digitama: condition hearts
+  1+, effort hearts 0-1
+
 -- evolves to --
 > Kiwimon
-  PEN:
-    care mistakes 0-2, effort hearts
-    2-3
-    care mistakes 0-2, effort hearts 4
+  Pendulum Digitama: care mistakes
+  0-2, effort hearts 2-3 or care
+  mistakes 0-2, effort hearts 4
 > Birdramon
-  PEN:
-    care mistakes 0-2, effort hearts
-    0-1
+  Pendulum Digitama: care mistakes
+  0-2, effort hearts 0-1
 > V-dramon
-  PEN:
-    care mistakes 3+, effort hearts 3+
+  Pendulum Digitama: care mistakes 3+,
+  effort hearts 3+
 > Red Vegimon
-  PEN:
-    care mistakes 3+, effort hearts
-    0-2
+  Pendulum Digitama: care mistakes 3+,
+  effort hearts 0-2
 > Galemon
-  PEN:
-    care mistakes 0-2, effort hearts 4
-
--- line --
-roster
-
--- sources --
-humulos-penc
+  Pendulum Digitama: care mistakes
+  0-2, effort hearts 4

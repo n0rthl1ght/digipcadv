@@ -2,19 +2,24 @@ Chimairamon
 Perfect | Data
 power 100
 
+-- evolves from --
+> Ogremon
+  Ver.1-5 Digitama: training 32+,
+  battles 15+, 80%+ win
+> Scumon
+  Ver.1-5 Digitama: training 40+,
+  battles 15+, 80%+ win
+> Shellmon
+  Ver.1-5 Digitama: training 32+,
+  battles 15+, 80%+ win
+> Unimon
+  Ver.1-5 Digitama: training 32+,
+  battles 15+, 80%+ win
+
 -- evolves to --
 > Bancho Leomon
-  DMC:
-    care mistakes 0-1, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
 > Millenniumon
-  DMC:
-    jogress with Mugendramon from
-    Ver.5
-
--- line --
-roster
-
--- sources --
-humulos-dmc
+  Ver.1-5 Digitama: jogress with
+  Mugendramon from Ver.5

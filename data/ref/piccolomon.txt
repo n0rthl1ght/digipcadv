@@ -2,29 +2,47 @@ Piccolomon
 Perfect | Data
 power 85
 
+-- evolves from --
+> Cockatrimon
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
+> Kabuterimon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Kuwagamon
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
+  Pendulum Digitama: jogress with
+  Vaccine Stage IV
+> Mojyamon
+  Ver.1-5 Digitama: battles 15+, 80%+
+  win
+> Monochromon
+  Pendulum Digitama: jogress with Data
+  Stage IV
+> Starmon
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
+> Tailmon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+> Tortamon
+  Pendulum Digitama: jogress with
+  Virus Stage IV
+
 -- evolves to --
 > Bloom Lordmon
-  DMC:
-    care mistakes 0-1, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Ver.1-5 Digitama: care mistakes 0-1,
+  battles 15+, 80%+ win
 > El Doradimon
-  PEN:
-    condition hearts 1+, battles 15+,
-    win
-    ratio roll, 80%+ win
+  Pendulum Digitama: condition hearts
+  1+, battles 15+, 80%+ win
 > Holydramon
-  PEN:
-    jogress with Vaccine Stage V
+  Pendulum Digitama: jogress with
+  Vaccine Stage V
 > Saber Leomon
-  PEN:
-    jogress with Data Stage V
+  Pendulum Digitama: jogress with Data
+  Stage V
 > Gran Kuwagamon
-  PEN:
-    jogress with Virus Stage V
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Pendulum Digitama: jogress with
+  Virus Stage V

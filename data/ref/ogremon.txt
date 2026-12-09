@@ -2,20 +2,18 @@ Ogremon
 Adult | Virus
 power 50
 
+-- evolves from --
+> Kunemon
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 32+
+> Patamon
+  Ver.1-5 Digitama: care mistakes 0-3,
+  training 0-31
+
 -- evolves to --
 > Andromon
-  DMC:
-    training 0-31, battles 15+, win
-    ratio
-    roll, 80%+ win
+  Ver.1-5 Digitama: training 0-31,
+  battles 15+, 80%+ win
 > Chimairamon
-  DMC:
-    training 32+, battles 15+, win
-    ratio
-    roll, 80%+ win
-
--- line --
-roster
-
--- sources --
-digiflip, humulos-dmc, humulos-penc
+  Ver.1-5 Digitama: training 32+,
+  battles 15+, 80%+ win
