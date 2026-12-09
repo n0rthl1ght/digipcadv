@@ -2094,17 +2094,19 @@ bool open_reference(const char* species) {
     int written = 0;
     int lines = 0;
     bool in_evolution_section = false;
-    bool hide_current_evolution = false;
     for (int li = 0; li < source_lines && lines < kRefMaxLines; ++li) {
       // A final newline is a terminator, not an extra blank page row.
       if (li == source_lines - 1 && source_offsets[li] >= g_ref_len) break;
       const char* src = g_ref + source_offsets[li];
-      if (std::strcmp(src, "-- evolves to --") == 0) {
+      // Both directions are masked the same way: an entry whose species has never
+      // been raised is printed as "> ???" and its requirements stay visible, which
+      // is what the EVOLUTION page already does.
+      const char* masked_line = nullptr;
+      if (std::strcmp(src, "-- evolves from --") == 0 ||
+          std::strcmp(src, "-- evolves to --") == 0) {
         in_evolution_section = true;
-        hide_current_evolution = false;
       } else if (src[0] == '-' && src[1] == '-') {
         in_evolution_section = false;
-        hide_current_evolution = false;
       }
       if (in_evolution_section && src[0] == '>') {
         const char* target = src + 1;
@@ -2113,11 +2115,9 @@ bool open_reference(const char* species) {
         std::snprintf(name, sizeof(name), "%s", target);
         std::size_t n = std::strlen(name);
         while (n > 0 && (name[n - 1] == ' ' || name[n - 1] == '\r')) name[--n] = '\0';
-        hide_current_evolution = !species_is_discovered(name);
+        if (!species_is_discovered(name)) masked_line = "> ???";
       }
-      if (in_evolution_section && hide_current_evolution) {
-        continue;
-      }
+      if (masked_line != nullptr) src = masked_line;
       bool first = true;
       do {
         const int len = static_cast<int>(strlen(src));
@@ -5257,10 +5257,16 @@ void catalog() {
     const bool met = owned || species_is_met(digiadv::kSpeciesCatalog[index].name);
     const char* row_name = met ? digiadv::kSpeciesCatalog[index].name : "???";
     textf(10, y, selected ? YELLOW : (owned ? PALE : DIM), "%s", row_name);
+    // Roman numerals, not the raw index: the column is the evolution stage, and a
+    // bare "3" in the corner read as a counter.
     char stage[8];
-    if (std::strcmp(row_name, "???") == 0) snprintf(stage, sizeof(stage), "?");
-    else snprintf(stage, sizeof(stage), "%u",
-                  static_cast<unsigned>(digiadv::kSpeciesCatalog[index].stage));
+    if (std::strcmp(row_name, "???") == 0) {
+      snprintf(stage, sizeof(stage), "?");
+    } else {
+      static const char* const kRoman[] = {"?", "I", "II", "III", "IV", "V", "VI", "VII"};
+      const unsigned st = digiadv::kSpeciesCatalog[index].stage;
+      snprintf(stage, sizeof(stage), "%s", st < sizeof(kRoman) / sizeof(kRoman[0]) ? kRoman[st] : "?");
+    }
     text_right(230, y, stage, selected ? YELLOW : DIM);
   }
   footer("arrows browse  Enter details  Esc back");
@@ -6173,10 +6179,16 @@ void registry() {
     const bool met = owned || species_is_met(digiadv::kSpeciesCatalog[index].name);
     const char* row_name = met ? digiadv::kSpeciesCatalog[index].name : "???";
     textf(10, y, selected ? YELLOW : (owned ? PALE : DIM), "%s", row_name);
+    // Roman numerals, not the raw index: the column is the evolution stage, and a
+    // bare "3" in the corner read as a counter.
     char stage[8];
-    if (std::strcmp(row_name, "???") == 0) snprintf(stage, sizeof(stage), "?");
-    else snprintf(stage, sizeof(stage), "%u",
-                  static_cast<unsigned>(digiadv::kSpeciesCatalog[index].stage));
+    if (std::strcmp(row_name, "???") == 0) {
+      snprintf(stage, sizeof(stage), "?");
+    } else {
+      static const char* const kRoman[] = {"?", "I", "II", "III", "IV", "V", "VI", "VII"};
+      const unsigned st = digiadv::kSpeciesCatalog[index].stage;
+      snprintf(stage, sizeof(stage), "%s", st < sizeof(kRoman) / sizeof(kRoman[0]) ? kRoman[st] : "?");
+    }
     text_right(230, y, stage, selected ? YELLOW : DIM);
   }
   footer("arrows browse  Enter details  Esc back");
