@@ -2786,10 +2786,17 @@ void status_scroll_by(int step) {
   if (scroll > 24) scroll = 24;
 }
 
-void tick_status_repeat() {
+// The same hold-to-scroll serves every list: the status pages, the species
+// catalogue and the reference sheet. A fresh press is still handled by key(),
+// so the repeat only starts after a short hold and then steps while the key
+// stays down; releasing stops it.
+void tick_list_repeat() {
   static int held_dir = 0;
   static std::uint32_t next_ms = 0;
-  if (state.screen != LocalScreen::StatusPage) {
+  const bool list_screen = state.screen == LocalScreen::StatusPage ||
+                           state.screen == LocalScreen::Catalog ||
+                           state.screen == LocalScreen::Reference;
+  if (!list_screen) {
     held_dir = 0;
     return;
   }
@@ -2811,8 +2818,17 @@ void tick_status_repeat() {
     return;
   }
   if (static_cast<std::int32_t>(now - next_ms) < 0) return;
-  status_scroll_by(want);
-  next_ms = now + 90u;
+  if (state.screen == LocalScreen::StatusPage) {
+    status_scroll_by(want);
+  } else if (state.screen == LocalScreen::Catalog) {
+    digiadv::move_catalog(state, want);
+  } else {
+    const int last = g_ref_lines > kRefRows ? g_ref_lines - kRefRows : 0;
+    g_ref_scroll += want;
+    if (g_ref_scroll < 0) g_ref_scroll = 0;
+    if (g_ref_scroll > last) g_ref_scroll = last;
+  }
+  next_ms = now + 80u;
   draw();
 }
 
@@ -6181,7 +6197,7 @@ void draw() {
     return;
   }
   if (g_console_open) { console_draw(); ui.pushSprite(0, 0); return; }
-  tick_status_repeat();
+  tick_list_repeat();
   if (g_evo.active && g_evo.started) { evo_screen(); ui.pushSprite(0, 0); return; }
   update_egg_unlocks();
   if (g_egg_notice_mask != 0) {
