@@ -2828,7 +2828,7 @@ void tick_list_repeat() {
     if (g_ref_scroll < 0) g_ref_scroll = 0;
     if (g_ref_scroll > last) g_ref_scroll = last;
   }
-  next_ms = now + 80u;
+  next_ms = now + 40u;
   draw();
 }
 
