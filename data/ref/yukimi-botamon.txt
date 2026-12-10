@@ -1,0 +1,11 @@
+Yukimi Botamon
+Baby I | Free
+power 1
+
+-- evolves from --
+> Virus Busters Digitama
+  Digitama: no requirements
+
+-- evolves to --
+> Nyaromon
+  Pendulum Digitama: no requirements

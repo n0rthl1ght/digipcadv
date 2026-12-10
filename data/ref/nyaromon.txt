@@ -3,8 +3,8 @@ Baby II | Free
 power 2
 
 -- evolves from --
-> Virus Busters Digitama
-  Digitama: no requirements
+> Yukimi Botamon
+  Pendulum Digitama: no requirements
 
 -- evolves to --
 > Agumon

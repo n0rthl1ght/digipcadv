@@ -198,6 +198,13 @@
    "frames": 2,
    "bytes": 4096
   },
+  "Yukimi Botamon": {
+   "page": "penc",
+   "key": "yukimibota",
+   "file": "data/sprites/penc/yukimibota.bin",
+   "frames": 2,
+   "bytes": 4096
+  },
   "Yuramon": {
    "page": "dmc",
    "key": "yura",

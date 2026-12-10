@@ -8,6 +8,6 @@ namespace digiadv {
 //
 // Fingerprint of the stat table and link protocol this build was compiled with.
 // Incompatible builds are rejected at the handshake instead of desyncing.
-constexpr std::uint32_t kExpectedBuildFingerprint = 0x1665573Bu;
+constexpr std::uint32_t kExpectedBuildFingerprint = 0x0FE8A5E8u;
 
 }  // namespace digiadv

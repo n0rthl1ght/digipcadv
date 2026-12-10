@@ -781,7 +781,7 @@
    },
    "evolutions": [
     {
-     "to": "Nyaromon",
+     "to": "Yukimi Botamon",
      "byProduct": {
       "humulos:vbuc:digitama": {
        "requirementsText": [],
@@ -792,7 +792,7 @@
        ]
       }
      },
-     "toId": "nyaromon"
+     "toId": "yukimi-botamon"
     }
    ],
    "inScope": true
@@ -1952,6 +1952,94 @@
       }
      },
      "toId": "onibimon"
+    }
+   ],
+   "inScope": true
+  },
+  {
+   "id": "yukimi-botamon",
+   "name": "Yukimi Botamon",
+   "names": [
+    "Yukimibotamon"
+   ],
+   "stage": 1,
+   "attribute": "Free",
+   "stageName": "Baby I",
+   "line": null,
+   "sources": [
+    "humulos-penc:roster",
+    "humulos-penc"
+   ],
+   "spelling": {
+    "humulos-penc:roster": "Yukimibotamon",
+    "humulos-penc": "Yukimibotamon"
+   },
+   "provenance": {
+    "stage": "humulos-penc (card)",
+    "attribute": "humulos-penc:roster"
+   },
+   "device": {
+    "inOriginalLine": false,
+    "originalLineIndex": null,
+    "sprite": null
+   },
+   "records": {
+    "roster": [
+     {
+      "page": "Digimon Pendulum Color",
+      "device": "16",
+      "version": "169",
+      "key": "yukimibota",
+      "number": "0-00",
+      "power": 1
+     }
+    ],
+    "productStages": {
+     "humulos-penc": 1
+    },
+    "humulos-penc": [
+     {
+      "page": "Digimon Pendulum Color",
+      "device": "16",
+      "version": "169",
+      "key": "yukimibota",
+      "stats": {
+       "power": "0",
+       "minWeight": "5",
+       "sleepTime": "0:00",
+       "dp": "0",
+       "hungerLoss": "3 Minutes"
+      },
+      "animations": [
+       "https://humulos.com/digimon/images/dot/penc/frame2/yukimibota.gif",
+       "https://humulos.com/digimon/images/dot/penc/yukimibota.gif"
+      ],
+      "animationsLocal": [],
+      "cardMissing": false
+     }
+    ]
+   },
+   "evolutions": [
+    {
+     "to": "Nyaromon",
+     "byProduct": {
+      "penc": {
+       "requirementsText": [
+        "No requirements"
+       ],
+       "requirementsParsed": {
+        "all": {},
+        "jogress": null,
+        "jogressRule": null,
+        "unparsed": []
+       },
+       "crossCheck": null,
+       "sources": [
+        "humulos-penc"
+       ]
+      }
+     },
+     "toId": "nyaromon"
     }
    ],
    "inScope": true

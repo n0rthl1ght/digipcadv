@@ -3042,6 +3042,14 @@
    "placeholder": false
   },
   {
+   "name": "Yukimi Botamon",
+   "slug": "yukimi-botamon",
+   "file": "/DigiADV/sprites/yukimi-botamon.bin",
+   "bytes": 4096,
+   "frames": 2,
+   "placeholder": false
+  },
+  {
    "name": "Yukinamon",
    "slug": "yukinamon",
    "file": "/DigiADV/sprites/yukinamon.bin",

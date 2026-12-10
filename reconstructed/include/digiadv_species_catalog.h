@@ -393,6 +393,7 @@ constexpr SpeciesDefinition kSpeciesCatalog[] = {
     {"Yatagaramon (2006)", 5, "Vaccine"},
     {"Yihumon", 6, "Vaccine"},
     {"Yukidarumon", 4, "Vaccine"},
+    {"Yukimi Botamon", 1, "Free"},
     {"Yukinamon", 6, "Virus"},
     {"Yuramon", 1, "Free"},
     {"Zanbamon", 6, "Virus"},

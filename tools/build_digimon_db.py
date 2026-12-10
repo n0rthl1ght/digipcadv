@@ -798,19 +798,28 @@ def build() -> dict:
                 "anchor": anchor,
                 "animationsLocal": [str(gif.relative_to(ROOT))],
             }
-        # `species` is keyed by normalised key, so look records up by display name.
-        records_by_name = {rec["name"]: rec for rec in species.values()}
+        # `species` is keyed by normalised key, so resolve each roster spelling
+        # through the alias table before looking the record up. Without that,
+        # "Yukimibotamon" (the roster spelling) never matched "Yukimi Botamon"
+        # (the canonical name) and the Virus Busters egg silently skipped its
+        # Baby I form and hatched straight into Baby II.
+        def member_record(name: str):
+            key = aliases.get(strict_key(name), strict_key(name))
+            return species.get(key)
+
         babies = [
             n for n in members
-            if n in records_by_name and (records_by_name[n]["stage"] or 0) == 1
+            if (rec := member_record(n)) is not None and (rec["stage"] or 0) == 1
         ]
         if not babies:
             babies = [
                 n for n in members
-                if n in records_by_name and (records_by_name[n]["stage"] or 0) == 2
+                if (rec := member_record(n)) is not None and (rec["stage"] or 0) == 2
             ]
         for baby in babies:
-            add_evolution(egg, baby, f"humulos:{anchor}:digitama")
+            # Canonical name, not the device spelling: the edge has to land on a
+            # species record or the integrity gate rejects the whole build.
+            add_evolution(egg, member_record(baby)["name"], f"humulos:{anchor}:digitama")
 
     # Evolution targets on neither roster still exist as Digimon, so they are kept
     # as reference stubs (inScope false) rather than dropped: dropping would break
@@ -1145,10 +1154,15 @@ LINK_BUILD_JSON = ROOT / "data/link-build.json"
 EVOLUTION_HEADER = ROOT / "reconstructed/include/digiadv_evolutions.h"
 EXCLUDED_EVOLUTIONS = ROOT / "data/reports/excluded-evolutions.md"
 
-# Species removed from the game by owner decision (2026-11-18). Dropped from the
-# database, the roster, the catalogue and the sprite set, and every edge touching
-# them goes with them.
-EXCLUDED_SPECIES = {"Yukimi Botamon"}
+# Species removed from the game by owner decision. Dropped from the database, the
+# roster, the catalogue and the sprite set, and every edge touching them goes with
+# them.
+#
+# Yukimi Botamon was excluded on 2026-11-18 and restored on 2026-12-10: the
+# owner pointed out that the Virus Busters Digitama hatches into it before
+# Nyaromon (humulos card: Stage I (Baby I), "Evolves To Nyaromon, no
+# requirements"), so dropping it left that egg with no Baby I form at all.
+EXCLUDED_SPECIES: set[str] = set()
 # Canon base HP is 24 for every Digimon in the reference implementations, and no
 # source publishes a per-species HP. Owner asked for per-form health, so HP is
 # derived as BASE + power/10 and clamped. This is OUR rule, marked as such in the

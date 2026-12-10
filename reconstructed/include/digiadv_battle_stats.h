@@ -388,6 +388,7 @@ constexpr BattleForm kBattleForms[] = {
     {"Yatagaramon (2006)", 5, 0, 84, 32},
     {"Yihumon", 6, 0, 160, 40},
     {"Yukidarumon", 4, 0, 45, 28},
+    {"Yukimi Botamon", 1, 3, 1, 24},
     {"Yukinamon", 6, 1, 150, 39},
     {"Yuramon", 1, 3, 0, 24},
     {"Zanbamon", 6, 1, 140, 38},
