@@ -552,13 +552,14 @@ DeathCause death_cause(const LocalState& state, EggProduct product,
   if (state.hunger_empty_count >= 20) return DeathCause::StarvationCount;
   if (state.injured_ms >= config.injured_ms) return DeathCause::InjuredTooLong;
   const bool mistake_threshold = state.mistakes >= config.neglect_mistakes;
-  if (mistake_threshold && (state.stage == 4 || state.stage == 5)) {
+  const bool has_gate = !form_is_final(state);
+  if (has_gate && mistake_threshold && (state.stage == 4 || state.stage == 5)) {
     const auto& gate = kGates[state.stage];
     const bool timer_expired = state.stage_timer_ms >= gate.seconds * 1000u;
     if (timer_expired && !death_evolution_requirements_met(state, model))
       return DeathCause::Neglect;
   }
-  if (mistake_threshold && state.stage >= 6 &&
+  if (has_gate && mistake_threshold && state.stage >= 6 &&
       state.stage_timer_ms >= 48u * 60u * 60u * 1000u)
     return DeathCause::Neglect;
   return DeathCause::None;
@@ -826,6 +827,23 @@ bool has_recorded_evolution_to_stage(const char* from, std::uint8_t stage) {
 
 }  // namespace
 
+bool form_is_final(const LocalState& state) {
+  if (state.stage == 0) return false;          // the egg runs on its hatch clock
+  if (state.species == nullptr) return false;
+  const std::uint8_t next = static_cast<std::uint8_t>(state.stage + 1);
+  for (std::size_t i = 0; i < evolution_rule_count(); ++i) {
+    const EvolutionRule& rule = kEvolutionRules[i];
+    if (!same_text(rule.from, state.species)) continue;
+    if (species_stage_of(rule.to) != next) continue;
+    // A Jogress needs a partner, not a dwell time, and a blocked edge is no route at
+    // all: neither gives this form a stage gate.
+    if (is_jogress_edge(rule.from, rule.to)) continue;
+    if ((rule.flags & kEvBlocked) != 0) continue;
+    return false;
+  }
+  return true;
+}
+
 bool evolution_rule_is_blocked(const char* from, const char* to) {
   const EvolutionRule* rule = find_rule(from, to);
   return rule == nullptr || (rule->flags & kEvBlocked) != 0 || is_jogress_edge(from, to);
@@ -955,7 +973,10 @@ void tick_evolution(LocalState& state, std::uint32_t dt_ms, WinRatioModel model,
   // original help); comparing against a bare 80 here meant changing the function
   // would silently leave the gate behind.
   const bool fit = !state.sleeping && !state.injured && state.stress < stress_gate_limit();
-  if (fit) state.stage_timer_ms += dt_ms;
+  // A form with nothing to evolve into has no dwell time to measure: the clock would
+  // only feed the neglect death rule, and the owner asked for no timer and no gates
+  // on such a form.
+  if (fit && !form_is_final(state)) state.stage_timer_ms += dt_ms;
   if (terminal_stage) return;
   const EvolutionGate& gate = kGates[state.stage > 5 ? 5 : state.stage];
   if (gate.seconds == 0) return;  // unknown gate: never auto-evolve

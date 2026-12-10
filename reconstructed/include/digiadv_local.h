@@ -431,6 +431,11 @@ struct GateInfo {
   std::uint16_t mistake_cap;   // 65535 = no limit
 };
 GateInfo gate_info(std::uint32_t stage);
+// True when this form has no recorded evolution into the next stage, so it has no
+// timed gate at all: no stage clock, no requirements, and no neglect death built on
+// that clock. A Jogress does not count as an evolution here — it is a device action
+// that needs a partner, not a dwell time.
+bool form_is_final(const LocalState& state);
 // Stress value at which the stage clock stops ("压力<%u" in the original help).
 std::uint32_t stress_gate_limit();
 

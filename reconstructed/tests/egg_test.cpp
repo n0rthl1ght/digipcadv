@@ -188,6 +188,38 @@ extern "C" int run_tests() {
     check(late.stage == 6, 43);   // the clock must not evolve it further
   }
 
+  // --- a final form has no clock and therefore no neglect death ----------
+  // Owner rule (2026-12-10): a form with nothing to evolve into gets no stage timer
+  // and no gates, and the neglect death built on that clock cannot apply to it.
+  {
+    LocalState last_form;
+    set_species(last_form, "Aegiochusmon");      // stage V, no recorded evolution
+    check(form_is_final(last_form), 83);
+    last_form.mistakes = 5;
+    last_form.stage_timer_ms = gate_info(5).seconds * 1000u;
+    check(death_cause(last_form, EggProduct::PendulumColor) == DeathCause::None, 84);
+    const std::uint32_t frozen = last_form.stage_timer_ms;
+    for (std::uint32_t hour = 0; hour < 6; ++hour) {
+      tick_evolution(last_form, 3600u * 1000u, WinRatioModel::None, 0);
+    }
+    // The clock must not move at all, whatever value the save carried in.
+    check(last_form.stage_timer_ms == frozen, 85);
+    check(last_form.stage == 5, 86);
+
+    // A final form whose only route is a Jogress keeps neither: the partner action
+    // is not a timed evolution.
+    LocalState fusion_only;
+    set_species(fusion_only, "War Greymon");     // stage VI, only Omegamon by Jogress
+    check(form_is_final(fusion_only), 89);
+
+    // A form that does have somewhere to go keeps both.
+    LocalState going;
+    set_species(going, "Greymon");
+    check(!form_is_final(going), 87);
+    tick_evolution(going, 3600u * 1000u, WinRatioModel::None, 0);
+    check(going.stage_timer_ms == 3600u * 1000u, 88);
+  }
+
   // --- death rolls the egg, resets the pet and keeps the trait bonus -----
   LocalState life;
   life.stage = 5;

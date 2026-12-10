@@ -2264,9 +2264,11 @@ void help_screen() {
     line("is available.", PALE);
     line("Stage VI+: 5+ mistakes after", PALE);
     line("48h in the current form.", PALE);
-    line("One missed hunger/strength call", PALE);
+    line("A final form has no stage", PALE);
+    line("timer, so neglect cannot", PALE);
+    line("kill it there.", PALE);
+    line("One missed hunger call", PALE);
     line("after 10min = 1 care mistake.", PALE);
-    line("Both calls count separately.", PALE);
   }
   footer("A/D page   Tab/Esc back");
 }
@@ -3033,11 +3035,20 @@ void status() {
       // is built, so it scrolls with the list instead of sticking to the top.
       push_text(PALE, "Evolution");
       push_text(PALE, "");
-      push_text(YELLOW, "STAGE GATE");
-      push_rule();
-      const auto gate = digiadv::gate_info(s.stage);
       char buf[48];
       char duration[12];
+      const auto gate = digiadv::gate_info(s.stage);
+      // A form with nothing to evolve into has no gate to show: printing a dwell
+      // time and counters for it read as requirements the pet could still meet.
+      if (digiadv::form_is_final(s)) {
+        push_text(YELLOW, "STAGE GATE");
+        push_rule();
+        push_text(PALE, "Final form");
+        push_text(DIM, "No further evolution");
+        push_text(DIM, "from this form");
+      } else {
+      push_text(YELLOW, "STAGE GATE");
+      push_rule();
       format_duration_label(duration, sizeof(duration), gate.seconds);
       snprintf(buf, sizeof(buf), "Time %s", duration);
       push_text(PALE, buf);
@@ -3045,7 +3056,8 @@ void status() {
       push_text(PALE, buf);
       snprintf(buf, sizeof(buf), "Proficiency required %u", static_cast<unsigned>(gate.proficiency));
       push_text(PALE, buf);
-      if (s.stage >= digiadv::kMoodGateFromStage) {
+      }
+      if (!digiadv::form_is_final(s) && s.stage >= digiadv::kMoodGateFromStage) {
         snprintf(buf, sizeof(buf), "Mood required %u", static_cast<unsigned>(digiadv::kMoodEvolveMin));
         push_text(PALE, buf);
         snprintf(buf, sizeof(buf), "Mood now %u", static_cast<unsigned>(s.bond));
@@ -3232,6 +3244,10 @@ void status() {
         format_duration_label(done_label, sizeof(done_label), hatch_done);
         format_duration_label(span_label, sizeof(span_label), hatch_total);
         snprintf(ev_lines[2], sizeof(ev_lines[2]), "Hatch %s / %s", done_label, span_label);
+      } else if (digiadv::form_is_final(s)) {
+        // No clock and no gate: the row says so instead of counting to a target that
+        // does not exist.
+        snprintf(ev_lines[2], sizeof(ev_lines[2]), "Final form");
       } else {
         const auto gate = digiadv::gate_info(s.stage);
         format_duration_label(done_label, sizeof(done_label), s.stage_timer_ms / 1000u);
@@ -5401,6 +5417,7 @@ void console_help(const char* arg) {
     console_add("continuous injury: 6h death");
     console_add("IV/V neglect: 5+ after timer, no evo");
     console_add("VI+ neglect: 5+ after 48h/form");
+    console_add("final form: no stage timer, no neglect");
     console_add("sleep: no schedule; death timers pause");
     console_add("condition +1 per mistake, low-HP loss, or untreated injury hour (max 4)");
     console_add("effort hearts = (trainings+battles)/10");
