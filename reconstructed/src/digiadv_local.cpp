@@ -643,6 +643,21 @@ void record_link_result(LocalState& state, bool won) {
   if (counter < 0xFFFF) ++counter;
 }
 
+bool apply_battle_injury(LocalState& state, std::uint8_t canon_chance_pct) {
+  // The config values are the published percentages (25% after a win, 50% after a
+  // loss). Owner requested half those odds, so roll against 200: 25/200 is exactly
+  // 12.5% and 50/200 is exactly 25%.
+  if ((next_random(state) % 200u) >= canon_chance_pct) return false;
+  state.injured = true;
+  state.injured_ms = 0;
+  state.injury_condition_awarded = false;
+  // Injuries accumulate per form and are the death cause the model can track. The
+  // link fight used to set the flag without counting it, so a pet could lose an
+  // online fight, sit injured, and still never reach the injury limit.
+  if (state.injuries < 0xFFFF) ++state.injuries;
+  return true;
+}
+
 std::uint8_t condition_hearts(const LocalState& state) {
   // Condition combines one heart per care mistake with one heart per loss after
   // entering battle below half HP. Both counters are per-form; total is capped at 4.
@@ -2788,16 +2803,9 @@ void battle_action(LocalState& state, BattleCommand command) {
   }
   const std::uint8_t injury_pct =
       battle.player_won ? config.injury_chance_win : config.injury_chance_loss;
-  // The config values are the published percentages (25% after a win, 50%
-  // after a loss). Owner requested half those odds, so roll against 200: 25/200
-  // is exactly 12.5% and 50/200 is exactly 25%.
-  if ((next_random(state) % 200u) < injury_pct) {
-    state.injured = true;
-    state.injured_ms = 0;
-    state.injury_condition_awarded = false;
-    // Injuries accumulate per form and are the death cause the model can track.
-    if (state.injuries < 0xFFFF) ++state.injuries;
-  }
+  // Odds and consequences live in apply_battle_injury so the local fight, the model
+  // battle and the link fight cannot drift apart.
+  apply_battle_injury(state, injury_pct);
 
   state.battle_active = false;
   state.battle_result_pending = true;

@@ -380,11 +380,9 @@ BattleOutcome run_battle(const BattleForm& player, const BattleForm& enemy,
 
   const std::uint8_t injury_pct = outcome.player_won ? config.injury_chance_win
                                                      : config.injury_chance_loss;
-  // The config values are the published percentages; the owner's requested
-  // half-rate is applied here as well as in the device battle-session path.
-  // Rolling against 200 preserves the exact 12.5% win chance.
-  outcome.injured = (next_random(state) % 200u) < injury_pct;
-  if (outcome.injured) state.injured = true;
+  // Shared with the device battle session and the link fight: the owner's half-rate
+  // odds, the injury clock reset and the per-form injury count all live in one place.
+  outcome.injured = apply_battle_injury(state, injury_pct);
 
   return outcome;
 }

@@ -494,6 +494,14 @@ bool slot_requirement_satisfied(const LocalState& state, bool needs_slot,
 void record_link_battle(LocalState& state);
 void record_link_result(LocalState& state, bool won);
 
+// Rolls the injury for a finished fight and applies every consequence in one
+// place: the injured flag, the exposure clock, and the per-form injury count that
+// the death rule reads. `canon_chance_pct` is the published percentage (25 after a
+// win, 50 after a loss); the owner's halved rate is applied inside, so every path
+// that ends a fight has to go through here instead of rolling its own dice. Returns
+// true when the pet was injured.
+bool apply_battle_injury(LocalState& state, std::uint8_t canon_chance_pct);
+
 // ---------------------------------------------------------------------------
 // Jogress: a second Digimon is required, not a raised state
 // ---------------------------------------------------------------------------

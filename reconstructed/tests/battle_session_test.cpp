@@ -193,5 +193,39 @@ extern "C" int run_tests() {
     check(same_name(pet.battle_enemy_name, "Devimon"), 64);
   }
 
-  return failures ? 1 : 0;  return failures ? 1 : 0;
+  // --- one injury rule for every kind of fight -----------------------------
+  // The link fight used to roll its own dice: full canon odds and no count, so an
+  // online injury never moved the pet toward the per-form injury limit. Both the
+  // odds and the consequences now live in apply_battle_injury.
+  {
+    LocalState pet;
+    set_species(pet, "Greymon");
+    pet.stage = 3;
+
+    // A published chance of zero must never injure, however many fights it sees.
+    for (int i = 0; i < 100; ++i) apply_battle_injury(pet, 0);
+    check(pet.injuries == 0, 72);
+    check(!pet.injured, 73);
+
+    // An always-hit chance injures every time and resets the exposure clock.
+    pet.injured_ms = 4u * 3600u * 1000u;
+    pet.injury_condition_awarded = true;
+    check(apply_battle_injury(pet, 200), 74);
+    check(pet.injuries == 1, 75);
+    check(pet.injured_ms == 0, 76);
+    check(!pet.injury_condition_awarded, 77);
+
+    // The owner's halved rate: 25 published means 12.5% of fights, not 25%.
+    LocalState odds;
+    set_species(odds, "Greymon");
+    odds.stage = 3;
+    int hits = 0;
+    for (int i = 0; i < 2000; ++i) {
+      if (apply_battle_injury(odds, 25)) ++hits;
+    }
+    check(hits > 150 && hits < 400, 78);
+    check(odds.injuries == static_cast<std::uint32_t>(hits), 79);
+  }
+
+  return failures ? 1 : 0;
 }

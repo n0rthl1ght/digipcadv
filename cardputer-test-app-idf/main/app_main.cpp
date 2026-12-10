@@ -6503,16 +6503,15 @@ void link_apply_result() {
         digiadv::battle_max_hp(*form, state.battle_stat[0]));
   }
   // A finished link battle opens the version slots and counts the battle. Injury
-  // follows the same canon chances as a normal fight (25% after a win, 50% after
-  // a loss) because every source ties injury to fighting, not to the opponent.
+  // follows the same rule as a local fight: the published chances (25% after a win,
+  // 50% after a loss) at the owner's half rate, and the injury counts toward the
+  // per-form limit exactly like a device battle.
   digiadv::record_link_result(state, link_ui.session.result.won);
   digiadv::record_battle(state, link_ui.session.result.won);
-  const int pct = link_ui.session.result.won ? 25 : 50;
-  if (static_cast<int>(digiadv::next_random(state) % 100u) < pct) {
-    state.injured = true;
-    state.injured_ms = 0;
-    state.injury_condition_awarded = false;
-  }
+  const digiadv::BattleConfig injury_config;
+  digiadv::apply_battle_injury(state, link_ui.session.result.won
+                                          ? injury_config.injury_chance_win
+                                          : injury_config.injury_chance_loss);
   save_pets();
   log_event("link %s in %u", link_ui.session.result.won ? "win" : "loss",
             static_cast<unsigned>(link_ui.session.result.exchanges));
