@@ -2264,9 +2264,8 @@ void help_screen() {
     line("is available.", PALE);
     line("Stage VI+: 5+ mistakes after", PALE);
     line("48h in the current form.", PALE);
-    line("A final form has no stage", PALE);
-    line("timer, so neglect cannot", PALE);
-    line("kill it there.", PALE);
+    line("Neglect applies in every", PALE);
+    line("form, final ones included.", PALE);
     line("One missed hunger call", PALE);
     line("after 10min = 1 care mistake.", PALE);
   }
@@ -5417,7 +5416,7 @@ void console_help(const char* arg) {
     console_add("continuous injury: 6h death");
     console_add("IV/V neglect: 5+ after timer, no evo");
     console_add("VI+ neglect: 5+ after 48h/form");
-    console_add("final form: no stage timer, no neglect");
+    console_add("final form: no evolution gate, neglect stays");
     console_add("sleep: no schedule; death timers pause");
     console_add("condition +1 per mistake, low-HP loss, or untreated injury hour (max 4)");
     console_add("effort hearts = (trainings+battles)/10");

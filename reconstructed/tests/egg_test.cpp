@@ -195,16 +195,26 @@ extern "C" int run_tests() {
     LocalState last_form;
     set_species(last_form, "Aegiochusmon");      // stage V, no recorded evolution
     check(form_is_final(last_form), 83);
+    // Neglect keeps applying: five mistakes after the gate's time is still death.
     last_form.mistakes = 5;
     last_form.stage_timer_ms = gate_info(5).seconds * 1000u;
-    check(death_cause(last_form, EggProduct::PendulumColor) == DeathCause::None, 84);
-    const std::uint32_t frozen = last_form.stage_timer_ms;
+    check(death_cause(last_form, EggProduct::PendulumColor) == DeathCause::Neglect, 84);
+    // The form clock runs (neglect is measured on it) but nothing evolves it.
+    last_form.stage_timer_ms = 0;
     for (std::uint32_t hour = 0; hour < 6; ++hour) {
       tick_evolution(last_form, 3600u * 1000u, WinRatioModel::None, 0);
     }
-    // The clock must not move at all, whatever value the save carried in.
-    check(last_form.stage_timer_ms == frozen, 85);
+    check(last_form.stage_timer_ms == 6u * 3600u * 1000u, 85);
     check(last_form.stage == 5, 86);
+    {
+      bool unchanged = last_form.species != nullptr;
+      const char* want = "Aegiochusmon";
+      const char* got = last_form.species;
+      for (const char* w = want; unchanged && *w != '\0'; ++w, ++got) {
+        if (*w != *got) unchanged = false;
+      }
+      check(unchanged, 90);
+    }
 
     // A final form whose only route is a Jogress keeps neither: the partner action
     // is not a timed evolution.

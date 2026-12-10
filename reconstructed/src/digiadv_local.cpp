@@ -552,14 +552,13 @@ DeathCause death_cause(const LocalState& state, EggProduct product,
   if (state.hunger_empty_count >= 20) return DeathCause::StarvationCount;
   if (state.injured_ms >= config.injured_ms) return DeathCause::InjuredTooLong;
   const bool mistake_threshold = state.mistakes >= config.neglect_mistakes;
-  const bool has_gate = !form_is_final(state);
-  if (has_gate && mistake_threshold && (state.stage == 4 || state.stage == 5)) {
+  if (mistake_threshold && (state.stage == 4 || state.stage == 5)) {
     const auto& gate = kGates[state.stage];
     const bool timer_expired = state.stage_timer_ms >= gate.seconds * 1000u;
     if (timer_expired && !death_evolution_requirements_met(state, model))
       return DeathCause::Neglect;
   }
-  if (has_gate && mistake_threshold && state.stage >= 6 &&
+  if (mistake_threshold && state.stage >= 6 &&
       state.stage_timer_ms >= 48u * 60u * 60u * 1000u)
     return DeathCause::Neglect;
   return DeathCause::None;
@@ -973,11 +972,11 @@ void tick_evolution(LocalState& state, std::uint32_t dt_ms, WinRatioModel model,
   // original help); comparing against a bare 80 here meant changing the function
   // would silently leave the gate behind.
   const bool fit = !state.sleeping && !state.injured && state.stress < stress_gate_limit();
-  // A form with nothing to evolve into has no dwell time to measure: the clock would
-  // only feed the neglect death rule, and the owner asked for no timer and no gates
-  // on such a form.
-  if (fit && !form_is_final(state)) state.stage_timer_ms += dt_ms;
+  if (fit) state.stage_timer_ms += dt_ms;
   if (terminal_stage) return;
+  // A final form has no evolution to gate, but its time in the form still counts:
+  // neglect must be able to kill it like any other (owner, 2026-12-10).
+  if (form_is_final(state)) return;
   const EvolutionGate& gate = kGates[state.stage > 5 ? 5 : state.stage];
   if (gate.seconds == 0) return;  // unknown gate: never auto-evolve
   const auto needed_ms = static_cast<std::uint32_t>(gate.seconds) * 1000u;
