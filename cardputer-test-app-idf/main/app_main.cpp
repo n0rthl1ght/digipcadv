@@ -2196,16 +2196,18 @@ void help_screen() {
   auto line = [&](const char* txt, std::uint16_t colour) { text(4, y, txt, colour); y += 11; };
   if (g_help_page == 0) {
     line("Controls", CYAN);
-    line("Tab help  Esc back  Enter confirm", PALE);
-    line("W/S move  A/D page  P switch pet", PALE);
-    line("K partner  M mode change  J jogress", PALE);
-    line("Enter in catalog reads a card", PALE);
+    line("Tab help  Esc back  Enter pick", PALE);
+    line("W/S move  A/D page, hold to", PALE);
+    line("scroll a list or a card", PALE);
+    line("P pet  B bag  S shop", PALE);
+    line("J jogress  M mode change", PALE);
+    line("Enter on a card opens its sheet", PALE);
     line("", PALE);
-    line("Home strip: status, food, train,", CYAN);
-    line("battle, sleep, database, system", PALE);
+    line("Home: status, feed, train, battle,", DIM);
+    line("sleep, database, system", DIM);
   } else if (g_help_page == 1) {
     line("Evolution gates", CYAN);
-    line("stage min train prof mistakes", DIM);
+    line("stage time train prof mistakes", DIM);
     const char* names[5] = {"1>2","2>3","3>4","4>5","5>6"};
     for (int i = 1; i <= 5; ++i) {
       const auto g = digiadv::gate_info(static_cast<std::uint32_t>(i));
@@ -2221,55 +2223,65 @@ void help_screen() {
       }
       line(row, PALE);
     }
+    line("From stage 3: Mood 91 or more", PALE);
+    line("From stage 4: 15 battles, then", PALE);
+    line("a win-ratio roll per form", PALE);
   } else if (g_help_page == 2) {
     line("Stage clock", CYAN);
-    line("runs while awake, healthy and", PALE);
-    line("uninjured, stress below:", PALE);
+    line("Runs while awake, uninjured and", PALE);
+    line("below the stress gate:", PALE);
     char row[16];
     snprintf(row, sizeof(row), "%u", static_cast<unsigned>(digiadv::stress_gate_limit()));
     line(row, PALE);
+    line("Asleep or hurt: the clock stops.", PALE);
     line("", PALE);
     line("counters reset on evolution", DIM);
     line("the win ratio keeps for life", DIM);
+    line("final form: time in form only,", DIM);
+    line("no gate and no evolution", DIM);
   } else if (g_help_page == 3) {
     line("Care", CYAN);
-    line("4 hearts per meter; a call gives", PALE);
-    line("10 minutes to answer; each missed", PALE);
-    line("call adds one care mistake.", PALE);
-    line("See Death pages for death rules.", PALE);
+    line("Hunger: four hearts, 100 points.", PALE);
+    line("A call gives 10 minutes; a", PALE);
+    line("missed call is one care mistake.", PALE);
+    line("Mistakes cost Condition hearts,", PALE);
+    line("Mood and the evolution caps.", PALE);
     line("", PALE);
-    line("Debug on/off lives in settings", DIM);
+    line("Energy: training 3, battle 5.", PALE);
+    line("At zero the pet sleeps itself.", PALE);
+    line("Bag B   Shop S", DIM);
   } else if (g_help_page == 4) {
     line("Sleep", CYAN);
     line("No schedule; sleep any time.", PALE);
     line("Going to bed has no penalty.", PALE);
-    line("Needs, stage and death clocks pause.", PALE);
-    line("Energy and HP recover by 1/min.", PALE);
+    line("Energy and HP recover 1/min.", PALE);
     line("Sleep ends when both are full.", PALE);
     line("Waking early before full recovery", PALE);
     line("adds a sleep disturbance, not", PALE);
     line("a care mistake.", PALE);
+    line("Needs and death clocks pause.", DIM);
+    line("Zero energy: sleep, blue light.", DIM);
   } else if (g_help_page == 5) {
     line("Death rules", CYAN);
     line("Hunger: 20 empties per form.", PALE);
     line("Only a meter back at full", PALE);
     line("clears that count; a partial", PALE);
     line("meal leaves it standing.", PALE);
-    line("Injuries: 12 through Stage III;", PALE);
-    line("20 from Stage IV+, per form/device.", PALE);
-    line("Injured continuously for 6h: death.", PALE);
-    line("Sleep pauses death timers.", DIM);
+    line("Injuries: 12 through Stage III,", PALE);
+    line("20 from Stage IV, per form.", PALE);
+    line("Injured 6h without a break: death.", PALE);
+    line("Sleep pauses these timers.", DIM);
+    line("Sickness is not modelled.", DIM);
   } else {
     line("Neglect death", CYAN);
-    line("Stage IV/V: 5+ mistakes after", PALE);
-    line("stage timer, only if no evolution", PALE);
-    line("is available.", PALE);
-    line("Stage VI+: 5+ mistakes after", PALE);
-    line("48h in the current form.", PALE);
-    line("Neglect applies in every", PALE);
-    line("form, final ones included.", PALE);
-    line("One missed hunger call", PALE);
-    line("after 10min = 1 care mistake.", PALE);
+    line("Stage IV/V: 5 or more mistakes", PALE);
+    line("once the stage clock has run", PALE);
+    line("out and no evolution is ready.", PALE);
+    line("Stage VI+: 5 or more mistakes", PALE);
+    line("after 48h in the current form.", PALE);
+    line("Final forms are not exempt.", PALE);
+    line("One missed hunger call after", PALE);
+    line("10 minutes = 1 care mistake.", PALE);
   }
   footer("A/D page   Tab/Esc back");
 }
@@ -4899,14 +4911,14 @@ struct GuideTopic {
 };
 
 constexpr GuideTopic kGuideTopics[] = {
-    {"Care calls", {"Hunger and strength each have", "four hearts.",
+    {"Care calls", {"Hunger has four hearts over", "100 points.",
                     "An empty meter triggers a call.", "Answer within 10 minutes.",
                     "After that, one care mistake", "is recorded for the missed call.",
-                    "If both calls expire, each is", "counted independently.",
+                    "Energy has no call: at zero the", "pet lies down by itself.",
                     "20 empty hunger events/form or", "6h continuously injured can kill.",
                     "Injuries: 12 through Stage III,", "20 at Stage IV+ per form/device.",
-                    "Neglect limits are on the Death", "rules help pages.", "Mistakes affect evolution.",
-                    "Keep both meters above zero", "and respond promptly.", "", "", ""}},
+                    "Mistakes cost Condition hearts,", "Mood and the evolution caps.",
+                    "They never kill on their own.", "Keep the meter above zero.", "", "", ""}},
     {"Hunger", {"Meat adds one hunger heart", "and 1 weight.",
                 "Feeding stops at four hearts.", "At full, heart loss pauses for", "60 minutes.",
                 "After the pause, the next loss", "waits one full stage interval.",
@@ -4920,7 +4932,7 @@ constexpr GuideTopic kGuideTopics[] = {
                  "Energy spent during the pause", "is not refunded or protected.",
                  "Rest and energy items can", "restore energy.", "", "", ""}},
     {"Sleep", {"There is no fixed bedtime.", "Let the Digimon sleep whenever", "it wants to rest; going to bed", "does not cause a penalty.",
-                "Hunger and strength loss pause.", "Energy and HP recover during", "sleep; stage time pauses too.",
+                "Hunger loss and idle energy", "drain pause; stage time too.", "Energy and HP recover during", "sleep, one point per minute.",
                 "Let it rest until energy and HP", "are full. Waking it early by", "interaction counts as a sleep", "disturbance, not a care mistake.",
                 "", "", "", "", ""}},
     {"Training", {"Training is selected from the", "Training menu; six game types", "are available.",
@@ -4940,7 +4952,7 @@ constexpr GuideTopic kGuideTopics[] = {
                    "Condition: +1 per care mistake", "(and eligible low-HP battle", "losses); max 4.",
                    "Effort: +1 per 10 trainings /", "battles combined; max 4.",
                    "Some routes also limit sleep", "disturbances or require win rate.",
-                   "Only conditions represented", "by this model are evaluated.",
+                   "From Stage III on, Mood must", "reach 91 before any evolution.",
                    "The catalog card shows the", "known routes and requirements.",
                    "If no route is met, evolution", "does not pick a random form.", "", ""}},
     {"Partner & Jogress", {"A second Digimon occupies slot 2", "and keeps its own saved state.",
