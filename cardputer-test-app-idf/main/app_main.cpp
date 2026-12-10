@@ -5674,7 +5674,16 @@ bool console_command(const char* line) {
       save_pets();
     } else if (what == Pending::SetStage) {
       state.stage = static_cast<std::uint8_t>(id);
-      console_addf("stage %u", static_cast<unsigned>(state.stage));
+      // A jump straight to Child or above brings half a Mood bar with it, the same way
+      // a normal evolution does; otherwise the debug pet sat at Mood 0 and the gate
+      // looked permanently shut.
+      if (state.stage >= digiadv::kMoodGateFromStage &&
+          state.bond < digiadv::kMoodCarryAfterEvolution) {
+        state.bond = digiadv::kMoodCarryAfterEvolution;
+        state.bond_decay_ms = 0;
+      }
+      console_addf("stage %u mood %u", static_cast<unsigned>(state.stage),
+                   static_cast<unsigned>(state.bond));
     } else if (what == Pending::Hatch && id < digiadv::egg_count()) {
       const char* egg = digiadv::egg_name_at(id);
       if (digiadv::choose_egg(state, egg)) {

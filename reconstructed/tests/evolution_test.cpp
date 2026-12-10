@@ -85,6 +85,8 @@ extern "C" int run_tests() {
     baby2.mistakes = 2;
     tick_gate_seconds(baby2, 2);
     check(baby2.stage == 3, 141);
+    // Entering Child starts the bar at half, not at zero (owner, 2026-12-10).
+    check(baby2.bond == kMoodCarryAfterEvolution, 144);
 
     // Child is gated: same counters, no Mood, no evolution.
     LocalState child;

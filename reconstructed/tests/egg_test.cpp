@@ -291,6 +291,22 @@ extern "C" int run_tests() {
   check(!poor.traited_egg_pending, 40);
   check(poor.trait_power == 0, 41);
 
+  // A pet that starts life grown begins with half a Mood bar, so the Child gate is
+  // reachable; a baby still starts at zero.
+  {
+    LocalState grown;
+    grown.stage = 0;
+    grown.bond = 0;
+    hatch_egg(grown, 3);
+    check(grown.bond == kMoodCarryAfterEvolution, 73);
+
+    LocalState baby;
+    baby.stage = 0;
+    baby.bond = 0;
+    hatch_egg(baby, 1);
+    check(baby.bond == 0, 74);
+  }
+
   // --- hatching no longer touches the trait ------------------------------
   hatch_egg(poor, 1);
   check(poor.stage == 1, 42);

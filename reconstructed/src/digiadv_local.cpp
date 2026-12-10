@@ -616,6 +616,14 @@ void hatch_egg(LocalState& state, std::uint8_t to_stage) {
   state.stage = to_stage > 6 ? 6 : to_stage;
   state.stage_timer_ms = 0;
   state.injuries = 0;
+  // A pet that starts life at Child or above starts with half a bar. Evolution already
+  // carries kMoodCarryAfterEvolution into every new form; this covers the paths that
+  // skip evolution (a debug console stage jump, a legacy save, a hatched grown form),
+  // where the pet used to sit at Mood 0 and could not open the Child gate at all.
+  if (state.stage >= kMoodGateFromStage && state.bond < kMoodCarryAfterEvolution) {
+    state.bond = kMoodCarryAfterEvolution;
+    state.bond_decay_ms = 0;
+  }
   // The trait was spent when the egg carrying it was chosen (choose_egg), so hatching
   // has nothing left to do here. Clearing the flag again kept an unused trait alive in
   // the save, which then appeared on whatever egg was picked next.
