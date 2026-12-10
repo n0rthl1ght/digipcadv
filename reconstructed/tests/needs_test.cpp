@@ -173,18 +173,49 @@ extern "C" int run_tests() {
   check(fullness_to_hearts(60) == 2, 23);
   check(fullness_to_hearts(100) == 4, 24);
 
-  // Pendulum starvation is counted per empty-meter episode, and any meat resets
-  // that counter (the device manual's rule), rather than using a 12-hour timer.
-  LocalState starvation;
-  starvation.stage = 3;
-  starvation.hunger_hearts = 1;
-  starvation.item_count = 1;
-  NeedsConfig fast_hunger;
-  fast_hunger.hunger_interval_ms = 1;
-  tick_needs(starvation, 1, fast_hunger);
-  check(starvation.hunger_hearts == 0 && starvation.hunger_empty_count == 1, 25);
-  feed(starvation);
-  check(starvation.hunger_empty_count == 0 && starvation.hunger_hearts > 0, 26);
+  // Pendulum starvation counts empty-meter episodes per form. Canon (FAQ): the pet
+  // dies after "letting the hunger meter empty 20 times without refilling it
+  // completely", so a partial meal must NOT clear the count — only a full meter does.
+  {
+    LocalState starvation;
+    starvation.stage = 3;
+    starvation.hunger_hearts = 1;
+    starvation.item_count = 1;
+    NeedsConfig fast_hunger;
+    fast_hunger.hunger_interval_ms = 1;
+    tick_needs(starvation, 1, fast_hunger);
+    check(starvation.hunger_hearts == 0 && starvation.hunger_empty_count == 1, 25);
+    // One heart of meat lifts the meter off zero but leaves it short of full.
+    feed(starvation);
+    check(starvation.hunger_hearts > 0 && starvation.hunger_hearts < 100, 26);
+    check(starvation.hunger_empty_count == 1, 56);
+
+    // Fill it right up: that is what the canon reset waits for. One meat is 25
+    // points, so a meter at 75 lands exactly on full.
+    starvation.hunger_empty_count = 5;
+    starvation.hunger_hearts = 75;
+    starvation.item_count = 1;
+    feed(starvation);
+    check(starvation.hunger_hearts == 100 && starvation.hunger_empty_count == 0, 57);
+  }
+
+  // The counter has to be able to reach the threshold in play, not only by hand: this
+  // drives twenty empty/partial-feed cycles and then asks the death rule.
+  {
+    LocalState starving;
+    starving.stage = 3;
+    set_species(starving, "Agumon");
+    NeedsConfig fast_hunger;
+    fast_hunger.hunger_interval_ms = 1;
+    for (int episode = 0; episode < 20; ++episode) {
+      starving.hunger_hearts = 1;
+      tick_needs(starving, 1, fast_hunger);
+      starving.hunger_hearts = 1;      // partial meal, never a full meter
+      starving.hunger_call = false;
+    }
+    check(starving.hunger_empty_count == 20, 58);
+    check(death_cause(starving, EggProduct::PendulumColor) == DeathCause::StarvationCount, 59);
+  }
 
   // A prolonged injury is a real Condition penalty, but it has to be earned frame by
   // frame: a stalled tick must not be able to deliver it (that bug handed out two

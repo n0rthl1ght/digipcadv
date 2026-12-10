@@ -1212,11 +1212,14 @@ void apply_food(LocalState& state, std::uint8_t fullness, std::uint8_t mood,
   if (state.hunger_hearts >= 100 && !state.hunger_call && state.overfeed < 255)
     ++state.overfeed;
   const std::uint8_t hunger_before = state.hunger_hearts;
-  // The manual says feeding meat resets the starvation counter, even if the
-  // meter was not refilled completely.
-  if (fullness > 0) state.hunger_empty_count = 0;
   state.hunger_hearts = static_cast<std::uint8_t>(
       state.hunger_hearts + fullness > 100 ? 100 : state.hunger_hearts + fullness);
+  // Canon, quoted from the Pendulum Color FAQ: one death condition is "letting the
+  // hunger meter empty 20 times WITHOUT refilling it completely". A partial meal
+  // therefore does not clear the count — only a meter back at full does. Resetting on
+  // any nonzero meal (the old rule) capped the counter at one and made the death
+  // unreachable in play; the tests missed it because they assigned the field.
+  if (state.hunger_hearts >= 100) state.hunger_empty_count = 0;
   if (hunger_before < 100 && state.hunger_hearts == 100) {
     state.hunger_timer_ms = 0;
     state.hunger_full_pause_ms = 60u * 60u * 1000u;

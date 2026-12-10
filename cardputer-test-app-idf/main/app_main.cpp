@@ -2251,8 +2251,10 @@ void help_screen() {
     line("a care mistake.", PALE);
   } else if (g_help_page == 5) {
     line("Death rules", CYAN);
-    line("Hunger: 20 empty events per form.", PALE);
-    line("Feeding resets this counter.", PALE);
+    line("Hunger: 20 empties per form.", PALE);
+    line("Only a meter back at full", PALE);
+    line("clears that count; a partial", PALE);
+    line("meal leaves it standing.", PALE);
     line("Injuries: 12 through Stage III;", PALE);
     line("20 from Stage IV+, per form/device.", PALE);
     line("Injured continuously for 6h: death.", PALE);
@@ -5411,7 +5413,7 @@ void console_help(const char* arg) {
     return;
   }
   if (strcmp(arg, "6") == 0) {
-    console_add("hunger death: 20 empty events/form");
+    console_add("hunger death: 20 empties, full refill clears");
     console_add("injury death: 12 thru III, 20 IV+");
     console_add("continuous injury: 6h death");
     console_add("IV/V neglect: 5+ after timer, no evo");
