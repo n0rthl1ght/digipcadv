@@ -464,6 +464,42 @@ bool apply_jogress(LocalState& state, const char* self, const char* to,
   return true;
 }
 
+namespace {
+// The egg a species came from, found by walking the evolution table forward from each
+// Digitama. A pet that never went through choose_egg (console species/stage, a legacy
+// save) has origin_egg_id == 0xFF, and the trait used to be filed under that unknown id:
+// it was granted, never shown on any card and never spendable.
+std::uint8_t egg_id_for_species(const char* species) {
+  if (species == nullptr) return 0xFF;
+  constexpr std::size_t kQueueMax = 1024;
+  const char* queue[kQueueMax];
+  for (std::size_t egg = 0; egg < egg_count(); ++egg) {
+    const char* start = egg_name_at(egg);
+    if (start == nullptr) continue;
+    std::size_t head = 0;
+    std::size_t tail = 1;
+    queue[0] = start;
+    while (head < tail) {
+      const char* current = queue[head++];
+      if (same_text(current, species)) return static_cast<std::uint8_t>(egg);
+      for (std::size_t i = 0; i < evolution_rule_count(); ++i) {
+        const EvolutionRule& rule = kEvolutionRules[i];
+        if (rule.to == nullptr || !same_text(rule.from, current)) continue;
+        bool seen = false;
+        for (std::size_t j = 0; j < tail; ++j) {
+          if (same_text(queue[j], rule.to)) {
+            seen = true;
+            break;
+          }
+        }
+        if (!seen && tail < kQueueMax) queue[tail++] = rule.to;
+      }
+    }
+  }
+  return 0xFF;
+}
+}  // namespace
+
 std::uint16_t traited_power_bonus(std::uint8_t dying_stage) {
   // Digital Monster Color FAQ, quoted: the traited egg "will increase the power of the
   // Digimon that hatches from it by a specific amount depending on its current
@@ -495,8 +531,11 @@ bool traited_egg_awarded(LocalState& state, const EggContext& context,
     // The trait is attached to the egg the pet came from: the canon bonus belongs to
     // "the Digimon that hatches from it", so showing or granting it on any other egg
     // was wrong. A fresh award replaces whatever trait was waiting.
-    state.traited_egg_pending = true;
-    state.traited_egg_id = state.origin_egg_id;
+    const std::uint8_t egg = state.origin_egg_id < egg_count()
+        ? state.origin_egg_id
+        : egg_id_for_species(state.species);
+    state.traited_egg_pending = egg < egg_count();
+    state.traited_egg_id = egg;
     state.traited_egg_bonus = traited_power_bonus(context.stage);
   }
   return awarded;

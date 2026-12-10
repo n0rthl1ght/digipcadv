@@ -8168,7 +8168,18 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
                     static_cast<unsigned long>(state.injured_ms),
                     state.hunger_hearts, state.strength_hearts, egg_name,
                     sprite.sd_available ? 1u : 0u);
+          // Why a trait was not granted is impossible to read after the fact without
+          // these numbers: the canon needs 48 hours in the final form and a 60% ratio.
+          const std::uint32_t form_hours = state.stage_timer_ms / 3600000u;
+          const std::uint32_t ratio = digiadv::win_ratio_permille(state);
           digiadv::dye_and_reset(state, kEggProduct);
+          log_event("trait stage=%u hours=%lu ratio=%lu pending=%u egg=%u bonus=%u",
+                    static_cast<unsigned>(dying_stage),
+                    static_cast<unsigned long>(form_hours),
+                    static_cast<unsigned long>(ratio),
+                    state.traited_egg_pending ? 1u : 0u,
+                    static_cast<unsigned>(state.traited_egg_id),
+                    static_cast<unsigned>(state.traited_egg_bonus));
           beep_forced();          // death beeps even with sound off
           state.screen = LocalScreen::Home;
           state.cursor = 0;

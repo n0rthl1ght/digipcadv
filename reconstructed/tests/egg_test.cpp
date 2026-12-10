@@ -32,6 +32,22 @@ extern "C" int run_tests() {
   check(!traited_egg_awarded(a, low, EggProduct::DigitalMonsterColor, cfg), 7);
   check(!a.traited_egg_pending, 8);
 
+  // A pet whose egg was never recorded still files its trait against the right egg,
+  // resolved from its species: an Ultimate that came from Ver.1 gets Ver.1's Digitama.
+  {
+    LocalState unknown;
+    set_species(unknown, "Agumon");
+    unknown.origin_egg_id = 0xFF;
+    EggContext ctx;
+    ctx.stage = 6;
+    ctx.hours_in_current_form = 48;
+    ctx.win_ratio_permille = 900;
+    check(traited_egg_awarded(unknown, ctx, EggProduct::PendulumColor, cfg), 75);
+    check(unknown.traited_egg_pending, 76);
+    check(unknown.traited_egg_id < egg_count(), 77);
+    check(unknown.traited_egg_bonus == 25, 78);
+  }
+
   // A qualifying Stage V death receives the canon value for that stage, and the award
   // is deterministic: Pendulum Color has no chance roll, only three conditions.
   {
@@ -48,6 +64,7 @@ extern "C" int run_tests() {
 
   // --- Pendulum-derived hybrid eligibility starts at Stage IV, deterministic ---
   LocalState p;
+  p.origin_egg_id = 3;                  // the trait is filed against the pet's egg
   EggContext good;
   good.stage = 4;
   good.stage_four_failed_to_evolve = true;
