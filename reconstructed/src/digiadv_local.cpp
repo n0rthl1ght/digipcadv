@@ -464,20 +464,24 @@ bool apply_jogress(LocalState& state, const char* self, const char* to,
   return true;
 }
 
-std::uint16_t traited_power_bonus(std::uint8_t hatch_stage, EggProduct product) {
-  // Only the Digital Monster Color documents per-stage numbers.
-  if (product != EggProduct::DigitalMonsterColor) return 0;
-  switch (hatch_stage) {
-    case 4: return 5;
-    case 5:
-    case 6: return 8;
+std::uint16_t traited_power_bonus(std::uint8_t dying_stage) {
+  // Digital Monster Color FAQ, quoted: the traited egg "will increase the power of the
+  // Digimon that hatches from it by a specific amount depending on its current
+  // evolutionary stage: 5, 8, 15 and 25 for Stages III, IV, V and VI respectively".
+  // One fixed value per egg — there is no accumulation, so a second trait replaces the
+  // first instead of adding to it.
+  switch (dying_stage) {
+    case 3: return 5;
+    case 4: return 8;
+    case 5: return 15;
+    case 6: return 25;
     default: return 0;
   }
 }
 
 bool traited_egg_awarded(LocalState& state, const EggContext& context,
                          EggProduct product, const EggConfig& config) {
-  (void)product;  // Hybrid rule: Pendulum eligibility, DMC Power values/bonus chance.
+  (void)product;  // Pendulum Color decides eligibility, the DMC table the amount.
   if (context.stage < config.min_stage) return false;
   // Owner-adjusted Stage IV+ rule: missed the next evolution gate in Stage
   // IV/V, or held the current form >= 48h; win ratio >= 60%.
@@ -488,15 +492,12 @@ bool traited_egg_awarded(LocalState& state, const EggContext& context,
       context.win_ratio_permille >= config.pendulum_min_win_permille;
 
   if (awarded) {
+    // The trait is attached to the egg the pet came from: the canon bonus belongs to
+    // "the Digimon that hatches from it", so showing or granting it on any other egg
+    // was wrong. A fresh award replaces whatever trait was waiting.
     state.traited_egg_pending = true;
-    // Stage IV gets +5, Stage V+ gets +8. At V+, a separate DMC 30% roll
-    // upgrades that bonus to +15 (replacing +8, never stacking with it).
-    state.traited_egg_bonus = traited_power_bonus(
-        context.stage, EggProduct::DigitalMonsterColor);
-    if (context.stage >= 5 &&
-        (next_random(state) % 100u) < config.dmc_chance_percent) {
-      state.traited_egg_bonus = 15;
-    }
+    state.traited_egg_id = state.origin_egg_id;
+    state.traited_egg_bonus = traited_power_bonus(context.stage);
   }
   return awarded;
 }
@@ -569,7 +570,6 @@ bool check_death(const LocalState& state, EggProduct product, const DeathConfig&
 }
 
 void dye_and_reset(LocalState& state, EggProduct product, const EggConfig& config) {
-  const std::uint16_t inherited_bonus = state.trait_power;
   const std::uint8_t origin_egg_id = state.origin_egg_id;
   EggContext context;
   context.stage = static_cast<std::uint8_t>(state.stage);
@@ -584,13 +584,11 @@ void dye_and_reset(LocalState& state, EggProduct product, const EggConfig& confi
   context.win_ratio_permille = win_ratio_permille(state);
 
   const bool traited = traited_egg_awarded(state, context, product, config);
-  const std::uint16_t new_bonus = traited ? state.traited_egg_bonus : 0;
-  const std::uint32_t bonus_sum = static_cast<std::uint32_t>(inherited_bonus) + new_bonus;
-  const std::uint16_t carried_bonus = static_cast<std::uint16_t>(
-      bonus_sum > 0xFFFFu ? 0xFFFFu : bonus_sum);
+  const std::uint8_t traited_egg_id = state.traited_egg_id;
+  const std::uint16_t traited_bonus = traited ? state.traited_egg_bonus : 0;
 
-  // A death starts a genuinely new life. Only the device clock/random streams and
-  // late-stage egg power carry over; pet stats, inventory, resources, records and
+  // A death starts a genuinely new life. Only the device clock/random streams and the
+  // trait earned for an egg carry over; pet stats, inventory, resources, records and
   // unlock slots all return to their fresh-save defaults. Egg unlocks live outside
   // LocalState and therefore remain profile-wide.
   const std::uint32_t clock = state.clock_seconds;
@@ -603,9 +601,13 @@ void dye_and_reset(LocalState& state, EggProduct product, const EggConfig& confi
   state.hatched_clock_seconds = clock;
   state.rng_state = rng;
   state.pet_walk_rng = walk_rng;
-  state.trait_power = carried_bonus;
-  state.traited_egg_bonus = carried_bonus;
-  state.traited_egg_pending = carried_bonus != 0;
+  // No power carries over by itself. Only an egg that earned a trait keeps one, and
+  // that trait is spent when that egg is chosen (see choose_egg). Stacking a new trait
+  // on an old one is not in the rules and used to inflate every later generation.
+  state.trait_power = 0;
+  state.traited_egg_pending = traited && traited_bonus != 0;
+  state.traited_egg_id = traited ? traited_egg_id : 0xFF;
+  state.traited_egg_bonus = traited ? traited_bonus : 0;
   state.origin_egg_id = origin_egg_id;
   state.cursor = origin_egg_id < egg_count() ? origin_egg_id : 0;
 }
@@ -614,9 +616,9 @@ void hatch_egg(LocalState& state, std::uint8_t to_stage) {
   state.stage = to_stage > 6 ? 6 : to_stage;
   state.stage_timer_ms = 0;
   state.injuries = 0;
-  // The bonus was decided at death (the FAQ keys it to the dying stage), so it is
-  // already stored; hatching only has to stop advertising a pending egg.
-  state.traited_egg_pending = false;
+  // The trait was spent when the egg carrying it was chosen (choose_egg), so hatching
+  // has nothing left to do here. Clearing the flag again kept an unused trait alive in
+  // the save, which then appeared on whatever egg was picked next.
 }
 
 std::uint16_t bonus_power(const LocalState& state) { return state.trait_power; }
@@ -1394,7 +1396,9 @@ std::size_t serialize_state(const LocalState& state, std::uint8_t* buffer,
   buffer[170] = 0;    // reserved
   put32(buffer + 171, state.hatched_clock_seconds);
   buffer[175] = state.skill_charges;
-  buffer[176] = 0;    // reserved
+  // v26: which egg carries the trait. Before that the bonus sat on the pet and every
+  // egg advertised it.
+  buffer[176] = state.traited_egg_id;
   // The trained stats were never serialized, so every reboot threw the training away.
   for (std::size_t i = 0; i < 6; ++i) buffer[177 + i] = state.battle_stat[i];
   put16(buffer + 184, state.link_wins);
@@ -1445,8 +1449,8 @@ bool deserialize_state(LocalState& state, const std::uint8_t* buffer, std::size_
   const std::uint16_t version = get16(buffer);
   if (version < kOldestReadableVersion || version > kSaveVersion) return false;
   // Minimum size per version, so a truncated file is still refused.
-  static const std::size_t kMinSize[17] = {169, 171, 175, 177, 183, 184, 184, 188, 189, 190,
-                                           193, 197, 197, 205, 206, 214, 216};
+  static const std::size_t kMinSize[18] = {169, 171, 175, 177, 183, 184, 184, 188, 189, 190,
+                                           193, 197, 197, 205, 206, 214, 216, 216};
   const std::size_t need = kMinSize[version - kOldestReadableVersion];
   if (size < need) return false;
 
@@ -1542,6 +1546,12 @@ bool deserialize_state(LocalState& state, const std::uint8_t* buffer, std::size_
   state.sleep_recovery_acc_ms = get16(buffer + 167);
   state.manual_sleep = buffer[169] != 0;
   state.hatched_clock_seconds = get32(buffer + 171);
+  // v26 moved the trait from the pet onto the egg. An older save only knows the bonus,
+  // so the egg that produced the pet is the one that keeps it.
+  state.traited_egg_id = version >= 26 && buffer[176] < egg_count()
+      ? buffer[176] : state.origin_egg_id;
+  state.traited_egg_pending = state.traited_egg_bonus != 0 &&
+      state.traited_egg_id < egg_count();
   if (version >= 12) {
     state.skill_charges = buffer[175];
   }
@@ -1684,6 +1694,17 @@ bool choose_egg(LocalState& state, const char* egg_name) {
       state.cursor = i;
       break;
     }
+  }
+  // The trait belongs to one egg and is spent by it. Choosing any other egg leaves the
+  // pet at its normal power, and the pending trait stays where it is until its own egg
+  // is picked.
+  const bool carries_trait = state.traited_egg_pending &&
+      state.traited_egg_id < egg_count() && state.origin_egg_id == state.traited_egg_id;
+  state.trait_power = carries_trait ? state.traited_egg_bonus : 0;
+  if (carries_trait) {
+    state.traited_egg_pending = false;
+    state.traited_egg_id = 0xFF;
+    state.traited_egg_bonus = 0;
   }
   return true;
 }

@@ -16,15 +16,13 @@ static void check(bool cond, int bit) {
 extern "C" int run_tests() {
   const EggConfig cfg;
 
-  // Owner-adjusted hybrid bonuses: IV +5, V/VI +8 before the rare upgrade.
-  check(traited_power_bonus(3, EggProduct::DigitalMonsterColor) == 0, 0);
-  check(traited_power_bonus(4, EggProduct::DigitalMonsterColor) == 5, 1);
-  check(traited_power_bonus(5, EggProduct::DigitalMonsterColor) == 8, 2);
-  check(traited_power_bonus(6, EggProduct::DigitalMonsterColor) == 8, 3);
-  check(traited_power_bonus(2, EggProduct::DigitalMonsterColor) == 0, 4);
-  check(traited_power_bonus(7, EggProduct::DigitalMonsterColor) == 0, 5);
-  // Pendulum Color publishes no per-stage number, so no bonus is invented.
-  check(traited_power_bonus(5, EggProduct::PendulumColor) == 0, 6);
+  // Canon table (DMC FAQ): "5, 8, 15 and 25 for Stages III, IV, V and VI".
+  check(traited_power_bonus(3) == 5, 0);
+  check(traited_power_bonus(4) == 8, 1);
+  check(traited_power_bonus(5) == 15, 2);
+  check(traited_power_bonus(6) == 25, 3);
+  check(traited_power_bonus(2) == 0, 4);
+  check(traited_power_bonus(7) == 0, 5);
 
   // --- Digital Monster Color: below Stage V never gets the egg ---
   LocalState a;
@@ -34,19 +32,19 @@ extern "C" int run_tests() {
   check(!traited_egg_awarded(a, low, EggProduct::DigitalMonsterColor, cfg), 7);
   check(!a.traited_egg_pending, 8);
 
-  // A qualifying Stage V+ egg receives the base +8, with a separate 30% upgrade to +15.
-  std::uint32_t hits = 0;
-  for (std::uint32_t seed = 1; seed <= 100; ++seed) {
+  // A qualifying Stage V death receives the canon value for that stage, and the award
+  // is deterministic: Pendulum Color has no chance roll, only three conditions.
+  {
     LocalState s;
-    s.rng_state = seed;
+    s.origin_egg_id = 4;
     EggContext ctx;
     ctx.stage = 5;
     ctx.stage_five_failed_to_evolve = true;
     ctx.win_ratio_permille = 600;
-    if (traited_egg_awarded(s, ctx, EggProduct::DigitalMonsterColor, cfg) &&
-        s.traited_egg_bonus == 15) ++hits;
+    check(traited_egg_awarded(s, ctx, EggProduct::DigitalMonsterColor, cfg), 9);
+    check(s.traited_egg_bonus == 15, 71);
+    check(s.traited_egg_id == 4, 72);
   }
-  check(hits >= 20 && hits <= 42, 9);  // 30% +- sampling noise over 100 seeds
 
   // --- Pendulum-derived hybrid eligibility starts at Stage IV, deterministic ---
   LocalState p;
@@ -56,7 +54,7 @@ extern "C" int run_tests() {
   good.win_ratio_permille = 600;
   check(traited_egg_awarded(p, good, EggProduct::PendulumColor, cfg), 10);
   check(p.traited_egg_pending, 11);
-  check(p.traited_egg_bonus == 5, 27);
+  check(p.traited_egg_bonus == 8, 27);   // Stage IV -> 8 in the canon table
 
   // Missing the win ratio fails.
   LocalState p2;
@@ -241,7 +239,7 @@ extern "C" int run_tests() {
   life.mistakes = 3;
   life.injuries = 12;
   life.origin_egg_id = 1;
-  life.trait_power = 8;                      // a previously earned egg bonus stacks
+  life.trait_power = 8;                      // an old bonus must not stack onto the new one
   life.energy_decay_ms = 45000;
   dye_and_reset(life, EggProduct::PendulumColor, cfg);
   check(life.stage == 0, 34);               // back to an egg
@@ -249,11 +247,38 @@ extern "C" int run_tests() {
   check(life.injuries == 0 && !life.injured, 36);
   check(life.energy_decay_ms == 0, 48);
   check(life.traited_egg_pending, 37);
-  // Hybrid owner rule: Pendulum eligibility with DMC power values and the
-  // Stage V+ 30% upgrade roll (+15 replaces the ordinary +8).
-  check(life.trait_power == 16 || life.trait_power == 23, 56);
+  // The trait is pinned to the egg the pet came from and carries the canon value for
+  // the dying stage (V -> 15). Nothing is added to the +8 the pet already had: a new
+  // egg replaces the old trait instead of stacking on it.
+  check(life.traited_egg_id == 1, 56);
+  check(life.traited_egg_bonus == 15, 57);
+  check(life.trait_power == 0, 58);
   check(life.origin_egg_id == 1 && life.cursor == 1, 57);
-  check(bonus_power(life) == life.trait_power, 39);
+  check(bonus_power(life) == 0, 39);
+
+  // Choosing a different egg leaves the bonus behind: the trait waits for its own egg.
+  {
+    LocalState other = life;
+    other.item_count = 1;
+    check(choose_egg(other, egg_name_at(other.origin_egg_id == 0 ? 1 : 0)), 59);
+    check(other.trait_power == 0, 60);
+    check(other.traited_egg_pending && other.traited_egg_id == 1, 61);
+
+    // Choosing the traited egg spends the trait once and grants the canon value.
+    LocalState own = life;
+    check(choose_egg(own, egg_name_at(1)), 62);
+    check(own.trait_power == 15, 63);
+    check(!own.traited_egg_pending && own.traited_egg_id == 0xFF, 64);
+    check(own.traited_egg_bonus == 0, 65);
+
+    // A second death without a new trait leaves the lineage at normal power.
+    own.stage = 3;
+    own.stage_timer_ms = 0;
+    own.wins = 0;
+    own.battles = 0;
+    dye_and_reset(own, EggProduct::PendulumColor, cfg);
+    check(!own.traited_egg_pending && own.trait_power == 0, 66);
+  }
 
   // The same death without the win ratio yields no trait and no bonus.
   LocalState poor;
@@ -266,35 +291,33 @@ extern "C" int run_tests() {
   check(!poor.traited_egg_pending, 40);
   check(poor.trait_power == 0, 41);
 
-  // --- hatching consumes the pending egg but keeps the bonus ------------
+  // --- hatching no longer touches the trait ------------------------------
   hatch_egg(poor, 1);
   check(poor.stage == 1, 42);
   check(!poor.traited_egg_pending, 43);
   check(poor.trait_power == 0, 44);
 
-  // Digital Monster Color is the product with a per-stage table, so the same
-  // death path there yields a real bonus.
-  LocalState dmc;
-  bool got_trait = false;
-  for (std::uint32_t seed = 1; seed <= 20 && !got_trait; ++seed) {
-    // A fresh dying pet per attempt: dye_and_reset leaves an egg behind, so the
-    // second call on the same state had nothing left to kill and could never
-    // grant a trait. The loop looked like a seed search but only the first seed
-    // ever died.
-    dmc = LocalState{};
-    dmc.stage = 5;
+  // Digital Monster Color documents the per-stage table, so the same death path
+  // yields a real value — attached to the egg, not to the pet.
+  {
+    LocalState dmc;
+    dmc.stage = 6;
     dmc.stage_timer_ms = 48u * 60u * 60u * 1000u;
     dmc.injuries = 15;
     dmc.battles = 10;
-    dmc.wins = 6;
-    dmc.rng_state = seed;
+    dmc.wins = 6;                            // 60%: the Pendulum win gate
+    dmc.origin_egg_id = 2;
     dye_and_reset(dmc, EggProduct::DigitalMonsterColor, cfg);
-    got_trait = dmc.traited_egg_pending && dmc.trait_power == 15;
+    check(dmc.traited_egg_pending, 45);
+    check(dmc.traited_egg_id == 2, 46);
+    check(dmc.traited_egg_bonus == 25, 47);  // Stage VI -> 25
+    check(dmc.trait_power == 0, 67);
+
+    check(choose_egg(dmc, egg_name_at(2)), 68);
+    check(dmc.trait_power == 25, 69);
+    hatch_egg(dmc, 1);
+    check(dmc.stage == 1 && dmc.trait_power == 25, 70);
   }
-  check(got_trait, 45);
-  check(dmc.trait_power == 15, 46);         // Stage V rare roll upgrades +8 to +15
-  hatch_egg(dmc, 1);
-  check(dmc.stage == 1 && dmc.trait_power == 15, 47);
 
   // --- pair care: one action, both pets ----------------------------------
   // care_action is what the Care screen runs; the app calls it for both pets.

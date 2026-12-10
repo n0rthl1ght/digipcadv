@@ -67,6 +67,38 @@ extern "C" int run_tests() {
   tick_gate_seconds(b, 1);
   check(b.stage == 2, 1);
 
+  // Baby I and Baby II never need Mood. The gate starts at Child, where the keeper has
+  // had hours to build it; a baby that cannot be evolved because the bar is low was the
+  // owner's complaint, so this pins the exemption down for both baby forms.
+  {
+    LocalState baby1;
+    seed_stage(baby1, 1);
+    baby1.bond = 0;
+    tick_gate_seconds(baby1, 1);
+    check(baby1.stage == 2, 140);
+
+    LocalState baby2;
+    seed_stage(baby2, 2);
+    baby2.bond = 0;
+    baby2.training_actions = 1;
+    baby2.proficiency = 2;
+    baby2.mistakes = 2;
+    tick_gate_seconds(baby2, 2);
+    check(baby2.stage == 3, 141);
+
+    // Child is gated: same counters, no Mood, no evolution.
+    LocalState child;
+    seed_stage(child, 3);
+    child.bond = 0;
+    child.training_actions = gate_info(3).trainings;
+    child.proficiency = gate_info(3).proficiency;
+    tick_gate_seconds(child, 3);
+    check(child.stage == 3, 142);
+    child.bond = kMoodEvolveMin;
+    tick_evolution(child, 1000);
+    check(child.stage == 4, 143);
+  }
+
   // 2 -> 3 needs the model gate AND its training/proficiency requirements.
   LocalState b2;
   b2.bond = kMoodEvolveMin;

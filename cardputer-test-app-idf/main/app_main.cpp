@@ -852,7 +852,7 @@ int sprite_frame() { return static_cast<int>((millis() / 600u) & 1u); }
 // pet already carries, because Jogress needs a real partner beside ours.
 digiadv::LocalState partner;
 bool partner_active = false;
-int g_sleep_pet_x = -1;                           // x frozen while the pet sleeps
+int g_sleep_pet_x[2] = {-1, -1};                  // x frozen per slot while a pet sleeps
 
 // Sets the partner slot from a species name; false when the name is unknown.
 bool set_partner(const char* name) {
@@ -897,7 +897,12 @@ void switch_pet() {
   state.paused = paused;
   partner.screen = LocalScreen::Home;
   active_slot = static_cast<std::uint8_t>(active_slot ^ 1u);
-  g_sleep_pet_x = -1;
+  // Neither pet's position travels with the swap: lanes belong to the slots, so the
+  // pet you switch away from stays exactly where it stood, and switching back finds it
+  // there again. The old code swapped pet_left_milli between lanes and each lane clamps
+  // to its own range, which is what scattered them.
+  g_sleep_pet_x[0] = -1;
+  g_sleep_pet_x[1] = -1;
 }
 
 // --- sound -------------------------------------------------------------------
@@ -2591,9 +2596,6 @@ void home() {
   // Night art is already dark; dimming it again would just be a black screen. A scene
   // with no night file has no such art, so the dim is what gives it a night look.
   if (state.sleeping && !g_bg_night_art) dim_for_sleep();
-  const bool egg_stage = state.stage == 0;
-  const bool partner_is_egg = partner_active && partner.stage == 0;
-  const bool split_halves = egg_stage && partner_active;
   const std::uint32_t egg_now = millis();
   const int egg_lift = static_cast<int>((egg_now / 220u) % 4u);            // 0..3 px bob
   const int egg_wobble = ((egg_now / 300u) % 4u == 1u) ? 1 : (((egg_now / 300u) % 4u == 3u) ? -1 : 0);
@@ -2607,23 +2609,6 @@ void home() {
   // This top-right badge is the original Wi-Fi/AP indicator, not a sleep label.
   // Sleep is already shown by the Z animation and dimmed scene.
   wifi_badge(200, 1);
-  // Slot two has its own position, direction, sleep pose and animation state. The
-  // right-side lane is reserved for it, so neither pet follows or overlaps the other.
-  if (partner_active && partner.species != nullptr) {
-    const int partner_model_x = static_cast<int>(partner.pet_left_milli / 1000);
-    const int partner_x = partner_is_egg ? 156
-        : (partner.sleeping ? partner_model_x : lane_x(partner_model_x, 136, 184));
-    if (partner_is_egg) {
-      const int w = 24 - egg_lift * 4;
-      ui.fillRect(partner_x + 16 - w / 2, 88, w, 2, egg_lift ? 0x2124 : DIM);
-    }
-    const int partner_lift = partner_is_egg ? egg_lift
-        : (!partner.sleeping && partner.pet_hop ? -1 : 0);
-    home_pet(partner, partner_x, 52 + partner_lift);
-    if (partner.sleeping) sleep_letters(partner, partner_x, 52);
-    // The label belongs to the inactive partner only, above its own sprite.
-    text_center(partner_x + 16, 24, "P2", PALE);
-  }
   // Row 1, not row 2: row 2 belongs to the three meters, and the health meter's
   // segments reach x=170.
   // The left meter is hunger; the lightning glyph is energy.
@@ -2645,27 +2630,40 @@ void home() {
     text(2, 19, g_message, YELLOW);
   }
   if (state.injured) text_center(120, 28, "INJURED", RED);
-  // An egg does not wander: it sits centred. Only a hatched Digimon walks the field.
-  // An egg sits in the middle of the field. The sprite spans (x-8)..(x+56), so the drawn
-  // centre is x+24 — x=96 puts it at 120, the screen's middle. Walking is for a hatched
-  // Digimon; the egg only floats in place.
-  const int egg_x_here = split_halves ? 36 : 96;      // halves vs full field centre
-  // While asleep the pet is DRAWN at the position it had when it nodded off, even if some
-  // other code moved the model's x: the owner asked for a pet that stays put with only the
-  // Z letters moving, and a render-side freeze is what actually guarantees that.
-  if (!state.sleeping) g_sleep_pet_x = -1;
-  else if (g_sleep_pet_x < 0) g_sleep_pet_x = static_cast<int>(state.pet_left_milli / 1000);
-  const int pet_max = partner_active ? 64 : 184;
-  const int pet_model_x = state.sleeping ? g_sleep_pet_x
-      : static_cast<int>(state.pet_left_milli / 1000);
-  const int pet_x = egg_stage ? (egg_x_here + egg_wobble)
-      : (state.sleeping ? pet_model_x : lane_x(pet_model_x, 8, pet_max));
-  if (egg_stage) {
-    // Same floating language as the egg card: a shadow that shrinks as the egg rises.
-    const int w = 24 - egg_lift * 4;
-    ui.fillRect(pet_x + 16 - w / 2, 88, w, 2, egg_lift ? 0x2124 : DIM);
+  // Each slot owns a lane and a label, and switching pets only changes which one the
+  // buttons drive. Slot 0 lives on the left, slot 1 on the right, so a pet never jumps
+  // lanes when you press P and is still standing where you left it when you come back.
+  constexpr int kLaneMin[2] = {8, 136};
+  constexpr int kLaneMax[2] = {64, 184};
+  for (int slot = 0; slot < 2; ++slot) {
+    if (slot == 1 && !partner_active) break;
+    const digiadv::LocalState& pet = (slot == static_cast<int>(active_slot)) ? state : partner;
+    if (pet.species == nullptr) continue;
+    const bool is_egg = pet.stage == 0;
+    int x = 0;
+    if (is_egg) {
+      // An egg floats in place: the field centre when it is alone, a half each when a
+      // second pet shares the screen (x+24 is the drawn centre of the 48 px sprite).
+      x = (partner_active ? (slot == 0 ? 36 : 156) : 96) + egg_wobble;
+      const int w = 24 - egg_lift * 4;
+      ui.fillRect(x + 16 - w / 2, 88, w, 2, egg_lift ? 0x2124 : DIM);
+    } else if (pet.sleeping) {
+      // While asleep the pet is DRAWN where it nodded off, even if the model moved on.
+      if (g_sleep_pet_x[slot] < 0)
+        g_sleep_pet_x[slot] = static_cast<int>(pet.pet_left_milli / 1000);
+      x = lane_x(g_sleep_pet_x[slot], kLaneMin[slot], kLaneMax[slot]);
+    } else {
+      g_sleep_pet_x[slot] = -1;
+      x = lane_x(static_cast<int>(pet.pet_left_milli / 1000), kLaneMin[slot], kLaneMax[slot]);
+    }
+    const int lift = is_egg ? egg_lift : (!pet.sleeping && pet.pet_hop ? -1 : 0);
+    home_pet(pet, x, 52 + lift);
+    if (pet.sleeping) sleep_letters(pet, x, 52);
+    if (partner_active) {
+      text_center(x + 16, 24, slot == 0 ? "P1" : "P2",
+                  slot == static_cast<int>(active_slot) ? CYAN : PALE);
+    }
   }
-  home_pet(state, pet_x, 52 + (egg_stage ? egg_lift : (!state.sleeping && state.pet_hop ? -1 : 0)));
   // Persistent piles are swept away one by one as the animated broom crosses them.
   const int broom_x = g_dirt_cleaning ? dirt_broom_x(millis()) : -1000;
   for (int i = 0; i < static_cast<int>(g_dirt); ++i) {
@@ -2675,7 +2673,6 @@ void home() {
     draw_dirt_pile(kDirtX[i], 99, swept_columns);
   }
   draw_dirt_broom(millis());
-  if (state.sleeping) sleep_letters(state, pet_x, 52);
   // 0 status, 1 feed, 2 training, 3 battle, 4 sleep, 5 registry, 6 settings.
   const bool egg = state.stage == 0;
   // Full-width plate under the strip (owner: a sliver of the background peeked out at the
@@ -5126,15 +5123,20 @@ void egg_select() {
   // useful on a locked egg: the bonus line used to replace the condition, which left
   // "LOCKED" with no visible reason.
   const char* hint = egg_unlock_hint(state.cursor % count);
-  const bool show_bonus = state.origin_egg_id < digiadv::egg_count() || state.traited_egg_pending;
+  // The trait belongs to one egg (canon: it raises "the Digimon that hatches from
+  // it"), so the bonus line is printed only on the egg that carries it. Showing it on
+  // every card made a trait look like a profile-wide stat.
+  const bool show_bonus = state.traited_egg_pending &&
+      state.traited_egg_id < digiadv::egg_count() &&
+      state.traited_egg_id == state.cursor % count;
   int info_y = 78;
   if (!unlocked && hint != nullptr) {
     text(6, info_y, hint, DIM);
     info_y += 14;
   }
   if (show_bonus) {
-    textf(6, info_y, state.trait_power != 0 ? YELLOW : DIM, "POWER BONUS +%u",
-          static_cast<unsigned>(state.trait_power));
+    textf(6, info_y, YELLOW, "POWER BONUS +%u",
+          static_cast<unsigned>(state.traited_egg_bonus));
   }
 
   // The egg itself, large on the right, with the small idle animation the device shows:

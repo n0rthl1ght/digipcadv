@@ -305,8 +305,11 @@ struct LocalState {
   const char* mode_form = nullptr;
   // Version slots opened by battling another device version (bit 0 = slot 6).
   std::uint8_t slots_unlocked = 0;
-  // Set when a death awarded a traited egg, with the power it will grant.
+  // A traited egg belongs to the Digitama it was granted for, not to the pet: the
+  // canon says the bonus raises "the Digimon that hatches from it", so the trait is
+  // stored as an egg id plus its value and is spent when that egg is chosen.
   bool traited_egg_pending = false;
+  std::uint8_t traited_egg_id = 0xFF;
   std::uint16_t traited_egg_bonus = 0;
   // Injuries taken in the current form; the death rule counts these.
   std::uint16_t injuries = 0;
@@ -455,7 +458,6 @@ enum class EggProduct {
 
 struct EggConfig {
   std::uint8_t min_stage = 4;              // owner-adjusted Pendulum eligibility: Stage IV+
-  std::uint8_t dmc_chance_percent = 30;    // "30% chance" (DMC)
   std::uint32_t pendulum_min_win_permille = 600;  // "Win Ratio is 60% or higher"
   std::uint32_t trait_hours = 48;          // "at least 48 hours in its current form"
 };
@@ -469,9 +471,10 @@ struct EggContext {
   std::uint32_t win_ratio_permille = 0;
 };
 
-// Power bonus applied to a traited egg. This project combines Pendulum Color's
-// death eligibility with Digital Monster Color's +5/+8/+15/+25 stage table.
-std::uint16_t traited_power_bonus(std::uint8_t hatch_stage, EggProduct product);
+// Power bonus a traited egg grants. Digital Monster Color publishes the table, and
+// the value keys off the DYING pet's stage: "5, 8, 15 and 25 for Stages III, IV, V and
+// VI respectively". It is a fixed value per egg, never an addition to an older trait.
+std::uint16_t traited_power_bonus(std::uint8_t dying_stage);
 
 // Decides whether the death produced a traited egg.
 // DMC rolls its 30%; Pendulum is deterministic and needs all three conditions.
@@ -687,7 +690,7 @@ bool disturb_sleep(LocalState& state);
 // NVS without depending on the struct in memory. Pointers are not stored: the
 // species name travels as a fixed 24-byte field.
 constexpr std::size_t kSaveSize = 216;
-constexpr std::uint16_t kSaveVersion = 25;
+constexpr std::uint16_t kSaveVersion = 26;
 
 std::size_t serialize_state(const LocalState& state, std::uint8_t* buffer,
                             std::size_t size);
