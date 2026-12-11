@@ -13,6 +13,7 @@
 #include "digiadv_mode_changes.h"
 #include "training_cjk_glyphs.h"
 #include "digiadv_items.h"
+#include "digiadv_link_build.h"   // build fingerprint, logged at boot
 #include "digiadv_battle.h"  // BattleForm + battle_form_by_name
 #include <Preferences.h>
 #include "digiadv_original_home_icons.h"
@@ -8048,6 +8049,13 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
     ESP_LOGI("digiadv", "sd retry at 10 MHz -> %s", sprite.sd_available ? "ok" : "failed");
   }
   g_sd_mhz = sd_mhz;
+  // The SD log is the only place a player can read which firmware is running, and a
+  // build mismatch has already been mistaken for an unfixed bug. Fingerprint plus save
+  // version identify the image exactly.
+  log_event("boot fp=0x%08lX save=%u eggs=%u",
+            static_cast<unsigned long>(digiadv::kExpectedBuildFingerprint),
+            static_cast<unsigned>(digiadv::kSaveVersion),
+            static_cast<unsigned>(digiadv::egg_count()));
   ESP_LOGI("digiadv", "sd mount at 25 MHz -> %s", sprite.sd_available ? "ok" : "failed");
   // One-time card inventory: "pictures do not load" is nearly always a path or layout
   // problem, and reading it off the log beats guessing from the screen.
