@@ -464,11 +464,10 @@ bool apply_jogress(LocalState& state, const char* self, const char* to,
   return true;
 }
 
-namespace {
 // The egg a species came from, found by walking the evolution table forward from each
 // Digitama. A pet that never went through choose_egg (console species/stage, a legacy
-// save) has origin_egg_id == 0xFF, and the trait used to be filed under that unknown id:
-// it was granted, never shown on any card and never spendable.
+// save) carries origin_egg_id == 0xFF; without this lookup the death animation and the
+// trait both fell back to the generic egg instead of the Digitama the player picked.
 std::uint8_t egg_id_for_species(const char* species) {
   if (species == nullptr) return 0xFF;
   constexpr std::size_t kQueueMax = 1024;
@@ -498,7 +497,6 @@ std::uint8_t egg_id_for_species(const char* species) {
   }
   return 0xFF;
 }
-}  // namespace
 
 std::uint16_t traited_power_bonus(std::uint8_t dying_stage) {
   // Digital Monster Color FAQ, quoted: the traited egg "will increase the power of the
@@ -609,7 +607,9 @@ bool check_death(const LocalState& state, EggProduct product, const DeathConfig&
 }
 
 void dye_and_reset(LocalState& state, EggProduct product, const EggConfig& config) {
-  const std::uint8_t origin_egg_id = state.origin_egg_id;
+  const char* dying_species = state.species;
+  std::uint8_t origin_egg_id = state.origin_egg_id;
+  if (origin_egg_id >= egg_count()) origin_egg_id = egg_id_for_species(dying_species);
   EggContext context;
   context.stage = static_cast<std::uint8_t>(state.stage);
   // Reaching the next-stage gate without evolving counts as "failed" for IV/V.

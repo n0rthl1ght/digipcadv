@@ -750,6 +750,11 @@ std::uint8_t effort_hearts(const LocalState& state);
 
 std::size_t egg_count();
 const char* egg_name_at(std::size_t index);
+// The Digitama a species descends from, found by walking the evolution table forward
+// from each egg. Returns 0xFF when the species is not on any egg's line. Used when a
+// save has no recorded lineage (origin_egg_id == 0xFF) so the death screen, the trait
+// and the picker still name the right egg instead of the generic one.
+std::uint8_t egg_id_for_species(const char* species);
 // The Baby I that hatches out of this Digitama, from the evolution graph.
 const char* egg_hatch_target(const char* egg_name);
 bool is_egg_species(const char* name);

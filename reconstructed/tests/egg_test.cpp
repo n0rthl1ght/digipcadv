@@ -32,6 +32,19 @@ extern "C" int run_tests() {
   check(!traited_egg_awarded(a, low, EggProduct::DigitalMonsterColor, cfg), 7);
   check(!a.traited_egg_pending, 8);
 
+  // A lineage the save lost is rebuilt from the species, so the death screen can form
+  // the Digitama the player actually picked instead of the generic built-in egg.
+  {
+    LocalState lost;
+    set_species(lost, "Agumon");
+    lost.stage = 3;
+    lost.origin_egg_id = 0xFF;
+    dye_and_reset(lost, EggProduct::PendulumColor, cfg);
+    check(lost.origin_egg_id < egg_count(), 79);
+    check(egg_id_for_species("Agumon") == lost.origin_egg_id, 80);
+    check(egg_id_for_species("Not A Digimon") == 0xFF, 81);
+  }
+
   // A pet whose egg was never recorded still files its trait against the right egg,
   // resolved from its species: an Ultimate that came from Ver.1 gets Ver.1's Digitama.
   {

@@ -4866,10 +4866,15 @@ void evo_screen() {
       ? (pct >= 100 ? "DIGITAMA FORMED" : "LIFE CYCLE ENDING")
       : (pct >= 100 ? "EVOLUTION COMPLETE" : "REBUILDING DATA STRUCTURE"), kOrange);
   if (g_evo.death && pct >= 100) {
-    const char* egg_name = state.origin_egg_id < digiadv::egg_count()
-        ? digiadv::egg_name_at(state.origin_egg_id) : "Digitama";
+    // The animation and the caption must name the same egg, and the bonus shown here is
+    // the one just granted to that egg, not the pet's old power.
+    const char* egg_name = g_evo.death_egg_id < digiadv::egg_count()
+        ? digiadv::egg_name_at(g_evo.death_egg_id)
+        : (state.origin_egg_id < digiadv::egg_count()
+               ? digiadv::egg_name_at(state.origin_egg_id) : "Digitama");
     text_center(120, 92, egg_name, PALE);
-    textf(6, 104, YELLOW, "POWER BONUS +%u", static_cast<unsigned>(state.trait_power));
+    const unsigned bonus = state.traited_egg_pending ? state.traited_egg_bonus : 0u;
+    textf(6, 104, YELLOW, "POWER BONUS +%u", bonus);
   } else {
     char pct_text[8];
     snprintf(pct_text, sizeof(pct_text), "%u%%", static_cast<unsigned>(pct));
@@ -8151,7 +8156,11 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
         if (cause != digiadv::DeathCause::None) {
           char dying_species[28] = {0};
           const auto dying_stage = state.stage;
-          const auto dying_egg_id = state.origin_egg_id;
+          // Old saves and console-built pets have no recorded lineage; resolve the egg
+          // from the species so the death screen forms the Digitama actually chosen
+          // instead of the generic built-in egg.
+          std::uint8_t dying_egg_id = state.origin_egg_id;
+          if (dying_egg_id >= digiadv::egg_count()) dying_egg_id = digiadv::egg_id_for_species(state.species);
           const char* cause_name = cause == digiadv::DeathCause::Injuries ? "injuries" :
               cause == digiadv::DeathCause::StarvationCount ? "starvation-count" :
               cause == digiadv::DeathCause::InjuredTooLong ? "injured-too-long" :
