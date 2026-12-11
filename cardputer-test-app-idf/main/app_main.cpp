@@ -32,7 +32,8 @@ using digiadv::LocalScreen;
 using digiadv::LocalState;
 using digiadv::TrainingMode;
 LocalState state;
-extern std::uint8_t g_dirt;
+extern std::uint8_t g_dirt[2];
+std::uint8_t dirt_total();
 cardputer_test::AppState sprite;
 M5Canvas ui(&M5Cardputer.Display);
 uint32_t last_frame_ms = 0;
@@ -79,7 +80,7 @@ void set_display_off(bool off);
 void wake_display_for_led_indication();
 
 bool adv_indication_active() {
-  const bool condition_alert = state.injured || g_dirt > 0;
+  const bool condition_alert = state.injured || dirt_total() > 0;
   return M5.getBoard() == m5::board_t::board_M5CardputerADV && g_led_enabled &&
          (g_led_event != LedEvent::None ||
           (condition_alert && !g_condition_led_acknowledged));
@@ -152,7 +153,7 @@ void led_event(LedEvent event) {
 
 void acknowledge_event_led() {
   if (M5.getBoard() == m5::board_t::board_M5CardputerADV &&
-      (state.injured || g_dirt > 0)) {
+      (state.injured || dirt_total() > 0)) {
     g_condition_led_acknowledged = true;
   }
   // The stamina light is not acknowledged by a key: it stays while the pet has no
@@ -167,7 +168,7 @@ void acknowledge_event_led() {
 }
 
 void tick_event_led() {
-  const bool condition_alert = state.injured || g_dirt > 0;
+  const bool condition_alert = state.injured || dirt_total() > 0;
   if (!condition_alert) g_condition_led_acknowledged = false;
   const bool condition_indicating = condition_alert &&
       (M5.getBoard() != m5::board_t::board_M5CardputerADV ||
@@ -215,12 +216,12 @@ void tick_event_led() {
       // Condition alerts are not acknowledged by a key: they remain until the
       // matching care action clears the condition. If both are active, alternate
       // so neither the injury nor the unclean floor is hidden indefinitely.
-      if (condition_indicating && state.injured && g_dirt > 0) {
+      if (condition_indicating && state.injured && dirt_total() > 0) {
         if ((millis() / 1200u) % 2u == 0u) { r = 255; g = 255; b = 255; }
         else { r = 220; b = 255; }
       } else if (condition_indicating && state.injured) {
         r = 255; g = 255; b = 255;
-      } else if (condition_indicating && g_dirt > 0) {
+      } else if (condition_indicating && dirt_total() > 0) {
         r = 220; b = 255;
       }
       break;
@@ -1300,13 +1301,20 @@ void update_egg_unlocks() {
 // merely because its species pointer is temporarily null.
 bool g_primary_pet_record_present = false;
 
-// Droppings: the device accumulates dirt and needs C to clean it. The counter is
-// stored next to the pets rather than inside the save record, so the record layout
-// stays untouched.
-std::uint8_t g_dirt = 0;
+// Droppings: the device accumulates dirt and needs C to clean it. Each pet soils its
+// own half of the floor — a shared counter hid the second pet's mess behind the first
+// one's clean floor, and a sleeping pet blocked the other one from soiling at all.
+// Counts live next to the pets rather than inside the save record, so its layout stays
+// untouched.
+std::uint8_t g_dirt[2] = {0, 0};
 constexpr std::uint8_t kDirtMax = 4;
-std::uint32_t g_dirt_next_ms = 0;              // when the next dropping appears
-constexpr int kDirtX[kDirtMax] = {30, 74, 150, 196};
+std::uint32_t g_dirt_next_ms[2] = {0, 0};       // when the next dropping appears
+// Slot 0 soils the left half, slot 1 the right half; the piles never sit on top of a
+// pet's own sprite because they are drawn on the floor line.
+constexpr int kDirtX[2][kDirtMax] = {{10, 34, 58, 82}, {132, 156, 180, 204}};
+std::uint8_t dirt_total() {
+  return static_cast<std::uint8_t>(g_dirt[0] + g_dirt[1]);
+}
 constexpr std::uint32_t kDirtCleanMs = 2200;
 bool g_dirt_cleaning = false;
 std::uint32_t g_dirt_clean_start_ms = 0;
@@ -1317,7 +1325,8 @@ constexpr std::uint32_t kDirtMaxMs = 40u * 60u * 1000u;
 
 void save_dirt() {
   if (!g_prefs.begin("digiadv", false)) return;
-  g_prefs.putUChar("dirt", g_dirt);
+  g_prefs.putUChar("dirt0", g_dirt[0]);
+  g_prefs.putUChar("dirt1", g_dirt[1]);
   g_prefs.end();
 }
 
@@ -1673,10 +1682,12 @@ void reset_progress() {
   g_reset_armed = false;
   g_sound = true;
   g_led_enabled = true;
-  g_dirt = 0;
+  g_dirt[0] = 0;
+  g_dirt[1] = 0;
   g_dirt_cleaning = false;
   g_dirt_clean_start_ms = 0;
-  g_dirt_next_ms = 0;
+  g_dirt_next_ms[0] = 0;
+  g_dirt_next_ms[1] = 0;
   if (g_prefs.begin("digiadv", false)) {
     g_prefs.clear();          // pets, slot2, sound, background: the whole namespace
     g_prefs.end();
@@ -1717,7 +1728,7 @@ std::size_t serialize_profile(std::uint8_t* out, std::size_t capacity) {
   out[6] = g_sound ? 1u : 0u;
   out[7] = g_led_enabled ? 1u : 0u;
   out[8] = g_bg_index;
-  out[9] = g_dirt;
+  out[9] = dirt_total();
   out[10] = static_cast<std::uint8_t>(g_life_wins & 0xFF);
   out[11] = static_cast<std::uint8_t>(g_life_wins >> 8);
   out[12] = static_cast<std::uint8_t>(g_life_battles & 0xFF);
@@ -1743,7 +1754,7 @@ bool apply_profile(const std::uint8_t* in, std::size_t length) {
   g_sound = in[6] != 0;
   g_led_enabled = in[7] != 0;
   g_bg_index = in[8] < kBgCount ? in[8] : 0;
-  g_dirt = in[9] <= kDirtMax ? in[9] : 0;
+  g_dirt[0] = in[9] <= kDirtMax ? in[9] : 0;   // legacy profile: one shared count
   g_life_wins = static_cast<std::uint16_t>(in[10] | (static_cast<std::uint16_t>(in[11]) << 8));
   g_life_battles = static_cast<std::uint16_t>(in[12] | (static_cast<std::uint16_t>(in[13]) << 8));
   g_life_max_stage = in[14] <= 6 ? in[14] : 0;
@@ -1829,7 +1840,8 @@ void load_pets() {
   active_slot = g_prefs.getUChar("active", 0);
   g_sound = g_prefs.getBool("sound", true);
   g_led_enabled = g_prefs.getBool("led", true);
-  g_dirt = g_prefs.getUChar("dirt", 0);
+  g_dirt[0] = g_prefs.getUChar("dirt0", g_prefs.getUChar("dirt", 0));
+  g_dirt[1] = g_prefs.getUChar("dirt1", 0);
   g_egg_unlock_mask = static_cast<std::uint16_t>(g_prefs.getUShort("eggopen", 0x0003u) | 0x0003u);
   g_egg_notice_mask = static_cast<std::uint16_t>(g_prefs.getUShort("eggpending", 0) &
                                                 g_egg_unlock_mask & kAllEggsMask);
@@ -1855,7 +1867,8 @@ void load_pets() {
                 static_cast<unsigned>(sizeof(g_seen_species)));
     }
   }
-  if (g_dirt > kDirtMax) g_dirt = kDirtMax;
+  if (g_dirt[0] > kDirtMax) g_dirt[0] = kDirtMax;
+  if (g_dirt[1] > kDirtMax) g_dirt[1] = kDirtMax;
   g_bg_index = g_prefs.getUChar("bg", 0);
   if (g_bg_index >= kBgCount) g_bg_index = 0;
   // The saved slot index decides which pet the player sees; the structs are
@@ -2673,12 +2686,17 @@ void home() {
     }
   }
   // Persistent piles are swept away one by one as the animated broom crosses them.
+  // Both halves are drawn and both are swept by the single broom pass.
   const int broom_x = g_dirt_cleaning ? dirt_broom_x(millis()) : -1000;
-  for (int i = 0; i < static_cast<int>(g_dirt); ++i) {
-    int swept_columns = g_dirt_cleaning ? broom_x - kDirtX[i] : 0;
-    if (swept_columns < 0) swept_columns = 0;
-    if (swept_columns >= 23) continue;
-    draw_dirt_pile(kDirtX[i], 99, swept_columns);
+  for (int slot = 0; slot < 2; ++slot) {
+    if (slot == 1 && !partner_active) break;
+    for (int i = 0; i < static_cast<int>(g_dirt[slot]); ++i) {
+      const int x = kDirtX[slot][i];
+      int swept_columns = g_dirt_cleaning ? broom_x - x : 0;
+      if (swept_columns < 0) swept_columns = 0;
+      if (swept_columns >= 23) continue;
+      draw_dirt_pile(x, 99, swept_columns);
+    }
   }
   draw_dirt_broom(millis());
   // 0 status, 1 feed, 2 training, 3 battle, 4 sleep, 5 registry, 6 settings.
@@ -7589,7 +7607,7 @@ void key(char k) {
       set_message("CLEAN FROM HOME", 1000);
     } else if (g_dirt_cleaning) {
       // Ignore key-repeat while one sweep animation is running.
-    } else if (g_dirt > 0) {
+    } else if (dirt_total() > 0) {
       g_dirt_cleaning = true;
       g_dirt_clean_start_ms = millis();
       last_dirt_animation_ms = g_dirt_clean_start_ms;
@@ -8444,8 +8462,10 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
           const std::uint32_t now_ms = millis();
           if (g_dirt_cleaning && now_ms - g_dirt_clean_start_ms >= kDirtCleanMs) {
             g_dirt_cleaning = false;
-            g_dirt = 0;
-            g_dirt_next_ms = 0;
+            g_dirt[0] = 0;
+            g_dirt[1] = 0;
+            g_dirt_next_ms[0] = 0;
+            g_dirt_next_ms[1] = 0;
             save_dirt();
             log_event("cleaned");
             set_message("ENVIRONMENT CLEANED", 1500);
@@ -8453,22 +8473,37 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
           }
           // The owner supplied an original-device capture: add the reconstructed
           // pile immediately at its final pose; no spawn animation is used.
-          if (!g_dirt_cleaning && state.stage != 0 && g_dirt < kDirtMax) {
-            const std::uint32_t jitter = (now_ms * 1103515245u + 12345u) >> 8;
+          // Each pet soils its own half on its own clock. A sleeping pet does not soil,
+          // but it no longer stops the other one either.
+          for (int slot = 0; slot < 2; ++slot) {
+            if (slot == 1 && !partner_active) break;
+            digiadv::LocalState& pet = slot == 0 ? state : partner;
+            if (g_dirt_cleaning || pet.stage == 0 || g_dirt[slot] >= kDirtMax) continue;
+            const std::uint32_t jitter =
+                ((now_ms + static_cast<std::uint32_t>(slot) * 7919u) * 1103515245u + 12345u) >> 8;
             const std::uint32_t wait = kDirtMinMs + jitter % (kDirtMaxMs - kDirtMinMs);
-            if (g_dirt_next_ms == 0) g_dirt_next_ms = now_ms + wait;
-            else if (!state.sleeping && time_reached(now_ms, g_dirt_next_ms)) {
-              ++g_dirt;
+            if (g_dirt_next_ms[slot] == 0) g_dirt_next_ms[slot] = now_ms + wait;
+            else if (!pet.sleeping && time_reached(now_ms, g_dirt_next_ms[slot])) {
+              ++g_dirt[slot];
               save_dirt();
-              log_event("droppings %u", static_cast<unsigned>(g_dirt));
-              // Filling the floor is one care mistake, not one per later event.
-              if (g_dirt >= kDirtMax) {
-                if (state.mistakes < 255) ++state.mistakes;
-                save_pets();
-                log_event("dirty floor: care mistake %u", static_cast<unsigned>(state.mistakes));
-                set_message("DIRTY FLOOR: -1 CONDITION", 2000);
+              log_event("droppings slot=%d count=%u", slot,
+                        static_cast<unsigned>(g_dirt[slot]));
+              if (slot == 1) {
+                // The whole point of the split: a mess in the second half has to be
+                // noticeable while the first pet is the one on screen.
+                set_message("P2 MESSED THE FLOOR", 4000);
+                led_event(LedEvent::Need);
               }
-              g_dirt_next_ms = now_ms + wait;
+              // Filling a half is one care mistake for its owner, not one per later event.
+              if (g_dirt[slot] >= kDirtMax) {
+                if (pet.mistakes < 255) ++pet.mistakes;
+                save_pets();
+                log_event("dirty floor slot=%d: care mistake %u", slot,
+                          static_cast<unsigned>(pet.mistakes));
+                set_message(slot == 0 ? "DIRTY FLOOR: -1 CONDITION"
+                                      : "P2 DIRTY FLOOR: -1 CONDITION", 2500);
+              }
+              g_dirt_next_ms[slot] = now_ms + wait;
             }
           }
           if (partner_active) {
