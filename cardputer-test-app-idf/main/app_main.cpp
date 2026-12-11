@@ -8117,10 +8117,13 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
   // The SD log is the only place a player can read which firmware is running, and a
   // build mismatch has already been mistaken for an unfixed bug. Fingerprint plus save
   // version identify the image exactly.
-  log_event("boot fp=0x%08lX save=%u eggs=%u",
+  // The compile stamp is the only thing that tells two builds with the same link
+  // fingerprint apart, and "the fix is not there" has twice turned out to be a stale
+  // flash.
+  log_event("boot fp=0x%08lX save=%u eggs=%u build=%s %s",
             static_cast<unsigned long>(digiadv::kExpectedBuildFingerprint),
             static_cast<unsigned>(digiadv::kSaveVersion),
-            static_cast<unsigned>(digiadv::egg_count()));
+            static_cast<unsigned>(digiadv::egg_count()), __DATE__, __TIME__);
   ESP_LOGI("digiadv", "sd mount at 25 MHz -> %s", sprite.sd_available ? "ok" : "failed");
   // One-time card inventory: "pictures do not load" is nearly always a path or layout
   // problem, and reading it off the log beats guessing from the screen.
