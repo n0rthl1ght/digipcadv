@@ -7235,7 +7235,13 @@ void key(char k) {
       g_evo.active = false;
       g_evo.started = false;
       g_evo.death = false;
-      if (was_death) {
+      if (was_death && g_evo.from_partner) {
+        // The second slot died: the active pet needs nothing, the empty slot is picked
+        // again from Library -> Partner.
+        state.screen = LocalScreen::Home;
+        set_message("P2 DIED: PICK A NEW DIGITAMA", 8000);
+        save_pets();
+      } else if (was_death) {
         state.cursor = state.origin_egg_id < digiadv::egg_count()
             ? state.origin_egg_id : 0;
         state.screen = LocalScreen::EggSelect;
@@ -8267,7 +8273,12 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
           snprintf(partner_hatch_from, sizeof(partner_hatch_from), "%s", partner.species);
           if (digiadv::tick_hatch(partner, evo_dt, digiadv::egg_hatch_target(partner.species))) {
             log_event("partner hatched %s", partner.species);
-            evo_enqueue(partner_hatch_from, partner.species, partner.stage);
+            evo_enqueue(partner_hatch_from, partner.species, partner.stage, false, 0xFF, true);
+            led_event(LedEvent::Evolution);
+            static char hatch_notice[40];
+            snprintf(hatch_notice, sizeof(hatch_notice), "P2 HATCHED: %s", partner.species);
+            set_message(hatch_notice, 6000);
+            beep_forced_twice();
             save_pets();
           }
         }
@@ -8333,9 +8344,60 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
           }
         }
         if (partner_active) {
+          // Everything the active pet can report has to be reported for the second one
+          // too: a call light nobody sees is a care mistake nobody can prevent, and an
+          // exhausted pet that falls asleep silently looks like a bug.
+          const bool partner_was_calling = digiadv::needs_calling(partner);
+          const std::uint8_t partner_energy_before = partner.energy;
           digiadv::tick_needs(partner, evo_dt);
           digiadv::tick_sleep(partner, evo_dt);
           digiadv::tick_death_clock(partner, evo_dt);
+          if (!partner_was_calling && digiadv::needs_calling(partner)) {
+            beep();
+            led_event(LedEvent::Need);
+            set_message("P2 NEEDS CARE", 6000);
+            log_event("partner calling");
+          }
+          if (partner_energy_before > 0 && partner.energy == 0) {
+            led_event(LedEvent::Tired);
+            set_message("P2 IS TIRED: RESTING", 6000);
+            log_event("partner stamina empty");
+          }
+          // The second pet dies on its own clock as well. Without this check it was
+          // immortal: its health clocks ran, but nothing ever asked whether it died.
+          const auto partner_cause = digiadv::death_cause(partner, kEggProduct);
+          if (partner_cause != digiadv::DeathCause::None) {
+            char partner_species[28] = {0};
+            if (partner.species != nullptr)
+              snprintf(partner_species, sizeof(partner_species), "%s", partner.species);
+            std::uint8_t partner_egg = partner.origin_egg_id;
+            if (partner_egg >= digiadv::egg_count())
+              partner_egg = digiadv::egg_id_for_species(partner.species);
+            const char* cause_name = partner_cause == digiadv::DeathCause::Injuries ? "injuries" :
+                partner_cause == digiadv::DeathCause::StarvationCount ? "starvation-count" :
+                partner_cause == digiadv::DeathCause::InjuredTooLong ? "injured-too-long" : "unknown";
+            const std::uint32_t form_hours = partner.stage_timer_ms / 3600000u;
+            const std::uint32_t ratio = digiadv::win_ratio_permille(partner);
+            log_event("partner death cause=%s stage=%u species=%s hours=%lu ratio=%lu",
+                      cause_name, static_cast<unsigned>(partner.stage),
+                      partner_species[0] ? partner_species : "-",
+                      static_cast<unsigned long>(form_hours),
+                      static_cast<unsigned long>(ratio));
+            digiadv::dye_and_reset(partner, kEggProduct);
+            log_event("partner trait pending=%u egg=%u bonus=%u",
+                      partner.traited_egg_pending ? 1u : 0u,
+                      static_cast<unsigned>(partner.traited_egg_id),
+                      static_cast<unsigned>(partner.traited_egg_bonus));
+            evo_enqueue(partner_species, "", 0, true, partner_egg, true);
+            led_event(LedEvent::Death);
+            beep_forced();
+            set_message("P2 DIED: DIGITAMA FORMED", 8000);
+            // The slot is emptied instead of silently holding a pet with no form; a new
+            // partner Digitama is picked from Library -> Partner.
+            partner_active = false;
+            save_pets();
+            if (g_evo.active) { draw(); continue; }
+          }
         }
         const bool status_energy_changed = g_status_view_partner && partner_active
             ? partner.energy != partner_energy_before_needs_tick
