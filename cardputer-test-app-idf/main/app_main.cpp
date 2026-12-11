@@ -260,6 +260,9 @@ struct EvoFx {
   bool active = false;
   bool started = false;
   bool death = false;
+  // The second pet can evolve while the player is looking at the first one; the screen
+  // then has to say whose evolution it is showing.
+  bool from_partner = false;
   // Freeze the chosen lineage for the death animation before the live state is reset.
   std::uint8_t death_egg_id = 0xFF;
   std::uint32_t start_ms = 0;
@@ -278,6 +281,7 @@ struct EvoRequest {
   std::uint8_t to_stage = 0;
   bool death = false;
   std::uint8_t death_egg_id = 0xFF;
+  bool from_partner = false;
 };
 constexpr int kEvoQueueLen = 4;
 EvoRequest g_evo_queue[kEvoQueueLen];
@@ -285,6 +289,7 @@ int g_evo_queue_head = 0;
 int g_evo_queue_count = 0;
 
 void evo_start_request(const EvoRequest& request) {
+  g_evo.from_partner = request.from_partner;
   g_evo.death = request.death;
   g_evo.death_egg_id = request.death_egg_id;
   snprintf(g_evo.from, sizeof(g_evo.from), "%s", request.from);
@@ -297,13 +302,15 @@ void evo_start_request(const EvoRequest& request) {
 
 // Adds a request and, when nothing is playing, starts it immediately.
 void evo_enqueue(const char* from, const char* to, std::uint8_t to_stage,
-                 bool death = false, std::uint8_t death_egg_id = 0xFF) {
+                 bool death = false, std::uint8_t death_egg_id = 0xFF,
+                 bool from_partner = false) {
   EvoRequest request;
   snprintf(request.from, sizeof(request.from), "%s", from != nullptr ? from : "");
   snprintf(request.to, sizeof(request.to), "%s", to != nullptr ? to : "");
   request.to_stage = to_stage;
   request.death = death;
   request.death_egg_id = death_egg_id;
+  request.from_partner = from_partner;
   if (!g_evo.active && g_evo_queue_count == 0) {
     evo_start_request(request);
     return;
@@ -4866,6 +4873,9 @@ void evo_screen() {
   text_center(120, 4, g_evo.death
       ? (pct >= 100 ? "DIGITAMA FORMED" : "LIFE CYCLE ENDING")
       : (pct >= 100 ? "EVOLUTION COMPLETE" : "REBUILDING DATA STRUCTURE"), kOrange);
+  if (g_evo.from_partner && !g_evo.death) {
+    text(2, 4, "P2", CYAN);       // which pet this belongs to
+  }
   if (g_evo.death && pct >= 100) {
     // The animation and the caption must name the same egg, and the bonus shown here is
     // the one just granted to that egg, not the pet's old power.
@@ -8130,7 +8140,13 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
       state.screen = LocalScreen::EggSelect;
       draw();
     }
-    if (g_evo.active && state.screen == LocalScreen::Home && !g_evo.started) {
+    // A run in progress must not be cut, but any other screen can give way to the
+    // sequence: otherwise an evolution that landed in a menu stayed invisible until the
+    // player happened to walk back to Home.
+    const bool session_screen = state.screen == LocalScreen::BattleGame ||
+        state.screen == LocalScreen::TrainingGame || state.screen == LocalScreen::Link;
+    if (g_evo.active && !g_evo.started && !session_screen) {
+      if (state.screen != LocalScreen::Home) state.screen = LocalScreen::Home;
       g_evo.started = true;
       g_evo.start_ms = millis();
       draw();
@@ -8338,10 +8354,19 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
           // silent, and when both aged at once only one animation was ever seen.
           if (partner.species != nullptr && partner_before[0] != '\0' &&
               strcmp(partner_before, partner.species) != 0) {
-            evo_enqueue(partner_before, partner.species, partner.stage);
+            evo_enqueue(partner_before, partner.species, partner.stage, false, 0xFF, true);
             log_event("partner evolved %s -> %s", partner_before, partner.species);
+            // The animation is full screen and only starts from Home, so the second pet
+            // could change form while the player was elsewhere and look like nothing
+            // happened. The LED fires either way, and a toast survives the wait.
+            led_event(LedEvent::Evolution);
+            // set_message stores the pointer, so the text has to outlive this frame.
+            static char notice[40];
+            snprintf(notice, sizeof(notice), "P2 EVOLVED: %s", partner.species);
+            set_message(notice, 6000);
             save_pets();
             beep_forced_twice();
+            if (!g_evo.started) { draw(); continue; }
           }
         }
       }
