@@ -3122,7 +3122,6 @@ void status() {
         push_text(DIM, "Mood not required yet");
       }
       push_text(PALE, "");
-      push_text(YELLOW, "Evolves to");
       push_rule();
       // Count first: the widest forms have ten ordinary branches, so a hard cap of six
       // silently hid real routes. Render what fits and state the remainder instead of
@@ -3131,12 +3130,27 @@ void status() {
       int shown = 0;
       char last_branch_name[28] = {0};
       int branch_total = 0;
+      int form_total = 0;
       for (std::size_t i = 0; i < digiadv::evolution_rule_count(); ++i) {
         const digiadv::EvolutionRule& r = digiadv::kEvolutionRules[i];
         if (s.species == nullptr) break;
         if (!same_species_name(r.from, s.species)) continue;
         if (digiadv::evolution_requires_jogress(r.from, r.to)) continue;
         ++branch_total;
+        bool seen = false;
+        for (std::size_t j = 0; j < i; ++j) {
+          const digiadv::EvolutionRule& earlier = digiadv::kEvolutionRules[j];
+          if (!same_species_name(earlier.from, r.from)) continue;
+          if (same_species_name(earlier.to, r.to)) { seen = true; break; }
+        }
+        if (!seen) ++form_total;
+      }
+      // The count belongs on screen: the card lists the forms, and "5 entries" against a
+      // card's 10 is impossible to settle by eye without it.
+      {
+        char heading[28];
+        snprintf(heading, sizeof(heading), "Evolves to (%d forms)", form_total);
+        push_text(YELLOW, heading);
       }
       for (std::size_t i = 0;
            i < digiadv::evolution_rule_count() && shown < kMaxBranches; ++i) {
