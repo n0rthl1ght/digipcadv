@@ -132,6 +132,25 @@ else
   bad "firmware build"; tail -15 /tmp/check_build.log
 fi
 
+step "6b. launcher image"
+# M5 Launcher installs ONE merged image, and that file is produced by a separate
+# script. It is not part of idf.py build, so every archive that shipped after a change
+# carried the launcher from the day it was last merged — which is exactly how a fixed
+# app kept running old code on the device. Rebuild it here and prove it carries the
+# current app before the sweep can pass.
+APP=cardputer-test-app-idf/build/digipcadv.bin
+if ./tools/make_launcher_bin.sh >/tmp/check_launcher.log 2>&1; then
+  app_size=$(stat -c%s "$APP")
+  if cmp -s <(dd if=cardputer-test-app-idf/build/digipcadv-launcher.bin bs=1 \
+                skip=$((0x10000)) count="$app_size" status=none) "$APP"; then
+    ok "merged image carries the current app ($app_size bytes)"
+  else
+    bad "merged image does not carry the current app"
+  fi
+else
+  bad "launcher merge"; tail -8 /tmp/check_launcher.log
+fi
+
 printf '\n===================================\n'
 if [ "$fails" -eq 0 ]; then
   echo "RESULT: all checks passed"
