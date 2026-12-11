@@ -170,6 +170,12 @@ void acknowledge_event_led() {
 void tick_event_led() {
   const bool condition_alert = state.injured || dirt_total() > 0;
   if (!condition_alert) g_condition_led_acknowledged = false;
+  // More mess is a new condition: an acknowledgement given for an earlier pile must not
+  // keep the violet light off, or the second pet's dropping would go unnoticed.
+  static std::uint8_t last_dirt_total = 0;
+  const std::uint8_t dirt_now = dirt_total();
+  if (dirt_now > last_dirt_total) g_condition_led_acknowledged = false;
+  last_dirt_total = dirt_now;
   const bool condition_indicating = condition_alert &&
       (M5.getBoard() != m5::board_t::board_M5CardputerADV ||
        !g_condition_led_acknowledged);
@@ -8490,9 +8496,10 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
                         static_cast<unsigned>(g_dirt[slot]));
               if (slot == 1) {
                 // The whole point of the split: a mess in the second half has to be
-                // noticeable while the first pet is the one on screen.
+                // noticeable while the first pet is the one on screen. The floor has
+                // its own violet indication (LedEvent::None + dirt), so the amber
+                // hunger blink must not be borrowed for it.
                 set_message("P2 MESSED THE FLOOR", 4000);
-                led_event(LedEvent::Need);
               }
               // Filling a half is one care mistake for its owner, not one per later event.
               if (g_dirt[slot] >= kDirtMax) {
