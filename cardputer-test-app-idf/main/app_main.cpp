@@ -3168,10 +3168,16 @@ void status() {
         // printed once and the rest read "or", so a five-way route does not look like
         // five different forms.
         const char* previous_to = shown > 0 ? last_branch_name : nullptr;
+        const char* shown_name = species_is_discovered(rule.to) ? rule.to : "???";
         if (previous_to != nullptr && same_species_name(previous_to, rule.to)) {
-          push("or");
+          // An alternative of the same form. The marker carries the name too: a bare
+          // "or" next to an undiscovered "???" read as if a second, nameless form
+          // existed.
+          char alt[32];
+          snprintf(alt, sizeof(alt), "or %s", shown_name);
+          push(alt);
         } else {
-          push(species_is_discovered(rule.to) ? rule.to : "???");
+          push(shown_name);
           snprintf(last_branch_name, sizeof(last_branch_name), "%s", rule.to);
         }
         // Which Digitama this branch belongs to, and whether the pet on screen has it.
