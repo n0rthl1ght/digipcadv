@@ -8124,6 +8124,18 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
             static_cast<unsigned long>(digiadv::kExpectedBuildFingerprint),
             static_cast<unsigned>(digiadv::kSaveVersion),
             static_cast<unsigned>(digiadv::egg_count()), __DATE__, __TIME__);
+  // Which Digitama the game believes each slot came from. An old save has no lineage at
+  // all (0xFF) and the resolver guesses it from the species, so a wrong egg family here
+  // explains branches that look missing or wrongly unavailable.
+  {
+    const auto egg_label = [](const digiadv::LocalState& pet) -> const char* {
+      std::uint8_t id = pet.origin_egg_id;
+      if (id >= digiadv::egg_count()) id = digiadv::egg_id_for_species(pet.species);
+      return id < digiadv::egg_count() ? digiadv::egg_name_at(id) : "unknown";
+    };
+    log_event("lineage p1=%s p2=%s", egg_label(state),
+              partner_active ? egg_label(partner) : "-");
+  }
   ESP_LOGI("digiadv", "sd mount at 25 MHz -> %s", sprite.sd_available ? "ok" : "failed");
   // One-time card inventory: "pictures do not load" is nearly always a path or layout
   // problem, and reading it off the log beats guessing from the screen.
