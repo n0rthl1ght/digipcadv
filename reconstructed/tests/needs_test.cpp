@@ -249,5 +249,29 @@ extern "C" int run_tests() {
     check(condition_hearts(hurt) == before + 2, 35);  // a second hour costs a second
   }
 
+  // --- Baby I eats at a playable rate -------------------------------------
+  // The published card gives a three-minute heart, which is fine on the device where
+  // Baby I lasts ten minutes. Our 1 -> 2 gate keeps it for thirty, so the interval is
+  // stretched there and nowhere else: a heart takes six minutes, the meter lasts 24.
+  {
+    LocalState baby;
+    baby.stage = 1;
+    set_species(baby, "Botamon");
+    tick_needs(baby, 5u * 60u * 1000u);
+    check(baby.hunger_hearts > 75 && baby.hunger_hearts < 100, 60);   // inside the first heart
+    tick_needs(baby, 60u * 1000u);
+    check(baby.hunger_hearts == 75, 61);    // six minutes: one whole heart
+    tick_needs(baby, 18u * 60u * 1000u);
+    check(baby.hunger_hearts == 0 && baby.hunger_call, 62);   // empty at 24 minutes
+    // Baby II keeps the published 30-minute heart unchanged.
+    LocalState toddler;
+    toddler.stage = 2;
+    set_species(toddler, "Koromon");
+    tick_needs(toddler, 29u * 60u * 1000u);
+    check(toddler.hunger_hearts > 75 && toddler.hunger_hearts < 100, 63);
+    tick_needs(toddler, 60u * 1000u);
+    check(toddler.hunger_hearts == 75, 64);
+  }
+
   return failures ? 1 : 0;
 }

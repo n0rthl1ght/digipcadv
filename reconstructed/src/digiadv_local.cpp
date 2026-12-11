@@ -1946,10 +1946,23 @@ std::uint8_t fullness_to_hearts(std::uint8_t fullness) {
 }
 
 namespace {
+// The DMC card prints a heart interval for a stage as it plays on the device. Baby I
+// lasts ten minutes there; our 1 -> 2 gate keeps it for thirty, so the printed
+// three-minute heart emptied the whole four-heart meter every twelve minutes and the
+// baby asked for food almost nonstop — the owner hit exactly that. The published rate
+// is therefore stretched for Baby I only: a heart every six minutes, a full meter in
+// twenty-four, so one feeding carries the stage while the meter still visibly moves.
+// Every other stage keeps its published interval unchanged.
+constexpr std::uint32_t kBabyOneHungerScale = 2;
+constexpr std::uint8_t kBabyOneStage = 1;
+
 std::uint32_t hunger_interval_for_stage(std::uint8_t stage) {
   for (std::size_t i = 0; i < stage_hunger_loss_rule_count(); ++i) {
-    if (kStageHungerLossRules[i].stage == stage)
-      return static_cast<std::uint32_t>(kStageHungerLossRules[i].minutes) * 60000u;
+    if (kStageHungerLossRules[i].stage == stage) {
+      std::uint32_t minutes = static_cast<std::uint32_t>(kStageHungerLossRules[i].minutes);
+      if (stage == kBabyOneStage) minutes *= kBabyOneHungerScale;
+      return minutes * 60000u;
+    }
   }
   return 0;  // eggs/unknown stages have no measured hunger interval
 }
