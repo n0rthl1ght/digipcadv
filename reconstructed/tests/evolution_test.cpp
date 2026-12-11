@@ -498,6 +498,30 @@ extern "C" int run_tests() {
     check(slot_unlocked(pet, 7), 102);       // the fifth opens slot 7
   }
 
+  // --- a branch belongs to the Digitama family that publishes it ----------
+  // Gabumon from a Ver.2 egg has only the Digital Monster Color routes; a Pendulum-born
+  // Gabumon has only the Pendulum ones. The screen says which, and the model refuses the
+  // other family outright.
+  {
+    LocalState from_dmc;
+    set_species(from_dmc, "Gabumon");
+    from_dmc.bond = kMoodEvolveMin;
+    from_dmc.origin_egg_id = 1;                    // Ver.2
+    from_dmc.training_actions = 48;                // Kabuterimon's Ver.1-5 bound
+    from_dmc.mistakes = 0;
+    check(evolution_rule_matches(from_dmc, "Gabumon", "Kabuterimon"), 145);
+    check(!evolution_rule_matches(from_dmc, "Gabumon", "Leomon"), 146);   // Pendulum
+
+    LocalState from_penc = from_dmc;
+    from_penc.origin_egg_id = 5;                   // Nature Spirits
+    check(!evolution_rule_matches(from_penc, "Gabumon", "Kabuterimon"), 147);
+
+    // An unknown lineage stays permissive instead of locking every branch.
+    LocalState unknown = from_dmc;
+    unknown.origin_egg_id = 0xFF;
+    check(evolution_rule_matches(unknown, "Gabumon", "Kabuterimon"), 148);
+  }
+
   // --- quest mode is replaced by 20+ battles against a real person --------
   // Eight Pendulum edges used to read "Clear Area F of Quest Mode as <species>".
   // Quest mode is cut, so the owner replaced that requirement with a count of

@@ -3146,12 +3146,17 @@ void status() {
           push(species_is_discovered(rule.to) ? rule.to : "???");
           snprintf(last_branch_name, sizeof(last_branch_name), "%s", rule.to);
         }
-        // Which product publishes this branch. The card prints "Ver.1-5 Digitama" or
-        // "Pendulum Digitama" for every route, and without it the screen looked like it
-        // had lost the egg conditions entirely.
-        if (rule.priority == 2) push_text(DIM, "  Pendulum Digitama");
-        else if (rule.priority == 1) push_text(DIM, "  Ver.1-5 Digitama");
-        else push_text(DIM, "  DiGiADV line");
+        // Which Digitama this branch belongs to, and whether the pet on screen has it.
+        // Naming the product was not enough: the question a player asks is "can MY egg
+        // take this route", and a Pendulum-born Gabumon must not read the Ver.1-5
+        // branches as its own.
+        if (rule.eggs != 0) {
+          push_text(DIM, rule.eggs == 1 ? "  Ver.1-5 Digitama" : "  Pendulum Digitama");
+          const bool own_egg = s.origin_egg_id >= digiadv::egg_count() ||
+              (rule.eggs == 1 ? s.origin_egg_id < 5
+                              : (s.origin_egg_id >= 5 && s.origin_egg_id < 15));
+          if (!own_egg) push_text(RED, "  not on your Digitama");
+        }
         if ((rule.flags & 0x80u) != 0) { push(" needs unlisted terms"); ++shown; continue; }
         // Every bound the model can actually evaluate, not just the first four: the
         // Pendulum branches are often gated on Condition/Effort hearts alone, and

@@ -1730,6 +1730,17 @@ def collect_evolutions(db: dict) -> list[dict]:
             # matches "0 Condition Hearts, 4 Effort Hearts") instead of the line's
             # Greymon.
             priority = 0 if chosen_name == "digiad-line" else (2 if chosen_name == "penc" else 1)
+            # Which Digitama this branch belongs to. The published charts are per
+            # product family: the Digital Monster Color routes exist on the Ver.1-5
+            # eggs, the Pendulum routes on the Pendulum eggs. A Gabumon from Ver.2 has
+            # no business evolving along a Pendulum branch, and the screen has to say
+            # which egg a route needs instead of naming the product.
+            if chosen_name == "dmc":
+                eggs = 1                                     # Ver.1-5 Digitama
+            elif chosen_name == "penc":
+                eggs = 2                                     # Pendulum Digitama
+            else:
+                eggs = 0                                     # our line / curated: unbound
             pair = (rec["name"], target)
             bucket = by_pair.setdefault(pair, [])
             for parsed in clauses:
@@ -1738,6 +1749,7 @@ def collect_evolutions(db: dict) -> list[dict]:
                     excluded_edges.append(pair)
                     break
                 fields["priority"] = priority
+                fields["eggs"] = eggs
                 if fields not in bucket:
                     bucket.append(fields)
     if excluded_edges:
@@ -1788,7 +1800,7 @@ def write_evolution_header(db: dict) -> list[dict]:
             f'{care[0]}, {care[1]}, {train[0]}, {train[1]}, '
             f'{battles[0]}, {battles[1]}, {disturb[0]}, {disturb[1]}, '
             f'{overfeed[0]}, {overfeed[1]}, {link[0]}, {link[1]}, {cond[0]}, {cond[1]}, {effort[0]}, {effort[1]}, '
-            f'{win[0]}, {slot[0]}, {slot[1]}, {priority}}},'
+            f'{win[0]}, {slot[0]}, {slot[1]}, {priority}, {rule.get("eggs", 0)}}},'
         )
     EVOLUTION_HEADER.write_text(
         f"""#pragma once
@@ -1835,6 +1847,10 @@ struct EvolutionRule {{
   // 0 = the device's own line, 1 = curated / Digital Monster Color, 2 = Pendulum.
   // Lower wins when several branches match.
   std::uint8_t priority;
+  // Which Digitama family publishes this branch: 0 unbound (our own line and the
+  // curated layer), 1 the Ver.1-5 eggs, 2 the Pendulum eggs. One byte rather than a
+  // 16-bit mask because the app partition is nearly full.
+  std::uint8_t eggs;
 }};
 
 constexpr EvolutionRule kEvolutionRules[] = {{

@@ -816,6 +816,17 @@ std::uint8_t species_stage_of(const char* name) {
 }
 
 bool rule_matches(const LocalState& state, const EvolutionRule& rule) {
+  // Egg scope first: the published charts are per product family, so a branch that
+  // belongs to the Ver.1-5 eggs is not a route for a Pendulum-born pet. An unknown
+  // lineage (0xFF, old saves and console-built pets) stays permissive instead of
+  // locking the player out of every branch.
+  if (rule.eggs != 0 && state.origin_egg_id < egg_count()) {
+    // 1 = the Ver.1-5 eggs (ids 0..4), 2 = the Pendulum eggs (ids 5..14).
+    const bool in_family = rule.eggs == 1
+        ? state.origin_egg_id < 5
+        : (state.origin_egg_id >= 5 && state.origin_egg_id < 15);
+    if (!in_family) return false;
+  }
   // One shape for every axis: a flagged bound must contain the current value.
   // Digital Monster Color and Pendulum differ only in which axes they set, so
   // there is no per-product evaluation path to keep in sync.
