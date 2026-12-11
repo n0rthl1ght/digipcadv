@@ -1880,6 +1880,20 @@ void load_pets() {
   // The saved slot index decides which pet the player sees; the structs are
   // swapped rather than the pointer being kept.
   if (active_slot == 1 && partner_active) switch_pet();
+  // Which Digitama the game believes each slot came from. This has to run after the
+  // saves are read: logged at boot it reported "unknown" every time, because no pet was
+  // loaded yet. An old save has no lineage at all (0xFF) and the resolver guesses it
+  // from the species, so a wrong family here explains branches that look unavailable.
+  {
+    const auto egg_label = [](const digiadv::LocalState& pet) -> const char* {
+      if (pet.species == nullptr) return "-";
+      std::uint8_t id = pet.origin_egg_id;
+      if (id >= digiadv::egg_count()) id = digiadv::egg_id_for_species(pet.species);
+      return id < digiadv::egg_count() ? digiadv::egg_name_at(id) : "unknown";
+    };
+    log_event("lineage p1=%s p2=%s", egg_label(state),
+              partner_active ? egg_label(partner) : "-");
+  }
   g_prefs.end();
   if (profile_restored) {
     save_egg_unlocks();   // NVS and the card agree again after the restore
@@ -8124,18 +8138,7 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
             static_cast<unsigned>(digiadv::kSaveVersion),
             static_cast<unsigned>(digiadv::egg_count()));
   log_event("build %s %s", __DATE__, __TIME__);
-  // Which Digitama the game believes each slot came from. An old save has no lineage at
-  // all (0xFF) and the resolver guesses it from the species, so a wrong egg family here
-  // explains branches that look missing or wrongly unavailable.
-  {
-    const auto egg_label = [](const digiadv::LocalState& pet) -> const char* {
-      std::uint8_t id = pet.origin_egg_id;
-      if (id >= digiadv::egg_count()) id = digiadv::egg_id_for_species(pet.species);
-      return id < digiadv::egg_count() ? digiadv::egg_name_at(id) : "unknown";
-    };
-    log_event("lineage p1=%s p2=%s", egg_label(state),
-              partner_active ? egg_label(partner) : "-");
-  }
+
   ESP_LOGI("digiadv", "sd mount at 25 MHz -> %s", sprite.sd_available ? "ok" : "failed");
   // One-time card inventory: "pictures do not load" is nearly always a path or layout
   // problem, and reading it off the log beats guessing from the screen.
