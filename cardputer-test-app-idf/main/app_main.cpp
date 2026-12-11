@@ -2047,6 +2047,11 @@ bool build_locked_reference() {
 }
 
 int g_evo_card_scroll = 0;                        // scroll offset of the EVOLUTION card
+// Hard ceiling for the EVOLUTION list scroll. The card keeps at most 96 rows and shows
+// eight at a time, so 88 is the last offset that can still reveal a new row; status()
+// clamps further down to the real row count. The old limit was a flat 40, which stopped
+// the list dead at row 41 however many rows the form actually had.
+constexpr int kEvoMaxScroll = 88;
 int g_status_scroll[3] = {0, 0, 0};              // first visible row of each status page
 LocalScreen g_ref_origin = LocalScreen::Catalog;   // where Esc goes back to
 LocalScreen g_partner_origin = LocalScreen::Library;   // partner screen's opener
@@ -2834,7 +2839,7 @@ void status_scroll_by(int step) {
   if (state.status_page == 2) {
     int scroll = g_evo_card_scroll + step;
     if (scroll < 0) scroll = 0;
-    if (scroll > 40) scroll = 40;   // status() clamps to the real row count
+    if (scroll > kEvoMaxScroll) scroll = kEvoMaxScroll;   // status() clamps to the real row count
     g_evo_card_scroll = scroll;
     return;
   }
@@ -7730,7 +7735,7 @@ void key(char k) {
         if (state.status_page == 2) {
           if (step < 0) {
             if (g_evo_card_scroll > 0) --g_evo_card_scroll;
-          } else if (g_evo_card_scroll < 40) {
+          } else if (g_evo_card_scroll < kEvoMaxScroll) {
             ++g_evo_card_scroll;   // status() clamps to the final row
           }
         } else {
