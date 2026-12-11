@@ -7,6 +7,9 @@
 
 namespace digiadv {
 
+// Defined in digiadv_evolutions.h, which is generated and must not be pulled in here.
+struct EvolutionRule;
+
 // Diagnostic sink for a finished training settlement: mode, EV award, resulting
 // pool and the battle stat it feeds. The firmware points it at its own log so a
 // device report can be settled from the log; tests leave it null.
@@ -773,6 +776,9 @@ void set_evolution_fallback(const char* const* names, std::size_t count);
 // for an edge that does not exist, and always false for a rule the model marks as
 // blocked (a requirement it cannot evaluate).
 bool evolution_rule_matches(const LocalState& state, const char* from, const char* to);
+// Same check for one concrete row: a branch published as alternatives has several
+// rows for the same pair, and only the caller knows which one it means.
+bool evolution_rule_matches(const LocalState& state, const EvolutionRule& rule);
 bool evolution_rule_is_blocked(const char* from, const char* to);
 bool evolution_requires_jogress(const char* from, const char* to);
 

@@ -114,7 +114,7 @@ extern "C" int run_tests() {
     if (blocked) {
       ++blocked_rules;
       LocalState s;
-      check(!evolution_rule_matches(s, r.from, r.to), 1);
+      check(!evolution_rule_matches(s, r), 1);
       check(evolution_rule_is_blocked(r.from, r.to), 2);
       continue;
     }
@@ -124,7 +124,7 @@ extern "C" int run_tests() {
     if (evolution_requires_jogress(r.from, r.to)) {
       ++blocked_rules;
       LocalState s;
-      check(!evolution_rule_matches(s, r.from, r.to), 1);
+      check(!evolution_rule_matches(s, r), 1);
       check(evolution_rule_is_blocked(r.from, r.to), 2);
       continue;
     }
@@ -138,7 +138,7 @@ extern "C" int run_tests() {
     if (!evolution_rule_matches(ok, r.from, r.to)) {
       host_note_failure(200u + static_cast<unsigned>(i));   // which rule, by index
     }
-    check(evolution_rule_matches(ok, r.from, r.to), 3);
+    check(evolution_rule_matches(ok, r), 3);
     check(!evolution_rule_is_blocked(r.from, r.to), 4);
 
     // Break each bound on its own.
@@ -146,53 +146,53 @@ extern "C" int run_tests() {
       LocalState s = ok;
       if (r.care_max < 4) {
         s.mistakes = static_cast<std::uint16_t>(r.care_max + 1);
-        check(!evolution_rule_matches(s, r.from, r.to), 5);
+        check(!evolution_rule_matches(s, r), 5);
       }
       if (r.care_min > 0) {
         LocalState t = ok;
         t.mistakes = static_cast<std::uint16_t>(r.care_min - 1);
-        check(!evolution_rule_matches(t, r.from, r.to), 6);
+        check(!evolution_rule_matches(t, r), 6);
       }
     }
     if (r.flags & kTrain) {
       LocalState s = ok;
       if (r.train_max < 60000) {
         s.training_actions = static_cast<std::uint16_t>(r.train_max + 1);
-        check(!evolution_rule_matches(s, r.from, r.to), 7);
+        check(!evolution_rule_matches(s, r), 7);
       }
       if (r.train_min > 0) {
         LocalState t = ok;
         t.training_actions = static_cast<std::uint16_t>(r.train_min - 1);
-        check(!evolution_rule_matches(t, r.from, r.to), 8);
+        check(!evolution_rule_matches(t, r), 8);
       }
     }
     if (r.flags & kBattles) {
       LocalState s = ok;
       s.battles_for_evolution = static_cast<std::uint16_t>(r.battle_max + 1);
-      check(!evolution_rule_matches(s, r.from, r.to), 9);
+      check(!evolution_rule_matches(s, r), 9);
     }
     if (r.flags & kDisturb) {
       LocalState s = ok;
       s.sleep_disturbances = static_cast<std::uint16_t>(r.disturb_max + 1);
-      check(!evolution_rule_matches(s, r.from, r.to), 10);
+      check(!evolution_rule_matches(s, r), 10);
     }
     if (r.flags & kOverfeed) {
       if (r.overfeed_max < 255) {          // the field itself is 8 bits
         LocalState s = ok;
         s.overfeed = static_cast<std::uint8_t>(r.overfeed_max + 1);
-        check(!evolution_rule_matches(s, r.from, r.to), 11);
+        check(!evolution_rule_matches(s, r), 11);
       }
     }
     if (r.flags & kLink) {
       LocalState s = ok;
       s.link_battles_form = static_cast<std::uint16_t>(r.link_max + 1);
-      check(!evolution_rule_matches(s, r.from, r.to), 12);
+      check(!evolution_rule_matches(s, r), 12);
     }
     if (r.flags & kWinRatio) {
       LocalState s = ok;
       s.battles = 100;
       s.wins = 0;                      // ratio 0: below any minimum
-      check(!evolution_rule_matches(s, r.from, r.to), 13);
+      check(!evolution_rule_matches(s, r), 13);
     }
   }
 

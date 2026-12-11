@@ -916,11 +916,26 @@ bool evolution_requires_jogress(const char* from, const char* to) {
   return is_jogress_edge(from, to);
 }
 
+bool evolution_rule_matches(const LocalState& state, const EvolutionRule& rule) {
+  if ((rule.flags & kEvBlocked) != 0) return false;
+  // A fusion row is executed from the Partner screen, never by the stage clock, so it
+  // must never read as an available evolution even when its bounds look satisfied.
+  if (rule.from != nullptr && rule.to != nullptr &&
+      is_jogress_edge(rule.from, rule.to)) return false;
+  return rule_matches(state, rule);
+}
+
 bool evolution_rule_matches(const LocalState& state, const char* from, const char* to) {
-  const EvolutionRule* rule = find_rule(from, to);
-  if (rule == nullptr) return false;
-  if ((rule->flags & kEvBlocked) || is_jogress_edge(from, to)) return false;
-  return rule_matches(state, *rule);
+  if (from == nullptr || to == nullptr) return false;
+  if (is_jogress_edge(from, to)) return false;
+  // A pair can carry several rows once alternatives are kept apart: the edge is open
+  // when any one of them holds, not only the first row in the table.
+  for (std::size_t i = 0; i < evolution_rule_count(); ++i) {
+    const EvolutionRule& rule = kEvolutionRules[i];
+    if (!same_text(rule.from, from) || !same_text(rule.to, to)) continue;
+    if (evolution_rule_matches(state, rule)) return true;
+  }
+  return false;
 }
 
 namespace {

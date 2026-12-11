@@ -1645,9 +1645,50 @@ def collect_evolutions(db: dict) -> list[dict]:
     EVOLUTION_PRODUCT_ORDER that carries a parsed rule for it. Edges whose rule
     needs something we do not model (quest mode, overfeeding) are kept without
     those terms rather than dropped: the gate they belong to still applies.
+
+    A branch published as alternatives ("0-3 Care Mistakes, 32+ Training OR 4+
+    Care Mistakes, ...") becomes one rule per alternative. Collapsing them into a
+    single rule used to throw every condition away, which made the branch
+    unconditional in the model and printed "no extra terms" on the status page
+    while the card listed several.
     """
-    by_pair: dict[tuple[str, str], dict] = {}
+    by_pair: dict[tuple[str, str], list[dict]] = {}
     excluded_edges: list[tuple[str, str]] = []
+
+    def fields_from(parsed: dict) -> dict | None:
+        fields: dict = {}
+        for key in EVOLUTION_CONDITIONS:
+            if key not in parsed:
+                continue
+            value = parsed[key]
+            if isinstance(value, list) and len(value) == 2:
+                fields[key] = (int(value[0]), int(value[1]))
+            elif isinstance(value, int):
+                fields[key] = (int(value), 999)
+        # Version slots are a field the model has, so they are evaluated.
+        if "slotUnlocked" in parsed:
+            fields["slot"] = (int(parsed["slotUnlocked"]), 1)
+        elif "slotNotUnlocked" in parsed:
+            fields["slot"] = (int(parsed["slotNotUnlocked"]), 0)
+        # Quest mode is replaced by the owner's rule: 20 or more battles against a
+        # real person stand in for "clear Area F".
+        if any(key in parsed for key in ("questModeArea", "questModeAs")):
+            fields["link"] = (QUEST_LINK_BATTLES_REQUIRED, 999)
+        if "modeChange" in parsed:
+            return None
+        blocked = 0
+        for key in parsed:
+            if key in EVOLUTION_CONDITIONS or key in EVOLUTION_HARMLESS:
+                continue
+            if key in ("slotUnlocked", "slotNotUnlocked"):
+                continue
+            if key in ("questModeArea", "questModeAs"):
+                continue
+            blocked = 1
+            break
+        fields["blocked"] = blocked
+        return fields
+
     for rec in sorted(db["species"], key=lambda r: r["name"]):
         for edge in rec.get("evolutions", []):
             target = edge.get("to")
@@ -1679,56 +1720,26 @@ def collect_evolutions(db: dict) -> list[dict]:
                 # else matches, so it is recorded with no conditions.
                 chosen = {"requirementsParsed": {}}
                 chosen_name = ""
-            parsed = (chosen.get("requirementsParsed") or {}).get("all") or {}
-            fields = {}
-            for key in EVOLUTION_CONDITIONS:
-                if key not in parsed:
-                    continue
-                value = parsed[key]
-                if isinstance(value, list) and len(value) == 2:
-                    fields[key] = (int(value[0]), int(value[1]))
-                elif isinstance(value, int):
-                    fields[key] = (int(value), 999)
-
-            # Version slots are a field the model has, so they are evaluated.
-            if "slotUnlocked" in parsed:
-                fields["slot"] = (int(parsed["slotUnlocked"]), 1)
-            elif "slotNotUnlocked" in parsed:
-                fields["slot"] = (int(parsed["slotNotUnlocked"]), 0)
-
-            # Quest mode is replaced by the owner's rule: 20 or more battles against
-            # a real person stand in for "clear Area F". A Mode form is the M action,
-            # not a timed evolution, so those edges stay excluded.
-            if any(key in parsed for key in ("questModeArea", "questModeAs")):
-                fields["link"] = (QUEST_LINK_BATTLES_REQUIRED, 999)
-            if "modeChange" in parsed:
-                excluded_edges.append((rec["name"], target))
-                continue
-
-            blocked = 0
-            for key in parsed:
-                if key in EVOLUTION_CONDITIONS or key in EVOLUTION_HARMLESS:
-                    continue
-                if key in ("slotUnlocked", "slotNotUnlocked"):
-                    continue
-                # Quest terms are transformed into the owner's replacement rule, not
-                # dropped, so they do not block the edge.
-                if key in ("questModeArea", "questModeAs"):
-                    continue
-                blocked = 1
-                break
-            fields["blocked"] = blocked
-            pair = (rec["name"], target)
-            if pair in by_pair:
-                continue
+            parsed_doc = chosen.get("requirementsParsed") or {}
+            clauses = [c.get("all") or {} for c in (parsed_doc.get("anyOf") or [])]
+            if len(clauses) <= 1:
+                clauses = [parsed_doc.get("all") or {}]
             # Priority decides which branch wins when several match. The device's
             # own line must not be preempted by another product's branch: without
             # this, Agumon with 40 trainings went to Angemon (a PenC branch that
             # matches "0 Condition Hearts, 4 Effort Hearts") instead of the line's
             # Greymon.
             priority = 0 if chosen_name == "digiad-line" else (2 if chosen_name == "penc" else 1)
-            fields["priority"] = priority
-            by_pair[pair] = fields
+            pair = (rec["name"], target)
+            bucket = by_pair.setdefault(pair, [])
+            for parsed in clauses:
+                fields = fields_from(parsed)
+                if fields is None:
+                    excluded_edges.append(pair)
+                    break
+                fields["priority"] = priority
+                if fields not in bucket:
+                    bucket.append(fields)
     if excluded_edges:
         EXCLUDED_EVOLUTIONS.write_text(
             "# Evolution edges excluded by decision\n\n"
@@ -1739,10 +1750,11 @@ def collect_evolutions(db: dict) -> list[dict]:
             + "\n",
             encoding="utf-8",
         )
-    return [
-        {"from": src, "to": dst, **fields}
-        for (src, dst), fields in sorted(by_pair.items())
-    ]
+    out = []
+    for (src, dst) in sorted(by_pair):
+        for fields in by_pair[(src, dst)]:
+            out.append({"from": src, "to": dst, **fields})
+    return out
 
 
 def write_evolution_header(db: dict) -> list[dict]:

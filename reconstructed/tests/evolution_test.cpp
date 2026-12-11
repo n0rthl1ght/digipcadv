@@ -507,6 +507,9 @@ extern "C" int run_tests() {
     int gated_count = 0;
     for (std::size_t i = 0; i < evolution_rule_count(); ++i) {
       if ((kEvolutionRules[i].flags & 0x200u) == 0) continue;   // bit 9 = link battles
+      // A fusion row carries the same terms but is executed from the Partner screen,
+      // so it can never be the row this test drives through the stage clock.
+      if (evolution_requires_jogress(kEvolutionRules[i].from, kEvolutionRules[i].to)) continue;
       ++gated_count;
       if (gated == nullptr) gated = &kEvolutionRules[i];
     }
@@ -516,14 +519,13 @@ extern "C" int run_tests() {
       pet.bond = kMoodEvolveMin;
       if (set_species(pet, gated->from)) {
         // The counter is per form: the lifetime count only opens version slots.
+        // Checked on the row itself: a pair can carry several alternative rows now, so
+        // asking which branch wins overall would test the scoring order instead of the
+        // gate.
         pet.link_battles_form = static_cast<std::uint16_t>(gated->link_min - 1);
-        const char* before = next_species_for(pet);
+        check(!evolution_rule_matches(pet, *gated), 104);   // one battle short is short
         pet.link_battles_form = gated->link_min;
-        const char* after = next_species_for(pet);
-        const bool before_takes = before != nullptr && same_species(before, gated->to);
-        const bool after_takes = after != nullptr && same_species(after, gated->to);
-        check(!before_takes, 104);      // one battle short is still short
-        check(after_takes, 105);        // the threshold unlocks the form
+        check(evolution_rule_matches(pet, *gated), 105);    // the threshold unlocks it
 
         // The per-form counter resets where the other per-form counters reset,
         // while the lifetime count survives because the version slots depend on it.

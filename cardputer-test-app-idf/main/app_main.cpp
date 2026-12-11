@@ -3115,6 +3115,7 @@ void status() {
       // dropping it.
       constexpr int kMaxBranches = 12;
       int shown = 0;
+      char last_branch_name[28] = {0};
       int branch_total = 0;
       for (std::size_t i = 0; i < digiadv::evolution_rule_count(); ++i) {
         const digiadv::EvolutionRule& r = digiadv::kEvolutionRules[i];
@@ -3135,7 +3136,22 @@ void status() {
         // below; skipping them here used to hide them from the screen completely, as if
         // the form had no other way out.
         if (digiadv::evolution_requires_jogress(rule.from, rule.to)) continue;
-        push(species_is_discovered(rule.to) ? rule.to : "???");
+        // A branch published as alternatives has one row per alternative; the name is
+        // printed once and the rest read "or", so a five-way route does not look like
+        // five different forms.
+        const char* previous_to = shown > 0 ? last_branch_name : nullptr;
+        if (previous_to != nullptr && same_species_name(previous_to, rule.to)) {
+          push("or");
+        } else {
+          push(species_is_discovered(rule.to) ? rule.to : "???");
+          snprintf(last_branch_name, sizeof(last_branch_name), "%s", rule.to);
+        }
+        // Which product publishes this branch. The card prints "Ver.1-5 Digitama" or
+        // "Pendulum Digitama" for every route, and without it the screen looked like it
+        // had lost the egg conditions entirely.
+        if (rule.priority == 2) push_text(DIM, "  Pendulum Digitama");
+        else if (rule.priority == 1) push_text(DIM, "  Ver.1-5 Digitama");
+        else push_text(DIM, "  DiGiADV line");
         if ((rule.flags & 0x80u) != 0) { push(" needs unlisted terms"); ++shown; continue; }
         // Every bound the model can actually evaluate, not just the first four: the
         // Pendulum branches are often gated on Condition/Effort hearts alone, and
@@ -3147,6 +3163,10 @@ void status() {
             {1u << 3, rule.disturb_min, rule.disturb_max, "disturbances", ""},
             {1u << 4, rule.condition_min, rule.condition_max, "Condition", " hearts"},
             {1u << 5, rule.effort_min, rule.effort_max, "Effort", " hearts"},
+            // Overfeeding and link battles are evaluated by the model too; leaving them
+            // out is what made branches with only those terms read "no extra terms".
+            {1u << 8, rule.overfeed_min, rule.overfeed_max, "overfeed", ""},
+            {1u << 9, rule.link_min, rule.link_max, "link battles", ""},
         };
         bool any = false;
         for (const auto& one : f) {
