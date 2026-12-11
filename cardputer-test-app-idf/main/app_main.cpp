@@ -3182,10 +3182,11 @@ void status() {
             {1u << 3, rule.disturb_min, rule.disturb_max, "disturbances", ""},
             {1u << 4, rule.condition_min, rule.condition_max, "Condition", " hearts"},
             {1u << 5, rule.effort_min, rule.effort_max, "Effort", " hearts"},
-            // Overfeeding and link battles are evaluated by the model too; leaving them
-            // out is what made branches with only those terms read "no extra terms".
+            // Overfeeding is evaluated by the model too; leaving it out is what made
+            // branches with only that term read "no extra terms". Link battles are
+            // printed by format_link_evolution_requirement below, so adding bit 9 here
+            // would list the same requirement twice.
             {1u << 8, rule.overfeed_min, rule.overfeed_max, "overfeed", ""},
-            {1u << 9, rule.link_min, rule.link_max, "link battles", ""},
         };
         bool any = false;
         for (const auto& one : f) {
