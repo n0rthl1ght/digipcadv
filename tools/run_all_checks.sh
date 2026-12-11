@@ -29,6 +29,16 @@ else
   bad "evolution audit"; tail -10 /tmp/check_audit.log
 fi
 
+step "2b. evolution table matches the database"
+# The screen and the model read digiadv_evolutions.h; a row that lost a condition, or a
+# branch that never reached the table, is a gameplay bug. Compare it with the database
+# the reference cards are built from, so the two can never disagree.
+if "$PY" tools/audit_evolution_table.py >/tmp/check_evotable.log 2>&1; then
+  ok "$(grep -oE 'table rows: *[0-9]+' /tmp/check_evotable.log | head -1), no missing or extra rows"
+else
+  bad "evolution table vs database"; sed -n '1,12p' /tmp/check_evotable.log
+fi
+
 step "3. catalog reproduces from the database"
 # --from-db compares the generated headers against the committed catalogue, which
 # is the check a clone can run: rebuilding from upstream sources needs the optional

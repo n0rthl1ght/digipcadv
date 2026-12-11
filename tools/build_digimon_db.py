@@ -1641,16 +1641,18 @@ EVOLUTION_HARMLESS = ("winRatioChance",)
 def collect_evolutions(db: dict) -> list[dict]:
     """Evolution edges with the conditions our model can check.
 
-    One edge is kept per (from, to) pair, using the first product in
-    EVOLUTION_PRODUCT_ORDER that carries a parsed rule for it. Edges whose rule
-    needs something we do not model (quest mode, overfeeding) are kept without
-    those terms rather than dropped: the gate they belong to still applies.
+    A branch can be published by more than one product family, with different
+    requirements on each: Garurumon asks for care mistakes and training on the Ver.1-5
+    eggs and for Condition/Effort hearts on the Pendulum ones. Keeping only the
+    highest-priority product threw the other family's rule away, and once branches are
+    scoped to an egg family that turned into a branch the pet simply could not take.
+    So every family that publishes conditions gets its own rows, each carrying its egg
+    scope; identical rows are collapsed.
 
-    A branch published as alternatives ("0-3 Care Mistakes, 32+ Training OR 4+
-    Care Mistakes, ...") becomes one rule per alternative. Collapsing them into a
-    single rule used to throw every condition away, which made the branch
-    unconditional in the model and printed "no extra terms" on the status page
-    while the card listed several.
+    A branch published as alternatives ("0-3 Care Mistakes, 32+ Training OR 4+ ...")
+    becomes one rule per alternative: collapsing them into one row used to drop every
+    bound, which made the branch unconditional in the model and printed "no extra
+    terms" while the card listed several.
     """
     by_pair: dict[tuple[str, str], list[dict]] = {}
     excluded_edges: list[tuple[str, str]] = []
@@ -1665,7 +1667,6 @@ def collect_evolutions(db: dict) -> list[dict]:
                 fields[key] = (int(value[0]), int(value[1]))
             elif isinstance(value, int):
                 fields[key] = (int(value), 999)
-        # Version slots are a field the model has, so they are evaluated.
         if "slotUnlocked" in parsed:
             fields["slot"] = (int(parsed["slotUnlocked"]), 1)
         elif "slotNotUnlocked" in parsed:
@@ -1689,69 +1690,70 @@ def collect_evolutions(db: dict) -> list[dict]:
         fields["blocked"] = blocked
         return fields
 
+    def family_of(product: str) -> int:
+        if product == "dmc":
+            return 1        # Ver.1-5 Digitama
+        if product == "penc":
+            return 2        # Pendulum Digitama
+        return 0            # our own line and the curated layer: unbound
+
+    def priority_of(product: str) -> int:
+        return 0 if product == "digiad-line" else (2 if product == "penc" else 1)
+
     for rec in sorted(db["species"], key=lambda r: r["name"]):
         for edge in rec.get("evolutions", []):
             target = edge.get("to")
             if not target:
                 continue
             products = edge.get("byProduct", {})
-            chosen = None
-            chosen_name = ""
-            # First pass: the highest-priority product that actually states
-            # conditions. An empty rule ("no requirements listed") describes less
-            # than a conditional rule from another product, so it loses.
-            for product in EVOLUTION_PRODUCT_ORDER:
-                if product not in products:
-                    continue
-                parsed_all = (products[product].get("requirementsParsed") or {}).get("all") or {}
-                if parsed_all:
-                    chosen = products[product]
-                    chosen_name = product
-                    break
-            if chosen is None:
-                # Nobody states conditions: keep the highest-priority rule as-is.
-                for product in EVOLUTION_PRODUCT_ORDER:
-                    if product in products:
-                        chosen = products[product]
-                        chosen_name = product
-                        break
-            if chosen is None:
-                # An edge with no rule at all: it can only be reached when nothing
-                # else matches, so it is recorded with no conditions.
-                chosen = {"requirementsParsed": {}}
-                chosen_name = ""
-            parsed_doc = chosen.get("requirementsParsed") or {}
-            clauses = [c.get("all") or {} for c in (parsed_doc.get("anyOf") or [])]
-            if len(clauses) <= 1:
-                clauses = [parsed_doc.get("all") or {}]
-            # Priority decides which branch wins when several match. The device's
-            # own line must not be preempted by another product's branch: without
-            # this, Agumon with 40 trainings went to Angemon (a PenC branch that
-            # matches "0 Condition Hearts, 4 Effort Hearts") instead of the line's
-            # Greymon.
-            priority = 0 if chosen_name == "digiad-line" else (2 if chosen_name == "penc" else 1)
-            # Which Digitama this branch belongs to. The published charts are per
-            # product family: the Digital Monster Color routes exist on the Ver.1-5
-            # eggs, the Pendulum routes on the Pendulum eggs. A Gabumon from Ver.2 has
-            # no business evolving along a Pendulum branch, and the screen has to say
-            # which egg a route needs instead of naming the product.
-            if chosen_name == "dmc":
-                eggs = 1                                     # Ver.1-5 Digitama
-            elif chosen_name == "penc":
-                eggs = 2                                     # Pendulum Digitama
-            else:
-                eggs = 0                                     # our line / curated: unbound
             pair = (rec["name"], target)
             bucket = by_pair.setdefault(pair, [])
-            for parsed in clauses:
-                fields = fields_from(parsed)
-                if fields is None:
-                    excluded_edges.append(pair)
+            stated = False
+            # Egg-to-baby edges carry a product key of their own
+            # ("humulos:vbuc:digitama"), which is not in the priority order; they still
+            # publish a real route and must not be skipped.
+            ordered = [p for p in EVOLUTION_PRODUCT_ORDER if p in products]
+            ordered += sorted(p for p in products if p not in EVOLUTION_PRODUCT_ORDER)
+            for product in ordered:
+                if product not in products:
+                    continue
+                parsed_doc = (products[product].get("requirementsParsed") or {})
+                clauses = [c.get("all") or {} for c in (parsed_doc.get("anyOf") or [])]
+                if len(clauses) <= 1:
+                    clauses = [parsed_doc.get("all") or {}]
+                # A product that lists the branch but prints no conditions still
+                # publishes the route: it has to exist for pets from that egg family,
+                # otherwise the other family's row is the only one and it does not
+                # apply to them. Our own line is the exception: its bare edge is only a
+                # fallback, and keeping it unconditionally made every other Agumon
+                # branch unreachable because the line wins on priority.
+                if product == "digiad-line" and not any(clauses):
+                    continue
+                stated = True
+                for parsed in clauses:
+                    fields = fields_from(parsed)
+                    if fields is None:
+                        excluded_edges.append(pair)
+                        break
+                    fields["priority"] = priority_of(product)
+                    fields["eggs"] = family_of(product)
+                    if fields not in bucket:
+                        bucket.append(fields)
+            if not stated and not bucket:
+                # Nobody states conditions: keep one unconditional row so the branch
+                # still exists, tagged with the highest-priority product that lists it.
+                for product in EVOLUTION_PRODUCT_ORDER:
+                    if product not in products:
+                        continue
+                    fields = fields_from({})
+                    if fields is None:
+                        excluded_edges.append(pair)
+                        break
+                    fields["priority"] = priority_of(product)
+                    fields["eggs"] = family_of(product)
+                    if fields not in bucket:
+                        bucket.append(fields)
                     break
-                fields["priority"] = priority
-                fields["eggs"] = eggs
-                if fields not in bucket:
-                    bucket.append(fields)
     if excluded_edges:
         EXCLUDED_EVOLUTIONS.write_text(
             "# Evolution edges excluded by decision\n\n"
