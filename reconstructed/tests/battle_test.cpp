@@ -139,7 +139,9 @@ extern "C" int run_tests() {
   check(playable_species("Coronamon"), 44);
   check(!playable_species("Bacchusmon"), 45);      // no chain leads here: opponent only
   check(battle_only_species("Bacchusmon"), 46);
-  check(battle_only_species("Grace Novamon"), 47);
+  // The owner wired Apollomon + Dianamon -> Grace Novamon (2026-12-12), so it is a
+  // form a player can now obtain; before that route existed it was opponent-only.
+  check(playable_species("Grace Novamon"), 47);
   check(!battle_only_species("War Greymon"), 48);
   check(!battle_only_species(nullptr), 49);
   check(!playable_species(nullptr), 50);

@@ -49,14 +49,13 @@
  },
  "derived": {
   "ownership": {
-   "rule": "reachable from an egg or Baby-tier line start",
-   "playable": 337,
-   "battleOnly": 52,
+   "rule": "reachable from an egg or Baby-tier line start, a fusion, or a Mode Change",
+   "playable": 339,
+   "battleOnly": 50,
    "battleOnlyNames": [
     "Aegiochusmon",
     "Aegiomon",
     "Ambromon",
-    "Apollomon Whispered",
     "Bacchusmon",
     "Bacchusmon: Drunk Mode",
     "Bearmon",
@@ -73,7 +72,6 @@
     "Enbarrmon",
     "Gagamon",
     "Garurumon (Black)",
-    "Grace Novamon",
     "Great Gryzmon",
     "Gryzmon",
     "Junomon",

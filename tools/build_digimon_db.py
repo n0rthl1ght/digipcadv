@@ -960,6 +960,21 @@ def build() -> dict:
             if target in by_name and target not in reachable:
                 reachable.add(target)
                 stack.append(target)
+    # A fusion and a Mode Change are played by the player too: the Partner screen and the
+    # M key. Counting only plain edges marked Grace Novamon and Apollomon Whispered as
+    # opponent-only even after their routes existed.
+    for entry in load_curated_extra()[0] + load_curated_extra()[1]:
+        for name in (entry.get("from"), entry.get("to")):
+            if name in by_name and name not in reachable:
+                reachable.add(name)
+                stack.append(name)
+    while stack:
+        current = stack.pop()
+        for edge in by_name[current]["evolutions"]:
+            target = edge["to"]
+            if target in by_name and target not in reachable:
+                reachable.add(target)
+                stack.append(target)
     battle_only_names = [
         rec["name"] for rec in sorted(ordered, key=lambda r: r["name"])
         if rec["name"] not in reachable
@@ -2353,6 +2368,51 @@ def write_report(db: dict) -> None:
     REPORT_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def refresh_ownership(db: dict) -> dict:
+    """Recompute which species a player can obtain, into db["derived"]["ownership"].
+
+    A full source build already did this inline; the --from-db path did not, so the
+    battle-only roster kept whatever the last source build produced. Grace Novamon and
+    Apollomon Whispered stayed marked opponent-only after their routes existed.
+
+    Reachable = anything an egg or Baby-tier form leads to, plus what the player reaches
+    through a fusion (Partner screen) or a Mode Change (M key), and everything those
+    forms then evolve into.
+    """
+    by_name = {rec["name"]: rec for rec in db["species"]}
+    roots = [n for n, rec in by_name.items() if (rec.get("stage") or 0) <= 2]
+    reachable = set(roots)
+    stack = list(roots)
+
+    def walk() -> None:
+        while stack:
+            current = stack.pop()
+            for edge in by_name[current].get("evolutions", []):
+                target = edge.get("to")
+                if target in by_name and target not in reachable:
+                    reachable.add(target)
+                    stack.append(target)
+
+    walk()
+    jogs, modes = load_curated_extra()
+    for entry in jogs + modes:
+        for name in (entry.get("from"), entry.get("to")):
+            if name in by_name and name not in reachable:
+                reachable.add(name)
+                stack.append(name)
+    walk()
+    battle_only = [rec["name"] for rec in sorted(db["species"], key=lambda r: r["name"])
+                   if rec["name"] not in reachable]
+    ownership = {
+        "rule": "reachable from an egg or Baby-tier line start, a fusion, or a Mode Change",
+        "playable": len(reachable),
+        "battleOnly": len(battle_only),
+        "battleOnlyNames": battle_only,
+    }
+    db.setdefault("derived", {})["ownership"] = ownership
+    return ownership
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check-header", action="store_true")
@@ -2371,6 +2431,9 @@ def main() -> int:
         return 0
 
     db = json.loads(read_text(DB_PATH)) if args.from_db else build()
+    # Ownership decides the battle-only roster the screen reads, so it is refreshed on
+    # both paths instead of only when the sources are rebuilt.
+    refresh_ownership(db)
     if args.check_header:
         wanted = header_lines(db)
         have = current_header_entries()
