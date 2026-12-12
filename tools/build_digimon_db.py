@@ -1881,6 +1881,15 @@ def write_evolution_header(db: dict) -> list[dict]:
             f'{overfeed[0]}, {overfeed[1]}, {link[0]}, {link[1]}, {cond[0]}, {cond[1]}, {effort[0]}, {effort[1]}, '
             f'{win[0]}, {slot[0]}, {slot[1]}, {priority}, {rule.get("eggs", 0)}}},'
         )
+    dual = []
+    for rec in db["species"]:
+        stages = (rec.get("records") or {}).get("productStages") or {}
+        dmc_stage = stages.get("humulos-dmc")
+        pend_stage = stages.get("humulos-penc")
+        if dmc_stage is None or pend_stage is None or dmc_stage == pend_stage:
+            continue
+        dual.append(f'    {{"{rec["name"]}", {dmc_stage}, {pend_stage}}},\n')
+    dual_rows = "".join(dual)
     EVOLUTION_HEADER.write_text(
         f"""#pragma once
 
@@ -1939,6 +1948,22 @@ constexpr EvolutionRule kEvolutionRules[] = {{
 
 constexpr std::size_t evolution_rule_count() {{
   return sizeof(kEvolutionRules) / sizeof(kEvolutionRules[0]);
+}}
+
+// A handful of species sit on a different stage depending on the product they ship on:
+// Whamon is an Adult on Digital Monster Color Ver.2 and a Perfect on the Pendulum. One
+// catalog stage cannot describe both, and a pet whose stage was raised by the other
+// product's value had no row into the next stage at all (a Ver.2 Whamon could never
+// evolve). The pet's Digitama decides which one applies.
+struct SpeciesStageByFamily {{
+  const char* name;
+  std::uint8_t dmc_stage;    // Ver.1-5 eggs (ids 0..4)
+  std::uint8_t pend_stage;   // Pendulum eggs (ids 5..14)
+}};
+constexpr SpeciesStageByFamily kDualStageSpecies[] = {{
+{dual_rows}}};
+constexpr std::size_t dual_stage_count() {{
+  return sizeof(kDualStageSpecies) / sizeof(kDualStageSpecies[0]);
 }}
 
 }} // namespace digiadv

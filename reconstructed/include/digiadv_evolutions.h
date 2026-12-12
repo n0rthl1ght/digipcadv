@@ -956,4 +956,21 @@ constexpr std::size_t evolution_rule_count() {
   return sizeof(kEvolutionRules) / sizeof(kEvolutionRules[0]);
 }
 
+// A handful of species sit on a different stage depending on the product they ship on:
+// Whamon is an Adult on Digital Monster Color Ver.2 and a Perfect on the Pendulum. One
+// catalog stage cannot describe both, and a pet whose stage was raised by the other
+// product's value had no row into the next stage at all (a Ver.2 Whamon could never
+// evolve). The pet's Digitama decides which one applies.
+struct SpeciesStageByFamily {
+  const char* name;
+  std::uint8_t dmc_stage;    // Ver.1-5 eggs (ids 0..4)
+  std::uint8_t pend_stage;   // Pendulum eggs (ids 5..14)
+};
+constexpr SpeciesStageByFamily kDualStageSpecies[] = {
+    {"Whamon", 4, 5},
+};
+constexpr std::size_t dual_stage_count() {
+  return sizeof(kDualStageSpecies) / sizeof(kDualStageSpecies[0]);
+}
+
 } // namespace digiadv

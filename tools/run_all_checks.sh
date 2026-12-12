@@ -51,6 +51,15 @@ else
   bad "branch selection"; sed -n '1,12p' /tmp/check_selection.log
 fi
 
+step "2d. every reachable form can still advance"
+# The Garurumon bug was one shape of this: a form whose rows into the next stage are not
+# allowed for the egg the pet came from, so the card lists branches and none can be taken.
+if $PY tools/audit_automatic_routes.py >/tmp/check_routes.log 2>&1; then
+  ok "no form is stranded on its own Digitama"
+else
+  bad "stranded forms"; sed -n '1,12p' /tmp/check_routes.log
+fi
+
 step "3. catalog reproduces from the database"
 # --from-db compares the generated headers against the committed catalogue, which
 # is the check a clone can run: rebuilding from upstream sources needs the optional

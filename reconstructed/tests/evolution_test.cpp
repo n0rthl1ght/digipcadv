@@ -602,6 +602,34 @@ extern "C" int run_tests() {
     }
   }
 
+  // --- a dual-stage form is counted by its own Digitama family -------------
+  // Whamon is an Adult on Ver.2 and a Perfect on the Pendulum. With one catalog stage the
+  // DMC pet stood a stage too high and had no row forward at all.
+  {
+    LocalState ver2;
+    set_species(ver2, "Whamon");
+    ver2.origin_egg_id = 1;                        // Ver.2: Adult
+    ver2.stage = 4;
+    ver2.bond = kMoodEvolveMin;
+    ver2.battles_for_evolution = 15;
+    ver2.battles = 20;
+    ver2.wins = 17;
+    const char* forward = next_species_for(ver2);
+    check(forward != nullptr && same_species(forward, "Metal Mamemon"), 160);
+
+    LocalState pendulum;
+    set_species(pendulum, "Whamon");
+    pendulum.origin_egg_id = 6;                    // Deep Savers: Perfect
+    pendulum.stage = 5;
+    pendulum.bond = kMoodEvolveMin;
+    pendulum.battles_for_evolution = 15;
+    pendulum.battles = 20;
+    pendulum.wins = 17;
+    pendulum.mistakes = 1;                         // Marin Angemon asks for Condition 1+
+    const char* up = next_species_for(pendulum);
+    check(up != nullptr, 161);
+  }
+
   // --- quest mode is replaced by 20+ battles against a real person --------
   // Eight Pendulum edges used to read "Clear Area F of Quest Mode as <species>".
   // Quest mode is cut, so the owner replaced that requirement with a count of

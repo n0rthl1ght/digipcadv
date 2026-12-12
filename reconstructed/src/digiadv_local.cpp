@@ -827,6 +827,36 @@ std::uint8_t species_stage_of(const char* name) {
   return 0;
 }
 
+// The stage of a form as the pet's own Digitama family sees it. Almost every species has
+// one stage; kDualStageSpecies lists the exceptions, where the DMC and Pendulum cards
+// disagree (Whamon is Adult on Ver.2 and Perfect on the Pendulum). Using the catalog
+// value for both made such a pet stand one stage too high and lose every row into the
+// next stage.
+bool species_is_dual_stage(const char* name) {
+  if (name == nullptr) return false;
+  for (std::size_t i = 0; i < dual_stage_count(); ++i) {
+    const char* a = kDualStageSpecies[i].name;
+    const char* b = name;
+    while (*a != '\0' && *a == *b) { ++a; ++b; }
+    if (*a == *b) return true;
+  }
+  return false;
+}
+
+std::uint8_t species_stage_for_egg(const char* name, std::uint8_t egg) {
+  const std::uint8_t stage = species_stage_of(name);
+  if (name == nullptr || egg >= egg_count()) return stage;
+  for (std::size_t i = 0; i < dual_stage_count(); ++i) {
+    const SpeciesStageByFamily& entry = kDualStageSpecies[i];
+    const char* a = entry.name;
+    const char* b = name;
+    while (*a != '\0' && *a == *b) { ++a; ++b; }
+    if (*a != *b) continue;
+    return egg < 5 ? entry.dmc_stage : entry.pend_stage;
+  }
+  return stage;
+}
+
 bool rule_matches(const LocalState& state, const EvolutionRule& rule) {
   // Egg scope first: the published charts are per product family, so a branch that
   // belongs to the Ver.1-5 eggs is not a route for a Pendulum-born pet. A curated
@@ -985,6 +1015,11 @@ void set_evolution_fallback(const char* const* names, std::size_t count) {
 const char* next_species_for(const LocalState& state, std::uint32_t roll) {
   if (state.species == nullptr) return nullptr;
   const std::uint8_t next_stage = static_cast<std::uint8_t>(state.stage + 1);
+  // A dual-stage species is counted the way its own Digitama family counts it; every
+  // other form uses the stage it actually stands on (which the gate also uses).
+  const std::uint8_t self_stage = species_is_dual_stage(state.species)
+      ? species_stage_for_egg(state.species, state.origin_egg_id)
+      : state.stage;
   int best_priority = 256;
   int best_score = -1;
   int ties = 0;
@@ -998,7 +1033,8 @@ const char* next_species_for(const LocalState& state, std::uint32_t roll) {
     const char* b = state.species;
     while (*a != '\0' && *a == *b) { ++a; ++b; }
     if (*a != *b) continue;
-    if (species_stage_of(rule.to) != next_stage) continue;
+    if (species_stage_for_egg(rule.to, state.origin_egg_id) !=
+        static_cast<std::uint8_t>(self_stage + 1)) continue;
     // A Jogress row needs a partner, so it is not a branch this clock can take. The
     // pair lookup this replaces also hid a plain evolution sharing its name.
     if ((rule.flags & kEvJogressRow) != 0) continue;
@@ -1153,7 +1189,9 @@ void tick_evolution(LocalState& state, std::uint32_t dt_ms, WinRatioModel model,
     if (g_fallback_names != nullptr && next < g_fallback_count) target = g_fallback_names[next];
     if (target == nullptr) return;
   }
-  state.stage = static_cast<std::uint8_t>(state.stage + 1);
+  // The target's stage as this pet's family counts it, not a blind +1: a dual-stage form
+  // (Whamon on Ver.2) advances into a form the catalog also lists one stage apart.
+  state.stage = species_stage_for_egg(target, state.origin_egg_id);
   set_species(state, target);   // stores the canonical name and its stage
   state.stage_timer_ms = 0;
   state.training_actions = 0;
@@ -1708,7 +1746,11 @@ bool deserialize_state(LocalState& state, const std::uint8_t* buffer, std::size_
   // the wrong battle bracket and show stats that do not belong to its bar.
   if (state.species != nullptr) {
     const BattleForm* saved_form = battle_form_by_name(state.species);
-    if (saved_form != nullptr) state.stage = saved_form->stage;
+    // The catalog stage is a summary; a dual-stage species (Whamon) has to be read the
+    // way its own Digitama family counts it, or the pet stands one stage too high and
+    // every row into the next stage disappears.
+    if (saved_form != nullptr)
+      state.stage = species_stage_for_egg(state.species, state.origin_egg_id);
     else state.stage = saved_stage;
   } else {
     state.stage = saved_stage;
