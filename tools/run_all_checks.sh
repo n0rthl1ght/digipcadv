@@ -46,7 +46,7 @@ step "2c. every branch can actually be chosen"
 # baseline in data/reports/branch-selection-known-dead.txt records the gaps that need
 # source data we do not have (humulos publishes stub cards for some releases).
 if $PY tools/audit_branch_selection.py >/tmp/check_selection.log 2>&1; then
-  ok "$(grep -oE 'branches that can be chosen by some player state: [0-9]+' /tmp/check_selection.log | head -1)"
+  ok "$(grep -oE 'automatic branches: [0-9]+ +\| +selectable by some player state: [0-9]+' /tmp/check_selection.log | head -1)"
 else
   bad "branch selection"; sed -n '1,12p' /tmp/check_selection.log
 fi

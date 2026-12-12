@@ -1769,6 +1769,10 @@ def collect_evolutions(db: dict) -> list[dict]:
             pair = (rec["name"], target)
             bucket = by_pair.setdefault(pair, [])
             stated = False
+            # A Jogress row stays in this table on purpose: the EVOLUTION card lists
+            # fusions by scanning it for pairs `evolution_requires_jogress` accepts, and
+            # next_species_for refuses them, so they can never be taken as an automatic
+            # branch. They carry no conditions because the partner is the requirement.
             # Egg-to-baby edges carry a product key of their own
             # ("humulos:vbuc:digitama"), which is not in the priority order; they still
             # publish a real route and must not be skipped.
@@ -1818,8 +1822,10 @@ def collect_evolutions(db: dict) -> list[dict]:
         EXCLUDED_EVOLUTIONS.write_text(
             "# Evolution edges excluded by decision\n\n"
             "Mode forms are not timed evolutions: they are the M action, produced\n"
-            "from kModeChanges. Quest-mode edges are NOT here — they were replaced\n"
-            "by the owner's rule (20+ battles against a real person).\n\n"
+            "from kModeChanges. Jogress routes stay here because the EVOLUTION card\n"
+            "lists them from this table; they are never taken automatically.\n"
+            "Quest-mode edges are NOT here — they were replaced by the owner's rule\n"
+            "(20+ battles against a real person).\n\n"
             + "\n".join(f"- {a} -> {b}" for a, b in sorted(set(excluded_edges)))
             + "\n",
             encoding="utf-8",

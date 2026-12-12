@@ -198,9 +198,19 @@ def known_dead() -> set[tuple[str, str]]:
     return out
 
 
+def jogress_pairs() -> set[tuple[str, str]]:
+    """Pairs that are executed from the Partner screen, not by the stage clock."""
+    path = ROOT / "reconstructed/include/digiadv_jogress.h"
+    if not path.exists():
+        return set()
+    return set(re.findall(r'\{"([^"]+)", "([^"]+)"', path.read_text()))
+
+
 def main(argv: list[str]) -> int:
     stages = stage_of()
     rows = rules()
+    # next_species_for skips these outright, so they are never "chosen" here.
+    fusion = jogress_pairs()
     by_from: dict[str, list[dict]] = {}
     for index, r in enumerate(rows):
         r["index"] = index
@@ -229,9 +239,13 @@ def main(argv: list[str]) -> int:
 
     dead: list[tuple[dict, str]] = []
     rng = random.Random(20261212)
+    skipped_fusion = 0
     for r in rows:
         if r["flags"] & FLAG["blocked"]:
             continue                      # counted apart: the model refuses them
+        if (r["from"], r["to"]) in fusion:
+            skipped_fusion += 1
+            continue
         target_stage = stages.get(r["to"])
         if target_stage is None:
             continue
@@ -268,8 +282,9 @@ def main(argv: list[str]) -> int:
         if best_egg is None:
             dead.append((r, reason))
 
-    print(f"rules: {len(rows)}")
-    print(f"branches that can be chosen by some player state: {len(rows) - len(dead) - sum(1 for r in rows if r['flags'] & FLAG['blocked'])}")
+    automatic = len(rows) - skipped_fusion
+    print(f"rules: {len(rows)}  ({skipped_fusion} are Jogress routes, executed from the Partner screen)")
+    print(f"automatic branches: {automatic}  |  selectable by some player state: {automatic - len(dead)}")
     print(f"blocked by decision (never selectable): {sum(1 for r in rows if r['flags'] & FLAG['blocked'])}")
     print(f"branches that can never be chosen: {len(dead)}")
     for r, why in dead[:40]:
