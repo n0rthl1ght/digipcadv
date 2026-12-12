@@ -468,35 +468,40 @@ bool apply_jogress(LocalState& state, const char* self, const char* to,
 // Digitama. A pet that never went through choose_egg (console species/stage, a legacy
 // save) carries origin_egg_id == 0xFF; without this lookup the death animation and the
 // trait both fell back to the generic egg instead of the Digitama the player picked.
+bool egg_line_reaches(std::uint8_t egg, const char* species) {
+  if (species == nullptr || egg >= egg_count()) return false;
+  const char* start = egg_name_at(egg);
+  if (start == nullptr) return false;
+  constexpr std::size_t kQueueMax = 512;
+  const char* queue[kQueueMax];
+  std::size_t head = 0;
+  std::size_t tail = 1;
+  queue[0] = start;
+  while (head < tail) {
+    const char* current = queue[head++];
+    if (same_text(current, species)) return true;
+    for (std::size_t i = 0; i < evolution_rule_count(); ++i) {
+      const EvolutionRule& rule = kEvolutionRules[i];
+      if (rule.to == nullptr || !same_text(rule.from, current)) continue;
+      if (!evolution_egg_allows(rule.eggs, egg)) continue;
+      bool seen = false;
+      for (std::size_t j = 0; j < tail; ++j) {
+        if (same_text(queue[j], rule.to)) {
+          seen = true;
+          break;
+        }
+      }
+      if (!seen && tail < kQueueMax) queue[tail++] = rule.to;
+    }
+  }
+  return false;
+}
+
 std::uint8_t egg_id_for_species(const char* species) {
   if (species == nullptr) return 0xFF;
-  constexpr std::size_t kQueueMax = 1024;
-  const char* queue[kQueueMax];
   for (std::size_t egg = 0; egg < egg_count(); ++egg) {
-    const char* start = egg_name_at(egg);
-    if (start == nullptr) continue;
-    std::size_t head = 0;
-    std::size_t tail = 1;
-    queue[0] = start;
-    while (head < tail) {
-      const char* current = queue[head++];
-      if (same_text(current, species)) return static_cast<std::uint8_t>(egg);
-      for (std::size_t i = 0; i < evolution_rule_count(); ++i) {
-        const EvolutionRule& rule = kEvolutionRules[i];
-        if (rule.to == nullptr || !same_text(rule.from, current)) continue;
-        // Walk one Digitama's line only. Mokumon is Baby I on both Nightmare Soldiers
-        // and Celestial Walker, so ignoring the scope put Coronamon on the wrong egg.
-        if (!evolution_egg_allows(rule.eggs, static_cast<std::uint8_t>(egg))) continue;
-        bool seen = false;
-        for (std::size_t j = 0; j < tail; ++j) {
-          if (same_text(queue[j], rule.to)) {
-            seen = true;
-            break;
-          }
-        }
-        if (!seen && tail < kQueueMax) queue[tail++] = rule.to;
-      }
-    }
+    if (egg_line_reaches(static_cast<std::uint8_t>(egg), species))
+      return static_cast<std::uint8_t>(egg);
   }
   return 0xFF;
 }
@@ -1683,6 +1688,21 @@ bool deserialize_state(LocalState& state, const std::uint8_t* buffer, std::size_
         state.origin_egg_id = static_cast<std::uint8_t>(i);
         break;
       }
+    }
+  }
+  // A pet the corrected egg scope can no longer explain. Coronamon used to be reachable
+  // from Nightmare Soldiers because the curated edges were unscoped, and such a save now
+  // sits on a line its own egg cannot produce: without this it could never evolve again.
+  // Only an egg that cannot reach the form at all is replaced, so a pet that really did
+  // come from a shared Baby I keeps the Digitama the player picked.
+  if (state.species != nullptr && state.origin_egg_id < egg_count() &&
+      !egg_line_reaches(state.origin_egg_id, state.species)) {
+    const std::uint8_t derived = egg_id_for_species(state.species);
+    if (derived < egg_count()) {
+      // A trait filed against the old egg follows the lineage it was earned on.
+      if (!state.traited_egg_pending && state.traited_egg_id == state.origin_egg_id)
+        state.traited_egg_id = derived;
+      state.origin_egg_id = derived;
     }
   }
   // Keep the resolved form's base before restoring any persisted values.

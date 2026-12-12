@@ -47,7 +47,9 @@ extern "C" int run_tests() {
 
   // --- save/load round trip ----------------------------------------------
   LocalState original; original.stage = 3;
-  set_species(original, "Agumon");
+  // Gabumon, because the record below is filed against the Ver.2 Digitama and the
+  // loader now rejects a lineage its own egg cannot produce.
+  set_species(original, "Gabumon");
   original.stage_timer_ms = 123456;
   original.proficiency = 42;
   original.mistakes = 7;
@@ -90,7 +92,7 @@ extern "C" int run_tests() {
 
   LocalState restored; restored.stage = 3;
   check(deserialize_state(restored, buffer, sizeof(buffer)), 10);
-  check(restored.species && restored.species[0] == 'A', 11);   // Agumon back
+  check(restored.species && restored.species[0] == 'G', 11);   // Gabumon back
   check(restored.stage == original.stage, 12);
   check(restored.stage_timer_ms == 123456, 13);
   check(restored.proficiency == 42 && restored.mistakes == 7, 14);
