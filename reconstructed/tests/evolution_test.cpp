@@ -522,6 +522,29 @@ extern "C" int run_tests() {
     check(evolution_rule_matches(unknown, "Gabumon", "Kabuterimon"), 148);
   }
 
+  // --- a curated edge belongs to one exact Digitama ----------------------
+  // Mokumon is Baby I on both Nightmare Soldiers (3-00) and Celestial Walker (8-00).
+  // The Celestial Walker line continues into Sunmon and Coronamon; scoping those edges
+  // only by the Pendulum family let the Nightmare Soldiers pet walk the same path, and
+  // the owner hatched Coronamon out of the wrong egg.
+  {
+    LocalState celestial;
+    set_species(celestial, "Mokumon");
+    celestial.stage = 2;
+    celestial.origin_egg_id = 11;                  // Celestial Walker
+    check(evolution_rule_matches(celestial, "Mokumon", "Sunmon"), 149);
+
+    LocalState nightmare = celestial;
+    nightmare.origin_egg_id = 7;                   // Nightmare Soldiers
+    check(!evolution_rule_matches(nightmare, "Mokumon", "Sunmon"), 150);
+    check(next_species_for(nightmare) == nullptr ||
+          !same_species(next_species_for(nightmare), "Coronamon"), 151);
+
+    // The lookup that names the egg for a legacy save follows the same scope.
+    check(egg_id_for_species("Coronamon") == 11, 152);
+    check(egg_id_for_species("Sunmon") == 11, 153);
+  }
+
   // --- quest mode is replaced by 20+ battles against a real person --------
   // Eight Pendulum edges used to read "Clear Area F of Quest Mode as <species>".
   // Quest mode is cut, so the owner replaced that requirement with a count of

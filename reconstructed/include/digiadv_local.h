@@ -781,6 +781,12 @@ bool evolution_rule_matches(const LocalState& state, const char* from, const cha
 bool evolution_rule_matches(const LocalState& state, const EvolutionRule& rule);
 bool evolution_rule_is_blocked(const char* from, const char* to);
 bool evolution_requires_jogress(const char* from, const char* to);
+// Which Digitama a branch belongs to, in the generated `eggs` byte: 0 unbound, 1 the
+// Ver.1-5 eggs, 2 the Pendulum eggs, 0x80|id one exact egg. Exported so the card can
+// name the Digitama and say whether the pet on screen actually has it.
+bool evolution_egg_allows(std::uint8_t eggs, std::uint8_t origin_egg_id);
+// Human label for that scope: a family name, or the name of the one exact egg.
+const char* evolution_egg_label(std::uint8_t eggs);
 
 void tick_home(LocalState& state, std::uint32_t dt_ms,
                std::int32_t walk_min_milli = 8 * 1000,

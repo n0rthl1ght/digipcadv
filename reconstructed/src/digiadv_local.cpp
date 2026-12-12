@@ -484,6 +484,9 @@ std::uint8_t egg_id_for_species(const char* species) {
       for (std::size_t i = 0; i < evolution_rule_count(); ++i) {
         const EvolutionRule& rule = kEvolutionRules[i];
         if (rule.to == nullptr || !same_text(rule.from, current)) continue;
+        // Walk one Digitama's line only. Mokumon is Baby I on both Nightmare Soldiers
+        // and Celestial Walker, so ignoring the scope put Coronamon on the wrong egg.
+        if (!evolution_egg_allows(rule.eggs, static_cast<std::uint8_t>(egg))) continue;
         bool seen = false;
         for (std::size_t j = 0; j < tail; ++j) {
           if (same_text(queue[j], rule.to)) {
@@ -817,16 +820,11 @@ std::uint8_t species_stage_of(const char* name) {
 
 bool rule_matches(const LocalState& state, const EvolutionRule& rule) {
   // Egg scope first: the published charts are per product family, so a branch that
-  // belongs to the Ver.1-5 eggs is not a route for a Pendulum-born pet. An unknown
-  // lineage (0xFF, old saves and console-built pets) stays permissive instead of
-  // locking the player out of every branch.
-  if (rule.eggs != 0 && state.origin_egg_id < egg_count()) {
-    // 1 = the Ver.1-5 eggs (ids 0..4), 2 = the Pendulum eggs (ids 5..14).
-    const bool in_family = rule.eggs == 1
-        ? state.origin_egg_id < 5
-        : (state.origin_egg_id >= 5 && state.origin_egg_id < 15);
-    if (!in_family) return false;
-  }
+  // belongs to the Ver.1-5 eggs is not a route for a Pendulum-born pet. A curated
+  // edge is narrower still and names one Digitama (0x80|id): Mokumon hatches from
+  // both Nightmare Soldiers and Celestial Walker, and without the exact scope the
+  // Nightmare Soldiers pet walked straight into the Celestial Walker line.
+  if (!evolution_egg_allows(rule.eggs, state.origin_egg_id)) return false;
   // One shape for every axis: a flagged bound must contain the current value.
   // Digital Monster Color and Pendulum differ only in which axes they set, so
   // there is no per-product evaluation path to keep in sync.
@@ -1729,6 +1727,28 @@ const char* egg_name_at(std::size_t index) {
       "Virus Busters Digitama", "Celestial Walker Digitama", "Astral Sentinel Digitama",
       "Saiyu Warriors Digitama", "Toho Braves Digitama"};
   return index < sizeof(kEggs) / sizeof(kEggs[0]) ? kEggs[index] : nullptr;
+}
+
+// Bit that marks an `eggs` byte as naming one exact Digitama instead of a family.
+constexpr std::uint8_t kEvolutionEggExact = 0x80;
+
+bool evolution_egg_allows(std::uint8_t eggs, std::uint8_t origin_egg_id) {
+  // An unknown lineage (0xFF, old saves and console-built pets) stays permissive
+  // instead of locking the player out of every branch.
+  if (eggs == 0 || origin_egg_id >= egg_count()) return true;
+  if ((eggs & kEvolutionEggExact) != 0) {
+    return origin_egg_id == static_cast<std::uint8_t>(eggs & 0x7Fu);
+  }
+  // 1 = the Ver.1-5 eggs (ids 0..4), 2 = the Pendulum eggs (ids 5..14).
+  return eggs == 1 ? origin_egg_id < 5 : (origin_egg_id >= 5 && origin_egg_id < 15);
+}
+
+const char* evolution_egg_label(std::uint8_t eggs) {
+  if ((eggs & kEvolutionEggExact) != 0) {
+    const char* name = egg_name_at(static_cast<std::size_t>(eggs & 0x7Fu));
+    return name != nullptr ? name : "this Digitama";
+  }
+  return eggs == 1 ? "Ver.1-5 Digitama" : "Pendulum Digitama";
 }
 
 const char* egg_hatch_target(const char* egg_name) {

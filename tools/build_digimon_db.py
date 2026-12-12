@@ -515,6 +515,51 @@ def load_curated_edges() -> list[dict]:
     return [e for e in raw.get("edges", []) if not e["from"].startswith("_")]
 
 
+# Egg ids follow egg_name_at() in the firmware: 0..4 are Digital Monster Color Ver.1-5,
+# then the ten Pendulum Color versions (EGG_ANCHOR_ORDER). A roster release maps to
+# exactly one of them, which is what lets a curated edge say WHICH Digitama it belongs
+# to instead of leaking onto every pet that shares the same Baby I form.
+def load_species_eggs() -> dict[str, set[int]]:
+    """Species -> egg ids it ships on, by reuse of the anchor mapping above.
+
+    Mokumon appears in both Nightmare Soldiers (3-00) and Celestial Walker (8-00), so a
+    bare name lookup cannot say which line a Baby I belongs to; the caller has to prefer
+    the endpoint that resolves to one egg.
+    """
+    out: dict[str, set[int]] = {}
+    for anchor, names in load_roster_releases().items():
+        if anchor not in EGG_ANCHOR_ORDER:
+            continue
+        egg = EGG_ANCHOR_ORDER.index(anchor)
+        for name in names:
+            out.setdefault(name, set()).add(egg)
+    return out
+
+
+SPECIES_EGGS: dict[str, set[int]] = {}
+
+
+def release_egg_index(name: str) -> int | None:
+    """The single egg a species' roster release belongs to, or None."""
+    eggs = SPECIES_EGGS.get(name) or set()
+    return next(iter(eggs)) if len(eggs) == 1 else None
+
+
+def curated_egg_scope(src: str, dst: str) -> int:
+    """Egg id a curated edge belongs to, or 0 when the data cannot say.
+
+    The source species decides: Sunmon only exists in Celestial Walker, so Mokumon ->
+    Sunmon is that egg's route even though Mokumon itself is shared with Nightmare
+    Soldiers. When the source is ambiguous, the target is used instead; when neither
+    side resolves to one release the edge stays unbound rather than guessed.
+    """
+    for name in (src, dst):
+        egg = release_egg_index(name)
+        if egg is not None:
+            return egg
+    return 0
+
+
 def add_evolution(rec: dict, to_name: str, source: str,
                   requirements: dict | None = None,
                   options: list[str] | None = None,
@@ -1656,6 +1701,8 @@ def collect_evolutions(db: dict) -> list[dict]:
     """
     by_pair: dict[tuple[str, str], list[dict]] = {}
     excluded_edges: list[tuple[str, str]] = []
+    global SPECIES_EGGS
+    SPECIES_EGGS = load_species_eggs()
 
     def fields_from(parsed: dict) -> dict | None:
         fields: dict = {}
@@ -1697,6 +1744,19 @@ def collect_evolutions(db: dict) -> list[dict]:
             return 2        # Pendulum Digitama
         return 0            # our own line and the curated layer: unbound
 
+    def egg_scope(product: str, src: str, dst: str) -> int:
+        """`eggs` byte: 0 unbound, 1 Ver.1-5, 2 Pendulum, 0x80|id one exact egg.
+
+        A curated edge is continuity inside one release, so it belongs to that
+        release's Digitama. Leaving it unbound made Mokumon -> Sunmon a route for the
+        Nightmare Soldiers pet too, and the owner hatched Coronamon out of the wrong
+        egg because of it.
+        """
+        if product.startswith("curated:"):
+            egg = curated_egg_scope(src, dst)
+            return (0x80 | egg) if egg is not None else 0
+        return family_of(product)
+
     def priority_of(product: str) -> int:
         return 0 if product == "digiad-line" else (2 if product == "penc" else 1)
 
@@ -1736,7 +1796,7 @@ def collect_evolutions(db: dict) -> list[dict]:
                         excluded_edges.append(pair)
                         break
                     fields["priority"] = priority_of(product)
-                    fields["eggs"] = family_of(product)
+                    fields["eggs"] = egg_scope(product, rec["name"], target)
                     if fields not in bucket:
                         bucket.append(fields)
             if not stated and not bucket:
@@ -1750,7 +1810,7 @@ def collect_evolutions(db: dict) -> list[dict]:
                         excluded_edges.append(pair)
                         break
                     fields["priority"] = priority_of(product)
-                    fields["eggs"] = family_of(product)
+                    fields["eggs"] = egg_scope(product, rec["name"], target)
                     if fields not in bucket:
                         bucket.append(fields)
                     break
@@ -1849,9 +1909,10 @@ struct EvolutionRule {{
   // 0 = the device's own line, 1 = curated / Digital Monster Color, 2 = Pendulum.
   // Lower wins when several branches match.
   std::uint8_t priority;
-  // Which Digitama family publishes this branch: 0 unbound (our own line and the
-  // curated layer), 1 the Ver.1-5 eggs, 2 the Pendulum eggs. One byte rather than a
-  // 16-bit mask because the app partition is nearly full.
+  // Which Digitama publishes this branch: 0 unbound (our own line), 1 the Ver.1-5
+  // eggs, 2 the Pendulum eggs, or 0x80|egg id for one exact Digitama (a curated edge
+  // is continuity inside a single release, which is narrower than the family). One
+  // byte rather than a 16-bit mask because the app partition is nearly full.
   std::uint8_t eggs;
 }};
 

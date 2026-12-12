@@ -3188,13 +3188,14 @@ void status() {
         // Which Digitama this branch belongs to, and whether the pet on screen has it.
         // Naming the product was not enough: the question a player asks is "can MY egg
         // take this route", and a Pendulum-born Gabumon must not read the Ver.1-5
-        // branches as its own.
+        // branches as its own. A curated edge names one exact Digitama, because a Baby I
+        // can hatch from more than one egg.
         if (rule.eggs != 0) {
-          push_text(DIM, rule.eggs == 1 ? "  Ver.1-5 Digitama" : "  Pendulum Digitama");
-          const bool own_egg = s.origin_egg_id >= digiadv::egg_count() ||
-              (rule.eggs == 1 ? s.origin_egg_id < 5
-                              : (s.origin_egg_id >= 5 && s.origin_egg_id < 15));
-          if (!own_egg) push_text(RED, "  not on your Digitama");
+          char egg_line[40];
+          snprintf(egg_line, sizeof(egg_line), "  %s", digiadv::evolution_egg_label(rule.eggs));
+          push_text(DIM, egg_line);
+          if (!digiadv::evolution_egg_allows(rule.eggs, s.origin_egg_id))
+            push_text(RED, "  not on your Digitama");
         }
         if ((rule.flags & 0x80u) != 0) { push(" needs unlisted terms"); ++shown; continue; }
         // Every bound the model can actually evaluate, not just the first four: the
