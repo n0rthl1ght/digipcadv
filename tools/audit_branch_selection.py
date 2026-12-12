@@ -96,7 +96,8 @@ def matches(r: dict, s: dict) -> bool:
     if f & FLAG["effort"] and not within(s["effort"], *r["effort"]): return False
     if f & FLAG["link"] and not within(s["link"], *r["link"]): return False
     if f & FLAG["overfeed"] and not within(s["overfeed"], *r["overfeed"]): return False
-    if f & FLAG["win"] and s["win"] < r["win"]: return False
+    # r["win"] is a percentage, the meter is permille
+    if f & FLAG["win"] and s["win"] < r["win"] * 10: return False
     if r["slot"][0] != 0 and s["slot_" + str(r["slot"][0])] != r["slot"][1]: return False
     return True
 
@@ -124,7 +125,7 @@ def ranges(r: dict) -> dict:
     if r["flags"] & FLAG["link"]:
         out["link"] = pick(r["link"][0], r["link"][1], 200)
     if r["flags"] & FLAG["win"]:
-        out["win"] = sorted({max(0, min(1000, r["win"])), 1000})
+        out["win"] = sorted({max(0, min(1000, r["win"] * 10)), 1000})
     if r["flags"] & FLAG["condition"]:
         # condition hearts = care mistakes + the low-HP loss bonus, capped at 4. The
         # bonus is its own counter in the model, so it is sampled separately below.

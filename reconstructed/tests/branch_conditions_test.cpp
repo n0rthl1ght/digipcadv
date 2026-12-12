@@ -68,8 +68,10 @@ static bool satisfying(const EvolutionRule& r, LocalState& s) {
   s.overfeed = r.overfeed_min;
   s.link_battles_form = r.link_min;
   if (r.flags & kWinRatio) {
+    // The threshold is a percentage and the meter is permille: 80% is 800 permille,
+    // so 80 wins in 100 battles, not 9.
     s.battles = 100;
-    s.wins = static_cast<std::uint16_t>(r.win_ratio_min / 10u + 1u);
+    s.wins = static_cast<std::uint16_t>(r.win_ratio_min);
   }
 
   // The version-slot gate: 1 means the slot must be unlocked, 0 that it is still
@@ -101,6 +103,22 @@ static bool satisfying(const EvolutionRule& r, LocalState& s) {
     }
     if ((r.flags & kTrain) &&
         (s.training_actions < r.train_min || s.training_actions > r.train_max)) return false;
+  }
+  return true;
+}
+
+
+// The same satisfying pet, placed on every Digitama in turn. A rule that is scoped to
+// an egg family must apply exactly there: the owner hit the opposite twice — first a
+// branch that vanished for a Pendulum pet, then a Coronamon hatched from the wrong egg
+// because the scope was ignored.
+static bool egg_scoped_as_stated(const EvolutionRule& r, const LocalState& base) {
+  for (std::size_t egg = 0; egg < egg_count(); ++egg) {
+    LocalState s = base;
+    s.origin_egg_id = static_cast<std::uint8_t>(egg);
+    const bool allowed = evolution_egg_allows(r.eggs, s.origin_egg_id);
+    const bool matched = evolution_rule_matches(s, r);
+    if (allowed != matched) return false;
   }
   return true;
 }
@@ -194,6 +212,85 @@ extern "C" int run_tests() {
       s.wins = 0;                      // ratio 0: below any minimum
       check(!evolution_rule_matches(s, r), 13);
     }
+
+    // --- the bounds are inclusive exactly where the card says they are ------
+    // Only the exclusive side was covered above, so an off-by-one at the top of a
+    // range ("care 0-3" refusing 3) passed every previous run.
+    if ((r.flags & kCare) && r.care_max < 4) {
+      LocalState s = ok;
+      s.mistakes = static_cast<std::uint16_t>(r.care_max);
+      check(evolution_rule_matches(s, r), 16);
+    }
+    if ((r.flags & kTrain) && r.train_max < 60000) {
+      LocalState s = ok;
+      s.training_actions = r.train_max;
+      check(evolution_rule_matches(s, r), 17);
+    }
+    if ((r.flags & kDisturb) && r.disturb_max < 60000) {
+      LocalState s = ok;
+      s.sleep_disturbances = static_cast<std::uint16_t>(r.disturb_max);
+      check(evolution_rule_matches(s, r), 18);
+    }
+    // Only when Effort is not also stated: battles feed Effort hearts, so pushing
+    // battles to the battle ceiling can push Effort past its own bound.
+    if ((r.flags & kBattles) && (r.flags & kEffort) == 0 && r.battle_max < 60000) {
+      LocalState s = ok;
+      s.battles_for_evolution = r.battle_max;
+      check(evolution_rule_matches(s, r), 19);
+    }
+    if (r.flags & kWinRatio) {
+      // The published threshold itself must pass: 60% wins is a 60% ratio, not 61.
+      LocalState s = ok;
+      s.battles = 100;
+      s.wins = static_cast<std::uint16_t>(r.win_ratio_min == 100 ? 100 : r.win_ratio_min);
+      check(evolution_rule_matches(s, r), 20);
+    }
+    // Upper ends of the two derived meters.
+    if ((r.flags & kCondition) && r.condition_max < 4) {
+      LocalState s = ok;
+      const std::uint16_t want = static_cast<std::uint16_t>(r.condition_max + 1);
+      s.mistakes = want > 4 ? 4 : want;
+      if (want <= 4) s.condition_bonus = static_cast<std::uint8_t>(want - s.mistakes);
+      check(!evolution_rule_matches(s, r), 21);
+    }
+    if ((r.flags & kEffort) && r.effort_max < 4) {
+      LocalState s = ok;
+      s.training_actions = static_cast<std::uint16_t>((r.effort_max + 1) * 10);
+      s.battles_for_evolution = 0;
+      check(!evolution_rule_matches(s, r), 22);
+    }
+
+    // --- the same pet on every Digitama --------------------------------------
+    if (!egg_scoped_as_stated(r, ok)) host_note_failure(1000u + static_cast<unsigned>(i));
+  }
+
+  // --- the table itself carries sane bounds --------------------------------
+  // A bound of min > max is a branch no pet can ever take, and hearts above four or a
+  // ratio above 100% cannot exist in the model at all.
+  for (std::size_t i = 0; i < total; ++i) {
+    const EvolutionRule& r = kEvolutionRules[i];
+    const struct { std::uint16_t bit, lo, hi; } ranges[] = {
+        {kCare, r.care_min, r.care_max},
+        {kTrain, r.train_min, r.train_max},
+        {kBattles, r.battle_min, r.battle_max},
+        {kDisturb, r.disturb_min, r.disturb_max},
+        {kOverfeed, r.overfeed_min, r.overfeed_max},
+        {kLink, r.link_min, r.link_max},
+        {kCondition, r.condition_min, r.condition_max},
+        {kEffort, r.effort_min, r.effort_max},
+    };
+    for (const auto& one : ranges) {
+      if ((r.flags & one.bit) == 0) continue;
+      if (one.lo > one.hi) host_note_failure(24);
+    }
+    // 999 is the open-ended "1+" bound, so only a concrete ceiling is judged here.
+    if ((r.flags & kCondition) &&
+        (r.condition_min > 4 || (r.condition_max > 4 && r.condition_max < 999)))
+      host_note_failure(25);
+    if ((r.flags & kEffort) &&
+        (r.effort_min > 4 || (r.effort_max > 4 && r.effort_max < 999)))
+      host_note_failure(26);
+    if ((r.flags & kWinRatio) && r.win_ratio_min > 1000) host_note_failure(27);
   }
 
   // The sweep must stay worth running: if coverage collapses, say so.

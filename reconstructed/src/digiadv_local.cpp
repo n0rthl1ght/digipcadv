@@ -852,7 +852,11 @@ bool rule_matches(const LocalState& state, const EvolutionRule& rule) {
       !within(state.link_battles_form, rule.link_min, rule.link_max)) return false;
   if ((rule.flags & kEvOverfeed) &&
       !within(state.overfeed, rule.overfeed_min, rule.overfeed_max)) return false;
-  if ((rule.flags & kEvWinRatio) && win_ratio_permille(state) < rule.win_ratio_min) return false;
+  // The published threshold is a percentage ("Win Ratio 60% or higher"), while the
+  // meter is permille. Comparing them directly made an 80% branch pass at 8%, so every
+  // win-rate condition in the table was ten times too easy.
+  if ((rule.flags & kEvWinRatio) && win_ratio_permille(state) < rule.win_ratio_min * 10u)
+    return false;
   // Version slots are a real field, so this condition is checked rather than
   // guessed: 1 means the slot must be unlocked, 0 means it must still be locked.
   if (rule.slot_index != 0) {

@@ -219,36 +219,37 @@ extern "C" int run_tests() {
   for (std::uint32_t i = 0; i < gate_info(1).seconds; ++i) tick_evolution(h, 1000, WinRatioModel::Digivice, 0);
   check(h.stage == 2, 22);
 
-  // A failed chance roll must not be retried every tick: seed 2 rolls 738, which
-  // fails the 700-permille tier, and 300 further minutes must not advance.
-  LocalState i2;
-  i2.bond = kMoodEvolveMin;
-  seed_stage(i2, 4);                       // the roll belongs to the late stages
+  // A failed chance roll must not be retried every tick.
+  // The published 4 -> 5 branches all require an 80% win ratio, and at 80% the whole
+  // Digivice tier is certain, so the roll only exists through the last-15 window: an
+  // overall 80% with 11 wins in the window is a 60% chance. Seed 2 fails that roll.
   const auto gate4 = gate_info(4);
   const auto need4 = evolution_min_battles(4, WinRatioModel::Digivice);
-  i2.stage_timer_ms = gate4.seconds * 1000u;
-  i2.proficiency = gate4.proficiency;
-  i2.training_actions = gate4.trainings;
-  i2.battles = 10;
-  i2.wins = 7;
-  i2.battles_for_evolution = need4;
+  const auto seed_late_pet = [&](LocalState& pet) {
+    pet.bond = kMoodEvolveMin;
+    seed_stage(pet, 4);
+    pet.stage_timer_ms = gate4.seconds * 1000u;
+    pet.proficiency = gate4.proficiency;
+    pet.training_actions = gate4.trainings;
+    for (int i = 0; i < 11; ++i) record_battle(pet, true);
+    for (int i = 0; i < 4; ++i) record_battle(pet, false);
+    pet.battles = 10;
+    pet.wins = 8;                          // overall 80%: the branch itself matches
+    pet.battles_for_evolution = need4;
+  };
+
+  LocalState i2;
+  seed_late_pet(i2);
   i2.rng_state = 2;
-  for (int i = 0; i < 60; ++i) tick_evolution(i2, 1000, WinRatioModel::Digivice, need4);
+  for (int i = 0; i < 60; ++i) tick_evolution(i2, 1000, WinRatioModel::Dm20Window, need4);
   check(i2.stage == 4, 23);
   check(i2.evolution_rolled, 24);
 
-  // Seed 1 rolls 369, which passes the same tier, so the same state does evolve.
+  // Seed 1 passes the same 600-permille roll, so the same state does evolve.
   LocalState i3;
-  i3.bond = kMoodEvolveMin;
-  seed_stage(i3, 4);
-  i3.stage_timer_ms = gate4.seconds * 1000u;
-  i3.proficiency = gate4.proficiency;
-  i3.training_actions = gate4.trainings;
-  i3.battles = 10;
-  i3.wins = 7;
-  i3.battles_for_evolution = need4;
+  seed_late_pet(i3);
   i3.rng_state = 1;
-  for (int i = 0; i < 60; ++i) tick_evolution(i3, 1000, WinRatioModel::Digivice, need4);
+  for (int i = 0; i < 60; ++i) tick_evolution(i3, 1000, WinRatioModel::Dm20Window, need4);
   check(i3.stage == 5, 25);
 
   // "Stage V requires battling to reach": only the 4 -> 5 gate asks for battles,
