@@ -3242,7 +3242,10 @@ void status() {
           push(buf);
           any = true;
         }
-        if (!any) push(" no extra terms");
+        // No evaluable term is not the same as "this branch is free": several routes
+        // (every CWaC card among them) are published without any condition text at all,
+        // and the old wording read as if the card had simply failed to print them.
+        if (!any) push("  no terms published");
         ++shown;
       }
       if (shown == 0) push(" none recorded");
