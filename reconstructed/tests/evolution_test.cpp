@@ -545,6 +545,22 @@ extern "C" int run_tests() {
     check(egg_id_for_species("Sunmon") == 11, 153);
   }
 
+  // --- two equally good branches are a real choice ------------------------
+  // Coronamon publishes Firamon and Leomon with no conditions at all. Taking the first
+  // matching row forever meant the card listed two forms and the pet always became the
+  // same one, so the second route could never happen.
+  {
+    LocalState tied;
+    set_species(tied, "Coronamon");
+    tied.stage = 3;
+    tied.origin_egg_id = 11;                       // Celestial Walker
+    const char* first = next_species_for(tied, 0); // what the card previews
+    const char* second = next_species_for(tied, 1);
+    check(same_species(first, "Firamon"), 154);
+    check(same_species(second, "Leomon"), 155);
+    check(!same_species(first, second), 156);
+  }
+
   // --- quest mode is replaced by 20+ battles against a real person --------
   // Eight Pendulum edges used to read "Clear Area F of Quest Mode as <species>".
   // Quest mode is cut, so the owner replaced that requirement with a count of

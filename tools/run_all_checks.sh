@@ -39,6 +39,18 @@ else
   bad "evolution table vs database"; sed -n '1,12p' /tmp/check_evotable.log
 fi
 
+step "2c. every branch can actually be chosen"
+# A row can match and still lose every time: next_species_for picks by priority and
+# specificity, so an equal row later in the table never fired and the card advertised a
+# route that could not happen. The audit searches a witness state per branch; the
+# baseline in data/reports/branch-selection-known-dead.txt records the gaps that need
+# source data we do not have (humulos publishes stub cards for some releases).
+if $PY tools/audit_branch_selection.py >/tmp/check_selection.log 2>&1; then
+  ok "$(grep -oE 'branches that can be chosen by some player state: [0-9]+' /tmp/check_selection.log | head -1)"
+else
+  bad "branch selection"; sed -n '1,12p' /tmp/check_selection.log
+fi
+
 step "3. catalog reproduces from the database"
 # --from-db compares the generated headers against the committed catalogue, which
 # is the check a clone can run: rebuilding from upstream sources needs the optional

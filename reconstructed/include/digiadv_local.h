@@ -764,7 +764,10 @@ bool is_egg_species(const char* name);
 // Places the chosen Digitama in the state; the hatch clock restarts.
 bool choose_egg(LocalState& state, const char* egg_name);
 
-const char* next_species_for(const LocalState& state);
+// The branch this form takes. `roll` decides between equally good routes: 0 keeps the
+// first (what the card previews), and the evolution tick passes a real roll so two
+// condition-less branches of the same source both happen instead of the first forever.
+const char* next_species_for(const LocalState& state, std::uint32_t roll = 0);
 
 // Fallback line used when a form has no scraped branch into the next stage. Without it a
 // pet that hatched into an unlisted form satisfies its gate and waits forever, which reads

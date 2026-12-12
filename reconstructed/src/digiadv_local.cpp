@@ -962,12 +962,13 @@ void set_evolution_fallback(const char* const* names, std::size_t count) {
   g_fallback_count = count;
 }
 
-const char* next_species_for(const LocalState& state) {
+const char* next_species_for(const LocalState& state, std::uint32_t roll) {
   if (state.species == nullptr) return nullptr;
   const std::uint8_t next_stage = static_cast<std::uint8_t>(state.stage + 1);
-  const EvolutionRule* best = nullptr;
   int best_priority = 256;
   int best_score = -1;
+  int ties = 0;
+  int pick = -1;
 
   for (std::size_t i = 0; i < evolution_rule_count(); ++i) {
     const EvolutionRule& rule = kEvolutionRules[i];
@@ -1001,10 +1002,19 @@ const char* next_species_for(const LocalState& state) {
         (rule.priority == best_priority && score > best_score)) {
       best_priority = rule.priority;
       best_score = score;
-      best = &rule;
+      ties = 1;
+      pick = static_cast<int>(i);
+    } else if (rule.priority == best_priority && score == best_score) {
+      // Equally good routes. Taking the first row forever is what made a form with
+      // several condition-less branches advertise routes that could never happen:
+      // the card listed two forms and the pet always became the first one. The roll
+      // turns that tie into a real choice; roll 0 (the UI preview) keeps the first.
+      ++ties;
+      const std::uint32_t slot = roll ? roll % static_cast<std::uint32_t>(ties) : 0;
+      if (slot == static_cast<std::uint32_t>(ties - 1)) pick = static_cast<int>(i);
     }
   }
-  return best != nullptr ? best->to : nullptr;
+  return pick >= 0 ? kEvolutionRules[pick].to : nullptr;
 }
 
 namespace {
@@ -1111,7 +1121,7 @@ void tick_evolution(LocalState& state, std::uint32_t dt_ms, WinRatioModel model,
   // The form changes, not just the counter. Without a matching branch the gate
   // stays satisfied and the next tick tries again: the pet waits for a branch
   // whose conditions hold instead of evolving into an arbitrary form.
-  const char* target = next_species_for(state);
+  const char* target = next_species_for(state, next_random(state));
   if (target == nullptr) {
     // Use the app's generic line only when no source edge exists at all. If known
     // branches exist but their requirements are unmet (or they are Jogress/blocked),
