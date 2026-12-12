@@ -1782,6 +1782,8 @@ def collect_evolutions(db: dict) -> list[dict]:
                 if product not in products:
                     continue
                 parsed_doc = (products[product].get("requirementsParsed") or {})
+                is_jogress_clause = bool(parsed_doc.get("jogress") or parsed_doc.get("jogressRule")) \
+                    and not (parsed_doc.get("anyOf") or parsed_doc.get("all"))
                 clauses = [c.get("all") or {} for c in (parsed_doc.get("anyOf") or [])]
                 if len(clauses) <= 1:
                     clauses = [parsed_doc.get("all") or {}]
@@ -1799,6 +1801,13 @@ def collect_evolutions(db: dict) -> list[dict]:
                     if fields is None:
                         excluded_edges.append(pair)
                         break
+                    if is_jogress_clause:
+                        # The row exists so the card can list the fusion, but it is not an
+                        # automatic branch: a partner is not a counter the stage clock can
+                        # satisfy. Marked here because one pair can be BOTH (Garurumon ->
+                        # Metal Mamemon is a Ver.2 evolution by battles and a fusion), and
+                        # a name lookup hid the evolution too.
+                        fields["jogress"] = True
                     fields["priority"] = priority_of(product)
                     fields["eggs"] = egg_scope(product, rec["name"], target)
                     if fields not in bucket:
@@ -1856,11 +1865,13 @@ def write_evolution_header(db: dict) -> list[dict]:
         cond = bound("conditionHearts")
         effort = bound("effortHearts")
         win = bound("winRatioMinPercent")
+        jogress_bit = 1 << 10 if rule.get("jogress") else 0
         flags = (present("careMistakes") | present("trainingCount") << 1 |
                  present("currentStageBattles") << 2 | present("sleepDisturbances") << 3 |
                  present("conditionHearts") << 4 | present("effortHearts") << 5 |
                  present("winRatioMinPercent") << 6 | rule.get("blocked", 0) << 7 |
-                 present("overfeedCount") << 8 | (1 if "link" in rule else 0) << 9)
+                 present("overfeedCount") << 8 | (1 if "link" in rule else 0) << 9 |
+                 jogress_bit)
         slot = rule.get("slot", (0, 0))
         priority = rule.get("priority", 1)
         rows.append(

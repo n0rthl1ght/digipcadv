@@ -44,6 +44,12 @@ static int checked_rules = 0;
 static int skipped_rules = 0;
 static int blocked_rules = 0;
 
+static bool same_name(const char* a, const char* b) {
+  if (a == nullptr || b == nullptr) return a == b;
+  while (*a != '\0' && *a == *b) { ++a; ++b; }
+  return *a == *b;
+}
+
 static void set_stage(LocalState& s, const char* name) {
   for (std::size_t i = 0; i < sizeof(kSpeciesCatalog) / sizeof(kSpeciesCatalog[0]); ++i) {
     const char* a = kSpeciesCatalog[i].name;
@@ -133,17 +139,33 @@ extern "C" int run_tests() {
       ++blocked_rules;
       LocalState s;
       check(!evolution_rule_matches(s, r), 1);
-      check(evolution_rule_is_blocked(r.from, r.to), 2);
+      // The pair as a whole is blocked only when no row for it can be taken: a blocked
+      // alternative next to an open one does not close the branch.
+      bool open_row = false;
+      for (std::size_t k = 0; k < total; ++k) {
+        const EvolutionRule& er = kEvolutionRules[k];
+        if (!same_name(er.from, r.from) || !same_name(er.to, r.to)) continue;
+        if ((er.flags & 0x480u) == 0) open_row = true;
+      }
+      if (!open_row) check(evolution_rule_is_blocked(r.from, r.to), 2);
       continue;
     }
 
-    // A shared target may also appear in the normal evolution table, but if its
-    // source/target pair is a Jogress route it is only executable via Partner.
-    if (evolution_requires_jogress(r.from, r.to)) {
+
+    // A row that only lists a fusion is executed from the Partner screen: it must never
+    // read as available, and it is not a branch this sweep can satisfy. Judged per row,
+    // because one pair can also be a plain evolution (Garurumon -> Metal Mamemon).
+    if (evolution_is_jogress_row(r.flags)) {
       ++blocked_rules;
       LocalState s;
       check(!evolution_rule_matches(s, r), 1);
-      check(evolution_rule_is_blocked(r.from, r.to), 2);
+      bool plain_row = false;
+      for (std::size_t k = 0; k < total; ++k) {
+        const EvolutionRule& er = kEvolutionRules[k];
+        if (!same_name(er.from, r.from) || !same_name(er.to, r.to)) continue;
+        if ((er.flags & 0x480u) == 0) plain_row = true;
+      }
+      if (!plain_row) check(evolution_rule_is_blocked(r.from, r.to), 2);
       continue;
     }
 

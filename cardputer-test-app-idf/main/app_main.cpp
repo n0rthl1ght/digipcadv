@@ -3140,7 +3140,7 @@ void status() {
         const digiadv::EvolutionRule& r = digiadv::kEvolutionRules[i];
         if (s.species == nullptr) break;
         if (!same_species_name(r.from, s.species)) continue;
-        if (digiadv::evolution_requires_jogress(r.from, r.to)) continue;
+        if (digiadv::evolution_is_jogress_row(r.flags)) continue;
         ++branch_total;
         bool seen = false;
         for (std::size_t j = 0; j < i; ++j) {
@@ -3168,7 +3168,10 @@ void status() {
         // Jogress routes are not auto-evolutions, so they are listed in their own block
         // below; skipping them here used to hide them from the screen completely, as if
         // the form had no other way out.
-        if (digiadv::evolution_requires_jogress(rule.from, rule.to)) continue;
+        // A Jogress row is listed in its own block below: the requirement is a partner,
+        // and one pair can also be a plain evolution (Garurumon -> Metal Mamemon on
+        // Ver.2), so this has to be judged per row, not per pair name.
+        if (digiadv::evolution_is_jogress_row(rule.flags)) continue;
         // A branch published as alternatives has one row per alternative; the name is
         // printed once and the rest read "or", so a five-way route does not look like
         // five different forms.
@@ -3285,14 +3288,14 @@ void status() {
       if (s.species != nullptr) {
         for (std::size_t i = 0; i < digiadv::evolution_rule_count(); ++i) {
           const digiadv::EvolutionRule& r = digiadv::kEvolutionRules[i];
-          if (!digiadv::evolution_requires_jogress(r.from, r.to)) continue;
+          if (!digiadv::evolution_is_jogress_row(r.flags)) continue;
           if (!same_species_name(r.from, s.species)) continue;
           ++jogress_total;
         }
         for (std::size_t i = 0;
              i < digiadv::evolution_rule_count() && jogress_shown < kMaxJogress; ++i) {
           const digiadv::EvolutionRule& rule = digiadv::kEvolutionRules[i];
-          if (!digiadv::evolution_requires_jogress(rule.from, rule.to)) continue;
+          if (!digiadv::evolution_is_jogress_row(rule.flags)) continue;
           const char* a = rule.from;
           const char* b = s.species;
           while (*a != '\0' && *a == *b) { ++a; ++b; }

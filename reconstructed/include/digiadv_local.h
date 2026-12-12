@@ -784,6 +784,11 @@ bool evolution_rule_matches(const LocalState& state, const char* from, const cha
 bool evolution_rule_matches(const LocalState& state, const EvolutionRule& rule);
 bool evolution_rule_is_blocked(const char* from, const char* to);
 bool evolution_requires_jogress(const char* from, const char* to);
+// True for a table row that only lists a Jogress route. Those rows live in the same
+// table so the EVOLUTION card can print the fusion, but the stage clock must never take
+// them: the requirement is a partner. Judged per row, because Garurumon -> Metal Mamemon
+// is a plain evolution on Ver.2 and a fusion on Virus Busters.
+bool evolution_is_jogress_row(std::uint16_t flags);
 // Which Digitama a branch belongs to, in the generated `eggs` byte: 0 unbound, 1 the
 // Ver.1-5 eggs, 2 the Pendulum eggs, 0x80|id one exact egg. Exported so the card can
 // name the Digitama and say whether the pet on screen actually has it.

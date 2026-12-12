@@ -199,11 +199,12 @@ def known_dead() -> set[tuple[str, str]]:
 
 
 def jogress_pairs() -> set[tuple[str, str]]:
-    """Pairs that are executed from the Partner screen, not by the stage clock."""
-    path = ROOT / "reconstructed/include/digiadv_jogress.h"
-    if not path.exists():
-        return set()
-    return set(re.findall(r'\{"([^"]+)", "([^"]+)"', path.read_text()))
+    """Rows the table marks as Jogress routes (bit 10), so never taken automatically."""
+    out = set()
+    for r in rules():
+        if r["flags"] & (1 << 10):
+            out.add((r["from"], r["to"]))
+    return out
 
 
 def main(argv: list[str]) -> int:

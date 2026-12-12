@@ -796,9 +796,13 @@ constexpr std::uint16_t kEvCondition = 1u << 4;
 constexpr std::uint16_t kEvEffort = 1u << 5;
 constexpr std::uint16_t kEvWinRatio = 1u << 6;
 constexpr std::uint16_t kEvBlocked = 1u << 7;
-// The byte is full (0..6 counters, 7 blocked), so flags are 16-bit and overfeeding
-// takes the next bit.
+// The byte is full (0..6 counters, 7 blocked), so flags are 16-bit: overfeeding takes
+// bit 8, link battles bit 9, and bit 10 marks a row that lists a Jogress route.
 constexpr std::uint16_t kEvOverfeed = 1u << 8;
+// A row that exists for the card's Jogress block: the requirement is a partner, not a
+// counter, so it is never taken by the stage clock. Marked per row, because one pair can
+// be both a plain evolution and a fusion (Garurumon -> Metal Mamemon on Ver.2).
+constexpr std::uint16_t kEvJogressRow = 1u << 10;
 // Battles against a real person. This stands in for quest mode, which the owner cut.
 constexpr std::uint16_t kEvLink = 1u << 9;
 
@@ -918,7 +922,7 @@ bool form_is_final(const LocalState& state) {
     if (species_stage_of(rule.to) != next) continue;
     // A Jogress needs a partner, not a dwell time, and a blocked edge is no route at
     // all: neither gives this form a stage gate.
-    if (is_jogress_edge(rule.from, rule.to)) continue;
+    if ((rule.flags & kEvJogressRow) != 0) continue;
     if ((rule.flags & kEvBlocked) != 0) continue;
     return false;
   }
@@ -926,26 +930,38 @@ bool form_is_final(const LocalState& state) {
 }
 
 bool evolution_rule_is_blocked(const char* from, const char* to) {
-  const EvolutionRule* rule = find_rule(from, to);
-  return rule == nullptr || (rule->flags & kEvBlocked) != 0 || is_jogress_edge(from, to);
+  if (from == nullptr || to == nullptr) return true;
+  // "Blocked" is a property of every row for the pair: a pair that is a fusion on one
+  // product and a plain evolution on another is not blocked, because the plain row can
+  // still be taken by the stage clock.
+  bool any_row = false;
+  for (std::size_t i = 0; i < evolution_rule_count(); ++i) {
+    const EvolutionRule& rule = kEvolutionRules[i];
+    if (!same_text(rule.from, from) || !same_text(rule.to, to)) continue;
+    any_row = true;
+    if ((rule.flags & kEvBlocked) == 0 && (rule.flags & kEvJogressRow) == 0) return false;
+  }
+  return true || !any_row;
 }
 
 bool evolution_requires_jogress(const char* from, const char* to) {
   return is_jogress_edge(from, to);
 }
 
+bool evolution_is_jogress_row(std::uint16_t flags) { return (flags & kEvJogressRow) != 0; }
+
 bool evolution_rule_matches(const LocalState& state, const EvolutionRule& rule) {
   if ((rule.flags & kEvBlocked) != 0) return false;
-  // A fusion row is executed from the Partner screen, never by the stage clock, so it
-  // must never read as an available evolution even when its bounds look satisfied.
-  if (rule.from != nullptr && rule.to != nullptr &&
-      is_jogress_edge(rule.from, rule.to)) return false;
+  // A fusion ROW is executed from the Partner screen, never by the stage clock, so it
+  // must never read as an available evolution even when its bounds look satisfied. The
+  // check is per row: Garurumon -> Metal Mamemon is a plain Ver.2 evolution and a fusion
+  // on Virus Busters, and judging the name hid the evolution.
+  if ((rule.flags & kEvJogressRow) != 0) return false;
   return rule_matches(state, rule);
 }
 
 bool evolution_rule_matches(const LocalState& state, const char* from, const char* to) {
   if (from == nullptr || to == nullptr) return false;
-  if (is_jogress_edge(from, to)) return false;
   // A pair can carry several rows once alternatives are kept apart: the edge is open
   // when any one of them holds, not only the first row in the table.
   for (std::size_t i = 0; i < evolution_rule_count(); ++i) {
@@ -983,8 +999,9 @@ const char* next_species_for(const LocalState& state, std::uint32_t roll) {
     while (*a != '\0' && *a == *b) { ++a; ++b; }
     if (*a != *b) continue;
     if (species_stage_of(rule.to) != next_stage) continue;
-    // Jogress targets require a second Digimon and belong only to the Partner menu.
-    if (is_jogress_edge(state.species, rule.to)) continue;
+    // A Jogress row needs a partner, so it is not a branch this clock can take. The
+    // pair lookup this replaces also hid a plain evolution sharing its name.
+    if ((rule.flags & kEvJogressRow) != 0) continue;
     // A rule with requirements we cannot judge is out of reach entirely. This is
     // the difference between "no conditions" and "conditions we dropped".
     if ((rule.flags & kEvBlocked) != 0) continue;

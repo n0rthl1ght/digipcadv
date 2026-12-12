@@ -354,10 +354,23 @@ extern "C" int run_tests() {
       if (!set_species(pet, rule.from)) continue;
       const BattleForm* target = battle_form_by_name(rule.to);
       if (target == nullptr || target->stage != pet.stage + 1) continue;
-      check(evolution_rule_is_blocked(rule.from, rule.to), 123);
-      check(!evolution_rule_matches(pet, rule.from, rule.to), 124);
-      const char* selected = next_species_for(pet);
-      check(selected == nullptr || !same_species(selected, rule.to), 125);
+      // One pair can be both a fusion and a plain evolution (Garurumon -> Metal Mamemon
+      // on Ver.2), so only a pair with no takeable row must be blocked and unreachable.
+      bool plain_row = false;
+      for (std::size_t k = 0; k < evolution_rule_count(); ++k) {
+        const EvolutionRule& er = kEvolutionRules[k];
+        if (!same_species(er.from, rule.from) || !same_species(er.to, rule.to))
+          continue;
+        if ((er.flags & 0x400u) == 0 && (er.flags & 0x80u) == 0) plain_row = true;
+      }
+      if (!plain_row) {
+        check(evolution_rule_is_blocked(rule.from, rule.to), 123);
+        check(!evolution_rule_matches(pet, rule.from, rule.to), 124);
+        const char* selected = next_species_for(pet);
+        check(selected == nullptr || !same_species(selected, rule.to), 125);
+      } else {
+        check(!evolution_rule_is_blocked(rule.from, rule.to), 123);
+      }
     }
   }
 
@@ -560,6 +573,33 @@ extern "C" int run_tests() {
     check(same_species(first, "Firamon"), 154);
     check(same_species(second, "Leomon"), 155);
     check(!same_species(first, second), 156);
+  }
+
+  // --- one pair can be an evolution and a fusion at once -------------------
+  // Garurumon -> Metal Mamemon is a Ver.2 evolution (15+ battles, 80% wins) and a
+  // Virus Busters fusion. Judging the pair by name hid the evolution for a Ver.2 pet,
+  // so its EVOLUTION card listed nothing it could take.
+  {
+    LocalState ver2;
+    set_species(ver2, "Garurumon");
+    ver2.stage = 4;
+    ver2.origin_egg_id = 1;                        // Ver.2
+    ver2.bond = kMoodEvolveMin;
+    ver2.battles_for_evolution = 15;
+    ver2.battles = 20;
+    ver2.wins = 17;                                // 85%
+    const char* branch = next_species_for(ver2);
+    check(branch != nullptr && same_species(branch, "Metal Mamemon"), 157);
+    check(evolution_rule_matches(ver2, "Garurumon", "Metal Mamemon"), 158);
+
+    // The fusion row for the same pair never becomes an automatic branch.
+    for (std::size_t i = 0; i < evolution_rule_count(); ++i) {
+      const EvolutionRule& r = kEvolutionRules[i];
+      if (!same_species(r.from, "Garurumon") || !same_species(r.to, "Metal Mamemon")) continue;
+      if ((r.flags & 0x400u) == 0) continue;       // the fusion row
+      LocalState s = ver2;
+      check(!evolution_rule_matches(s, r), 159);
+    }
   }
 
   // --- quest mode is replaced by 20+ battles against a real person --------
