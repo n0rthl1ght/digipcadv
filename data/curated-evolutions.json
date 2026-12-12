@@ -1,5 +1,5 @@
 {
- "_comment": "Curated evolution edges for species whose Pendulum Color card is a stub. NOT scraped Pendulum data. tier=two-sources means humulos Vital Bracelet plus Digiflip agree; tier=humulos-vb is one humulos product card; tier=line-inference is continuity inside one release and must be reviewed before being trusted. New CWaC/ASeC branches carry no egg stage: chains there may start at Child, and no egg is to be invented.",
+ "_comment": "Curated evolution edges for species whose Pendulum Color card is a stub. NOT scraped Pendulum data. tier=two-sources means humulos Vital Bracelet plus Digiflip agree; tier=humulos-vb is one humulos product card; tier=line-inference is continuity inside one release and must be reviewed before being trusted. New CWaC/ASeC branches carry no egg stage: chains there may start at Child, and no egg is to be invented. tier=owner means the owner specified the route directly (2026-12-12): the Celestial Walker line Coronamon -> Firamon -> Flaremon -> Apollomon, the Astral Sentinel line Lunamon -> Lekismon -> Crescemon -> Dianamon, the Apollomon + Dianamon fusion into Grace Novamon and the Apollomon Whispered mode change. The four line edges already exist as line-inference; jogress and modeChanges below carry the rest.",
  "edges": [
   {
    "from": "Coronamon",
@@ -125,6 +125,33 @@
    "from": "Relemon",
    "to": "Moonmon",
    "tier": "line-inference"
+  }
+ ],
+ "jogress": [
+  {
+   "from": "Apollomon",
+   "to": "Grace Novamon",
+   "partner": "Dianamon",
+   "eggs": [
+    "cwac"
+   ],
+   "tier": "owner"
+  },
+  {
+   "from": "Dianamon",
+   "to": "Grace Novamon",
+   "partner": "Apollomon",
+   "eggs": [
+    "asec"
+   ],
+   "tier": "owner"
+  }
+ ],
+ "modeChanges": [
+  {
+   "from": "Apollomon",
+   "to": "Apollomon Whispered",
+   "tier": "owner"
   }
  ]
 }

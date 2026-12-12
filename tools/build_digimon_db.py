@@ -566,6 +566,14 @@ def curated_egg_scope(src: str, dst: str, tier: str = "") -> int:
     return 0
 
 
+def load_curated_extra() -> tuple[list[dict], list[dict]]:
+    """Owner-specified Jogress routes and Mode Changes, from the curated file."""
+    if not CURATED_EDGES.exists():
+        return [], []
+    raw = json.loads(read_text(CURATED_EDGES))
+    return list(raw.get("jogress") or []), list(raw.get("modeChanges") or [])
+
+
 def add_evolution(rec: dict, to_name: str, source: str,
                   requirements: dict | None = None,
                   options: list[str] | None = None,
@@ -1155,6 +1163,17 @@ def collect_mode_changes(db: dict) -> list[dict]:
                         "product": product,
                     }
                 )
+    # Owner-specified Mode Changes: the published card for these releases is a stub, so
+    # the route comes from the owner instead of a source that never printed it.
+    for entry in load_curated_extra()[1]:
+        source = by_name.get(entry.get("from") or "")
+        target = by_name.get(entry.get("to") or "")
+        if source is None or target is None:
+            print(f"  ! curated mode change skipped, unknown form: {entry}")
+            continue
+        out.append({"from": source["name"], "to": target["name"],
+                    "fromStage": source["stage"], "toStage": target["stage"],
+                    "product": "curated:owner"})
     return sorted(out, key=lambda r: r["from"])
 
 
@@ -1696,6 +1715,18 @@ def collect_jogress(db: dict) -> list[dict]:
                     out.append({"from": rec["name"], "to": edge["to"],
                                 "eggs": egg_mask_for_pair(by_name, rec["name"], edge["to"]),
                                 **rule})
+    for entry in load_curated_extra()[0]:
+        eggs = 0
+        for anchor in entry.get("eggs") or []:
+            egg = ANCHOR_EGG_ID.get(str(anchor).lower())
+            if egg is not None:
+                eggs |= 1 << egg
+        out.append({
+            "from": entry["from"], "to": entry["to"],
+            "kind": 1, "attributes": 0, "stage": 0,
+            "partner": entry.get("partner"),
+            "eggs": eggs or PENDULUM_EGG_MASK,
+        })
     return out
 
 
@@ -1956,6 +1987,16 @@ def collect_evolutions(db: dict) -> list[dict]:
         pend_stage = product_stages.get("humulos-penc")
         if dmc_stage is not None and pend_stage is not None and dmc_stage != pend_stage:
             dual[rec["name"]] = (dmc_stage, pend_stage)
+    # Owner-specified fusions need a row here too: the EVOLUTION card lists the Jogress
+    # block by scanning this table for the flagged rows.
+    for entry in load_curated_extra()[0]:
+        eggs = 0
+        for anchor in entry.get("eggs") or []:
+            egg = ANCHOR_EGG_ID.get(str(anchor).lower())
+            if egg is not None:
+                eggs |= 1 << egg
+        out.append({"from": entry["from"], "to": entry["to"], "blocked": 0,
+                    "priority": 1, "eggs": eggs or PENDULUM_EGG_MASK, "jogress": True})
     prune_dead_end_versions(out, {rec["name"]: rec["stage"] for rec in db["species"]}, dual)
     return out
 

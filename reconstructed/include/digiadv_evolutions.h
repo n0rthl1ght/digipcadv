@@ -953,6 +953,8 @@ constexpr EvolutionRule kEvolutionRules[] = {
     {"Zudomon", "Marin Angemon", 1024, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 64},
     {"Zudomon", "Vikemon", 84, 0, 0, 0, 0, 15, 999, 0, 0, 0, 0, 0, 0, 1, 999, 0, 0, 80, 0, 0, 2, 64},
     {"Zurumon", "Pagumon", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 31},
+    {"Apollomon", "Grace Novamon", 1024, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2048},
+    {"Dianamon", "Grace Novamon", 1024, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4096},
 };
 
 constexpr std::size_t evolution_rule_count() {

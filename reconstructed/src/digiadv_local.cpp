@@ -456,7 +456,9 @@ bool apply_jogress(LocalState& state, const char* self, const char* to,
   const JogressRule* rule = find_jogress(self, to, partner_attribute, partner_stage,
                                          partner_name, rules, count, egg_mask);
   if (!rule) return false;
-  state.stage = target_stage > 6 ? 6 : target_stage;
+  // Super Ultimate is a real stage (7): a fusion into Grace Novamon is not clamped to
+  // stage 6, which left the pet one stage short of the form it just became.
+  state.stage = target_stage > 7 ? 7 : target_stage;
   // A Jogress is immediate, so the stage clock restarts but the accumulated
   // trainings, proficiency and mistakes are left alone.
   state.stage_timer_ms = 0;

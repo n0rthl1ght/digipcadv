@@ -103,6 +103,22 @@ extern "C" int run_tests() {
     check(got != nullptr && *want == *got, 45);
     // And nothing evolves onward from there: 7 is the top of the graph.
     check(next_species_for(pet) == nullptr, 46);
+
+    // Owner decision 2026-12-12: Apollomon has a Mode Change into Apollomon Whispered.
+    // The Celestial Walker card is a stub, so the route comes from the curated file.
+    LocalState apollo;
+    set_species(apollo, "Apollomon");
+    apollo.stage = 6;
+    check(has_mode_change("Apollomon"), 47);
+    check(apply_mode_change(apollo, apollo.species, kModeChanges, mode_change_count()), 48);
+    check(apollo.stage == 7, 49);
+    const char* want_whispered = "Apollomon Whispered";
+    const char* got_whispered = apollo.species;
+    while (got_whispered != nullptr && *want_whispered != '\0' && *want_whispered == *got_whispered) {
+      ++want_whispered;
+      ++got_whispered;
+    }
+    check(got_whispered != nullptr && *want_whispered == *got_whispered, 50);
   }
 
   return failures ? 1 : 0;

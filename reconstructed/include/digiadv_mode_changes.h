@@ -13,6 +13,7 @@ namespace digiadv {
 // data/digimon-db.json — do not edit by hand. `ModeChangeRule` itself lives in
 // the model; this header only carries the table.
 constexpr ModeChangeRule kModeChanges[] = {
+    {"Apollomon", "Apollomon Whispered", 6, 7},
     {"Erlangmon", "Erlangmon: Blast Mode", 6, 7},
     {"Nezhamon", "Nezhamon: Crimson Mode", 6, 7},
     {"Ravmon", "Ravmon: Burst Mode", 6, 7},

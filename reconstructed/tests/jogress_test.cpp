@@ -157,6 +157,37 @@ extern "C" int run_tests() {
     check(kept.ev[3] == 40, 52);
   }
 
+  // Owner decision 2026-12-12: Apollomon fuses with Dianamon into Grace Novamon, and
+  // Dianamon fuses back with Apollomon. The partner is named, not an attribute, and each
+  // side is published on its own line (Celestial Walker and Astral Sentinel).
+  {
+    LocalState apollo;
+    set_species(apollo, "Apollomon");
+    apollo.stage = 6;
+    apollo.origin_egg_id = 11;                    // Celestial Walker
+    LocalState dianamon;
+    set_species(dianamon, "Dianamon");
+    dianamon.stage = 6;
+    dianamon.origin_egg_id = 12;                  // Astral Sentinel
+    check(jogress_with_partner(apollo, dianamon, "Grace Novamon", 7,
+                               kJogressRules, jogress_rule_count()), 64);
+    set_species(apollo, "Grace Novamon");          // the app does this after applying
+    check(apollo.stage == 7, 65);
+    check(!apply_jogress(apollo, "Apollomon", "Grace Novamon", 7, 0, 4, "Leomon",
+                         kJogressRules, jogress_rule_count()), 66);
+    // The other direction, with a fresh Apollomon: the first one is Grace Novamon now.
+    LocalState apollo2;
+    set_species(apollo2, "Apollomon");
+    apollo2.stage = 6;
+    apollo2.origin_egg_id = 11;
+    LocalState diana2;
+    set_species(diana2, "Dianamon");
+    diana2.stage = 6;
+    diana2.origin_egg_id = 12;
+    check(jogress_with_partner(diana2, apollo2, "Grace Novamon", 7,
+                               kJogressRules, jogress_rule_count()), 67);
+  }
+
   // The EVOLUTION card finds Jogress routes by scanning the ordinary evolution table
   // for edges that `evolution_requires_jogress` accepts. If a pair lived only in the
   // jogress table, the screen would print "none for this form" for every pet, which is

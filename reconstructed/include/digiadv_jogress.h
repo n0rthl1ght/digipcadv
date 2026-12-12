@@ -382,6 +382,8 @@ constexpr JogressRule kJogressRules[] = {
     {"Takutoumon", "Shakamon", 1, 0, 0, "Nezhamon", 8192},
     {"Tengumon", "Enmamon", 1, 0, 0, "Seiten Gokuwmon", 16384},
     {"War Greymon", "Omegamon", 1, 0, 0, "Metal Garurumon", 1280},
+    {"Apollomon", "Grace Novamon", 1, 0, 0, "Dianamon", 2048},
+    {"Dianamon", "Grace Novamon", 1, 0, 0, "Apollomon", 4096},
 };
 
 constexpr std::size_t jogress_rule_count() {
