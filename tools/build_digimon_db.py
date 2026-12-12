@@ -1670,13 +1670,15 @@ def egg_mask_for_pair(by_name: dict[str, set[str]], source: str, target: str) ->
     """
     published = penc_egg_mask(source, target)
     if published:
-        return published
+        # Digital Monster Color has no Jogress at all, so a fusion never applies to a
+        # Ver.1-5 egg even when both ends ship on one.
+        return published & PENDULUM_EGG_MASK
     shared = by_name.get(source, set()) & by_name.get(target, set())
     mask = 0
     for egg_id, anchor in enumerate(EGG_ANCHOR_ORDER):
         if anchor in shared:
             mask |= 1 << egg_id
-    return mask
+    return mask & PENDULUM_EGG_MASK
 
 
 def collect_jogress(db: dict) -> list[dict]:

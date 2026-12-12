@@ -3136,11 +3136,24 @@ void status() {
       char last_branch_name[28] = {0};
       int branch_total = 0;
       int form_total = 0;
+      int fusion_total = 0;
       for (std::size_t i = 0; i < digiadv::evolution_rule_count(); ++i) {
         const digiadv::EvolutionRule& r = digiadv::kEvolutionRules[i];
         if (s.species == nullptr) break;
         if (!same_species_name(r.from, s.species)) continue;
-        if (digiadv::evolution_is_jogress_row(r.flags)) continue;
+        if (digiadv::evolution_is_jogress_row(r.flags)) {
+          // Counted apart: a fusion needs a partner, but leaving it out of the heading
+          // made a form with three published routes read as "1 forms".
+          bool seen_fusion = false;
+          for (std::size_t j = 0; j < i; ++j) {
+            const digiadv::EvolutionRule& earlier = digiadv::kEvolutionRules[j];
+            if (!same_species_name(earlier.from, r.from)) continue;
+            if (!digiadv::evolution_is_jogress_row(earlier.flags)) continue;
+            if (same_species_name(earlier.to, r.to)) { seen_fusion = true; break; }
+          }
+          if (!seen_fusion) ++fusion_total;
+          continue;
+        }
         ++branch_total;
         bool seen = false;
         for (std::size_t j = 0; j < i; ++j) {
@@ -3153,8 +3166,13 @@ void status() {
       // The count belongs on screen: the card lists the forms, and "5 entries" against a
       // card's 10 is impossible to settle by eye without it.
       {
-        char heading[28];
-        snprintf(heading, sizeof(heading), "Evolves to (%d forms)", form_total);
+        char heading[44];
+        if (fusion_total > 0) {
+          snprintf(heading, sizeof(heading), "Evolves to (%d forms, %d fusions)",
+                   form_total, fusion_total);
+        } else {
+          snprintf(heading, sizeof(heading), "Evolves to (%d forms)", form_total);
+        }
         push_text(YELLOW, heading);
       }
       for (std::size_t i = 0;
