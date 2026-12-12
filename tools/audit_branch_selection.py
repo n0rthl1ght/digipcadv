@@ -76,12 +76,14 @@ def score_of(r: dict) -> int:
     return score
 
 
+OTHER_DEVICE = 0x8000   # a Vital Bracelet card: not one of our Digitama at all
+
+
 def egg_allows(eggs: int, egg: int) -> bool:
+    # One bit per Digitama id (0x001F Ver.1-5, 0x7FE0 Pendulum, or single versions).
     if eggs == 0:
         return True
-    if eggs & 0x80:
-        return egg == (eggs & 0x7F)
-    return bool(egg < 5) if eggs == 1 else bool(5 <= egg < 15)
+    return bool(eggs & (1 << egg))
 
 
 def matches(r: dict, s: dict) -> bool:
@@ -241,11 +243,15 @@ def main(argv: list[str]) -> int:
     dead: list[tuple[dict, str]] = []
     rng = random.Random(20261212)
     skipped_fusion = 0
+    other_device = 0
     for r in rows:
         if r["flags"] & FLAG["blocked"]:
             continue                      # counted apart: the model refuses them
         if (r["from"], r["to"]) in fusion:
             skipped_fusion += 1
+            continue
+        if r["eggs"] & OTHER_DEVICE:
+            other_device += 1
             continue
         target_stage = stages.get(r["to"])
         if target_stage is None:
@@ -283,8 +289,9 @@ def main(argv: list[str]) -> int:
         if best_egg is None:
             dead.append((r, reason))
 
-    automatic = len(rows) - skipped_fusion
-    print(f"rules: {len(rows)}  ({skipped_fusion} are Jogress routes, executed from the Partner screen)")
+    automatic = len(rows) - skipped_fusion - other_device
+    print(f"rules: {len(rows)}  ({skipped_fusion} Jogress routes from the Partner screen, "
+          f"{other_device} rows from another device line)")
     print(f"automatic branches: {automatic}  |  selectable by some player state: {automatic - len(dead)}")
     print(f"blocked by decision (never selectable): {sum(1 for r in rows if r['flags'] & FLAG['blocked'])}")
     print(f"branches that can never be chosen: {len(dead)}")

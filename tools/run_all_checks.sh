@@ -163,6 +163,17 @@ else
   bad "firmware build"; tail -15 /tmp/check_build.log
 fi
 
+step "6a. the image fits its slot"
+# The M5Launcher slot is 0x170000 bytes. The table grew past it once (a 16-bit egg mask)
+# and every check still passed, because nothing compared the size with the partition.
+size=$(stat -c %s cardputer-test-app-idf/build/digipcadv.bin)
+limit=$((0x170000))
+if [ "$size" -le "$limit" ]; then
+  ok "image $size of $limit bytes (free $((limit - size)))"
+else
+  bad "image is $((size - limit)) bytes larger than the slot"
+fi
+
 step "6b. launcher image"
 # M5 Launcher installs ONE merged image, and that file is produced by a separate
 # script. It is not part of idf.py build, so every archive that shipped after a change

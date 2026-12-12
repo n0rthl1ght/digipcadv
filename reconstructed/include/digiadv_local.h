@@ -789,12 +789,12 @@ bool evolution_requires_jogress(const char* from, const char* to);
 // them: the requirement is a partner. Judged per row, because Garurumon -> Metal Mamemon
 // is a plain evolution on Ver.2 and a fusion on Virus Busters.
 bool evolution_is_jogress_row(std::uint16_t flags);
-// Which Digitama a branch belongs to, in the generated `eggs` byte: 0 unbound, 1 the
-// Ver.1-5 eggs, 2 the Pendulum eggs, 0x80|id one exact egg. Exported so the card can
-// name the Digitama and say whether the pet on screen actually has it.
-bool evolution_egg_allows(std::uint8_t eggs, std::uint8_t origin_egg_id);
+// Which Digitama a branch belongs to, as a mask of egg ids: 0 unbound, 0x001F the
+// Ver.1-5 family, 0x7FE0 the whole Pendulum family, or any set of single versions.
+// Exported so the card can name the Digitama and say whether the pet has it.
+bool evolution_egg_allows(std::uint16_t eggs, std::uint8_t origin_egg_id);
 // Human label for that scope: a family name, or the name of the one exact egg.
-const char* evolution_egg_label(std::uint8_t eggs);
+const char* evolution_egg_label(std::uint16_t eggs);
 
 void tick_home(LocalState& state, std::uint32_t dt_ms,
                std::int32_t walk_min_milli = 8 * 1000,

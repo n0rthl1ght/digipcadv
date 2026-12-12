@@ -889,7 +889,8 @@ bool rule_matches(const LocalState& state, const EvolutionRule& rule) {
   // The published threshold is a percentage ("Win Ratio 60% or higher"), while the
   // meter is permille. Comparing them directly made an 80% branch pass at 8%, so every
   // win-rate condition in the table was ten times too easy.
-  if ((rule.flags & kEvWinRatio) && win_ratio_permille(state) < rule.win_ratio_min * 10u)
+  if ((rule.flags & kEvWinRatio) &&
+      win_ratio_permille(state) < static_cast<std::uint32_t>(rule.win_ratio_min) * 10u)
     return false;
   // Version slots are a real field, so this condition is checked rather than
   // guessed: 1 means the slot must be unlocked, 0 means it must still be locked.
@@ -1822,26 +1823,34 @@ const char* egg_name_at(std::size_t index) {
   return index < sizeof(kEggs) / sizeof(kEggs[0]) ? kEggs[index] : nullptr;
 }
 
-// Bit that marks an `eggs` byte as naming one exact Digitama instead of a family.
-constexpr std::uint8_t kEvolutionEggExact = 0x80;
-
-bool evolution_egg_allows(std::uint8_t eggs, std::uint8_t origin_egg_id) {
+bool evolution_egg_allows(std::uint16_t eggs, std::uint8_t origin_egg_id) {
   // An unknown lineage (0xFF, old saves and console-built pets) stays permissive
   // instead of locking the player out of every branch.
   if (eggs == 0 || origin_egg_id >= egg_count()) return true;
-  if ((eggs & kEvolutionEggExact) != 0) {
-    return origin_egg_id == static_cast<std::uint8_t>(eggs & 0x7Fu);
-  }
-  // 1 = the Ver.1-5 eggs (ids 0..4), 2 = the Pendulum eggs (ids 5..14).
-  return eggs == 1 ? origin_egg_id < 5 : (origin_egg_id >= 5 && origin_egg_id < 15);
+  // One bit per Digitama id, so a route published on Nightmare Soldiers only cannot be
+  // taken by a Virus Busters pet even though both are Pendulum eggs.
+  return (eggs & (1u << origin_egg_id)) != 0;
 }
 
-const char* evolution_egg_label(std::uint8_t eggs) {
-  if ((eggs & kEvolutionEggExact) != 0) {
-    const char* name = egg_name_at(static_cast<std::size_t>(eggs & 0x7Fu));
+const char* evolution_egg_label(std::uint16_t eggs) {
+  if (eggs == 0) return "any Digitama";
+  if ((eggs & 0x7FFFu) == 0 && (eggs & 0x8000u) != 0) return "Vital Bracelet card";
+  if (eggs == 0x001Fu) return "Ver.1-5 Digitama";
+  if (eggs == 0x7FE0u) return "Pendulum Digitama";
+  // A single version names itself; a handful are summarised, because the line on the
+  // card is 40 columns and the alternative is printing five egg names in a row.
+  int bits = 0;
+  int only = -1;
+  for (int i = 0; i < 15; ++i) {
+    if ((eggs & (1u << i)) == 0) continue;
+    ++bits;
+    only = i;
+  }
+  if (bits == 1) {
+    const char* name = egg_name_at(static_cast<std::size_t>(only));
     return name != nullptr ? name : "this Digitama";
   }
-  return eggs == 1 ? "Ver.1-5 Digitama" : "Pendulum Digitama";
+  return "several Digitama";
 }
 
 const char* egg_hatch_target(const char* egg_name) {

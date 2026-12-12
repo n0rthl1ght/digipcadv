@@ -545,7 +545,7 @@ def release_egg_index(name: str) -> int | None:
     return next(iter(eggs)) if len(eggs) == 1 else None
 
 
-def curated_egg_scope(src: str, dst: str) -> int:
+def curated_egg_scope(src: str, dst: str, tier: str = "") -> int:
     """Egg id a curated edge belongs to, or 0 when the data cannot say.
 
     The source species decides: Sunmon only exists in Celestial Walker, so Mokumon ->
@@ -553,7 +553,13 @@ def curated_egg_scope(src: str, dst: str) -> int:
     Soldiers. When the source is ambiguous, the target is used instead; when neither
     side resolves to one release the edge stays unbound rather than guessed.
     """
-    for name in (src, dst):
+    # A humulos Vital Bracelet card describes the product it ships on, which is the
+    # target's line; a continuity edge (line inference, two sources) is about the release
+    # the chain lives in, which is the source's. Coronamon -> Leomon is a VB fusion, so it
+    # belongs to Leomon's release and not to Coronamon's Celestial Walker egg, where it
+    # used to leave a pet on a form that had no route forward at all.
+    order = (dst, src) if tier == "humulos-vb" else (src, dst)
+    for name in order:
         egg = release_egg_index(name)
         if egg is not None:
             return egg
@@ -1603,8 +1609,68 @@ def releases_by_species() -> dict[str, set[str]]:
     return out
 
 
+# Egg ids in the order the firmware exposes them (egg_name_at). A row's `eggs` is now a
+# 16-bit mask of these ids, because a route can belong to one version, several, or a
+# whole family: Garurumon's Mammon fusion is Nightmare Soldiers only, while its Were
+# Garurumon branch is published on both Nightmare Soldiers and Virus Busters.
+ANCHOR_EGG_ID = {
+    "c1": 0, "c2": 1, "c3": 2, "c4": 3, "c5": 4,
+    "nspc": 5, "dsac": 6, "nsoc": 7, "memc": 8, "wguc": 9,
+    "vbuc": 10, "cwac": 11, "asec": 12, "swac": 13, "tbrc": 14,
+}
+VER15_EGG_MASK = 0x001F
+PENDULUM_EGG_MASK = 0x7FE0
+
+EDGE_VERSIONS: dict = {}
+PENC_KEY_BY_NAME: dict[str, str] = {}
+EGG_NAME_TO_INDEX: dict[str, int] = {}
+
+
+def load_egg_names() -> dict[str, int]:
+    """Digitama display name -> egg id, from the chart pages' own list."""
+    out: dict[str, int] = {}
+    for _source, path in HUMULOS_PAGES.items():
+        if not path.exists():
+            continue
+        payload = json.loads(read_text(path))
+        for anchor, name in (payload.get("digitamas") or {}).items():
+            egg = ANCHOR_EGG_ID.get(anchor)
+            if egg is not None and name:
+                out[name] = egg
+    return out
+
+
+def load_edge_versions() -> dict:
+    """Per species key, the versions that publish each target (tools/parse_penc_versions.py)."""
+    path = DATA / "sources/humulos/edge-versions.json"
+    if not path.exists():
+        return {}
+    return json.loads(read_text(path))
+
+
+def penc_egg_mask(src: str, dst: str) -> int | None:
+    """Egg mask from the versions whose chart section publishes this edge, or None."""
+    rows = EDGE_VERSIONS.get(PENC_KEY_BY_NAME.get(src, ""), {}).get("out", [])
+    mask = 0
+    for row in rows:
+        if row.get("name") != dst:
+            continue
+        egg = ANCHOR_EGG_ID.get(row.get("anchor") or "")
+        if egg is not None:
+            mask |= 1 << egg
+    return mask or None
+
+
 def egg_mask_for_pair(by_name: dict[str, set[str]], source: str, target: str) -> int:
-    """Bitmask of eggs on which this fusion exists, or 0 when it is not egg-bound."""
+    """Bitmask of eggs on which this fusion exists, or 0 when it is not egg-bound.
+
+    The chart's own sections decide first: a fusion printed under Virus Busters belongs
+    to that Digitama and not to the whole Pendulum family. Only when the page carries no
+    section for the pair does the roster overlap answer instead.
+    """
+    published = penc_egg_mask(source, target)
+    if published:
+        return published
     shared = by_name.get(source, set()) & by_name.get(target, set())
     mask = 0
     for egg_id, anchor in enumerate(EGG_ANCHOR_ORDER):
@@ -1701,8 +1767,16 @@ def collect_evolutions(db: dict) -> list[dict]:
     """
     by_pair: dict[tuple[str, str], list[dict]] = {}
     excluded_edges: list[tuple[str, str]] = []
-    global SPECIES_EGGS
+    global SPECIES_EGGS, EDGE_VERSIONS, PENC_KEY_BY_NAME, EGG_NAME_TO_INDEX
     SPECIES_EGGS = load_species_eggs()
+    if not EGG_NAME_TO_INDEX:
+        EGG_NAME_TO_INDEX = load_egg_names()
+    if not EDGE_VERSIONS:
+        EDGE_VERSIONS = load_edge_versions()
+        PENC_KEY_BY_NAME.clear()
+        roster = json.loads(read_text(HUMULOS_PAGES["humulos-penc"])).get("species") or []
+        for row in roster:
+            PENC_KEY_BY_NAME.setdefault(row.get("name") or "", row.get("key") or "")
 
     def fields_from(parsed: dict) -> dict | None:
         fields: dict = {}
@@ -1739,22 +1813,52 @@ def collect_evolutions(db: dict) -> list[dict]:
 
     def family_of(product: str) -> int:
         if product == "dmc":
-            return 1        # Ver.1-5 Digitama
+            return VER15_EGG_MASK
         if product == "penc":
-            return 2        # Pendulum Digitama
+            return PENDULUM_EGG_MASK
         return 0            # our own line and the curated layer: unbound
 
     def egg_scope(product: str, src: str, dst: str) -> int:
-        """`eggs` byte: 0 unbound, 1 Ver.1-5, 2 Pendulum, 0x80|id one exact egg.
+        """`eggs` bits: the Digitama ids that publish this route, 0 when unbound.
 
-        A curated edge is continuity inside one release, so it belongs to that
-        release's Digitama. Leaving it unbound made Mokumon -> Sunmon a route for the
-        Nightmare Soldiers pet too, and the owner hatched Coronamon out of the wrong
-        egg because of it.
+        A Pendulum row is narrowed to the versions its chart section names, because the
+        published routes differ per version: Garurumon fuses into Mammon on Nightmare
+        Soldiers and into Metal Mamemon on Virus Busters, and a family-wide mask let a
+        Nightmare Soldiers pet take the Virus Busters fusion. A curated edge is narrower
+        still and names the single release it is continuity inside.
         """
+        if product.startswith("humulos:") and product.endswith(":digitama"):
+            # An egg-to-baby row belongs to that one Digitama. Unbound meant "every egg",
+            # so Yukimi Botamon hatched from nine of them and had to be pruned back.
+            anchor = product.split(":")[1]
+            return 1 << ANCHOR_EGG_ID[anchor] if anchor in ANCHOR_EGG_ID else 0
+        if product == "penc":
+            # A row out of a Digitama itself belongs to that egg, whatever product key the
+            # chart used for it: a family-wide mask let Yukimi Botamon hatch from nine
+            # eggs it has nothing to do with.
+            if src in EGG_NAME_TO_INDEX:
+                return 1 << EGG_NAME_TO_INDEX[src]
+            mask = penc_egg_mask(src, dst)
+            if mask:
+                return mask
+            # No chart section for the pair (the species page is not cached), so fall back
+            # to the one Pendulum version the source ships on; the family mask came first
+            # and let a VBuC baby hatch from nine eggs.
+            egg = release_egg_index(src)
+            if egg is not None:
+                return 1 << egg
+            return PENDULUM_EGG_MASK
         if product.startswith("curated:"):
-            egg = curated_egg_scope(src, dst)
-            return (0x80 | egg) if egg is not None else 0
+            tier = product.split(":", 1)[1]
+            if tier == "humulos-vb":
+                # A Vital Bracelet card is a different device, not one of our Digitama:
+                # the fusion it describes (Coronamon -> Leomon) is not a route any of our
+                # eggs publish. Bit 15 names that, so the row stays listed for the record
+                # but no pet can take it. Its old home was the Species egg, where the pet
+                # landed on a form with no route forward.
+                return 0x8000
+            egg = curated_egg_scope(src, dst, tier)
+            return (1 << egg) if egg is not None else 0
         return family_of(product)
 
     def priority_of(product: str) -> int:
@@ -1843,7 +1947,82 @@ def collect_evolutions(db: dict) -> list[dict]:
     for (src, dst) in sorted(by_pair):
         for fields in by_pair[(src, dst)]:
             out.append({"from": src, "to": dst, **fields})
+    dual = {}
+    for rec in db["species"]:
+        product_stages = (rec.get("records") or {}).get("productStages") or {}
+        dmc_stage = product_stages.get("humulos-dmc")
+        pend_stage = product_stages.get("humulos-penc")
+        if dmc_stage is not None and pend_stage is not None and dmc_stage != pend_stage:
+            dual[rec["name"]] = (dmc_stage, pend_stage)
+    prune_dead_end_versions(out, {rec["name"]: rec["stage"] for rec in db["species"]}, dual)
     return out
+
+
+def prune_dead_end_versions(rules: list[dict], stages: dict[str, int],
+                            dual: dict[str, tuple[int, int]] | None = None) -> int:
+    """Drop a version from a row when that version has no continuation for the target.
+
+    Narrowing to the published versions exposed a gap the flat data hid: the Celestial
+    Walker chart publishes Mokumon -> Peti Meramon but its own card for Peti Meramon is a
+    stub, so a pet taking that route on Celestial Walker would sit on a form with no way
+    forward. Rather than inventing the missing rows, the route is withdrawn for that
+    version only (it stays on the versions that publish a continuation) and the decision
+    is written to a report. Nothing is widened: widening a row back to its family is what
+    let a Nightmare Soldiers pet take Virus Busters routes in the first place.
+    """
+    egg_names = [
+        "Ver.1 Digitama", "Ver.2 Digitama", "Ver.3 Digitama", "Ver.4 Digitama",
+        "Ver.5 Digitama", "Nature Spirits Digitama", "Deep Savers Digitama",
+        "Nightmare Soldiers Digitama", "Metal Empire Digitama", "Wind Guardians Digitama",
+        "Virus Busters Digitama", "Celestial Walker Digitama", "Astral Sentinel Digitama",
+        "Saiyu Warriors Digitama", "Toho Braves Digitama",
+    ]
+    dual = dual or {}
+
+    def stage_for(name: str, egg: int) -> int | None:
+        # A dual-stage species counts differently per family (Whamon is IV on Ver.1-5 and
+        # V on the Pendulum), and judging it by the catalog value pruned real routes.
+        if name in dual:
+            return dual[name][0] if egg < 5 else dual[name][1]
+        return stages.get(name)
+    pruned: list[tuple[str, str, str]] = []
+    for _round in range(8):
+        by_from: dict[str, list[dict]] = {}
+        for r in rules:
+            by_from.setdefault(r["from"], []).append(r)
+        changed = False
+        for egg, egg_name in enumerate(egg_names):
+            bit = 1 << egg
+            for r in rules:
+                if not (r.get("eggs") & bit):
+                    continue
+                if r.get("blocked") or r.get("jogress"):
+                    continue
+                stage = stage_for(r["to"], egg)
+                if stage is None or stage < 1 or stage >= 6:
+                    continue
+                following = [x for x in by_from.get(r["to"], [])
+                             if stage_for(x["to"], egg) == stage + 1
+                             and not x.get("blocked") and not x.get("jogress")]
+                if not following:
+                    continue      # nothing published at all: a final form, not a gap
+                if any((not x.get("eggs")) or (x["eggs"] & bit) for x in following):
+                    continue
+                r["eggs"] &= ~bit
+                pruned.append((r["from"], r["to"], egg_name))
+                changed = True
+        if not changed:
+            break
+    if pruned:
+        path = DATA / "reports/pruned-by-version.md"
+        lines = ["# Routes withdrawn for one version", "",
+                 "The chart publishes the route but its card for the target is a stub, so",
+                 "that version has no continuation. Withdrawn there only; still listed for",
+                 "the versions that do continue.", ""]
+        lines += sorted(f"- {a} -> {b} on {egg}" for a, b, egg in set(pruned))
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        print(f"  withdrew {len(set(pruned))} route/version pairs (see {path.name})")
+    return len(pruned)
 
 
 def write_evolution_header(db: dict) -> list[dict]:
@@ -1929,17 +2108,20 @@ struct EvolutionRule {{
   std::uint16_t link_min, link_max;
   std::uint16_t condition_min, condition_max;
   std::uint16_t effort_min, effort_max;
-  std::uint16_t win_ratio_min;
+  // A percentage (0..100): the meter it is compared against is permille, so the
+  // comparison multiplies by ten. One byte keeps the table inside the app slot.
+  std::uint8_t win_ratio_min;
   std::uint8_t slot_index;
   std::uint8_t slot_state;
   // 0 = the device's own line, 1 = curated / Digital Monster Color, 2 = Pendulum.
   // Lower wins when several branches match.
   std::uint8_t priority;
-  // Which Digitama publishes this branch: 0 unbound (our own line), 1 the Ver.1-5
-  // eggs, 2 the Pendulum eggs, or 0x80|egg id for one exact Digitama (a curated edge
-  // is continuity inside a single release, which is narrower than the family). One
-  // byte rather than a 16-bit mask because the app partition is nearly full.
-  std::uint8_t eggs;
+  // Which Digitama publishes this branch, as a mask of the egg ids egg_name_at()
+  // exposes: 0 unbound, 0x001F the Ver.1-5 family, 0x7FE0 the whole Pendulum family,
+  // or any set of single versions (Garurumon's Mammon fusion is Nightmare Soldiers
+  // only). Broad enough to be exact, because one family-wide mask let a Nightmare
+  // Soldiers pet take a Virus Busters route.
+  std::uint16_t eggs;
 }};
 
 constexpr EvolutionRule kEvolutionRules[] = {{

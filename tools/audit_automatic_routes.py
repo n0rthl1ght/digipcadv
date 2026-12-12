@@ -59,9 +59,7 @@ def rows() -> list[dict]:
 def egg_allows(eggs: int, egg: int) -> bool:
     if eggs == 0:
         return True
-    if eggs & 0x80:
-        return egg == (eggs & 0x7F)
-    return egg < 5 if eggs == 1 else 5 <= egg < 15
+    return bool(eggs & (1 << egg))
 
 
 def main() -> int:
