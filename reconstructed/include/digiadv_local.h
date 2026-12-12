@@ -793,6 +793,10 @@ bool evolution_is_jogress_row(std::uint16_t flags);
 // Ver.1-5 family, 0x7FE0 the whole Pendulum family, or any set of single versions.
 // Exported so the card can name the Digitama and say whether the pet has it.
 bool evolution_egg_allows(std::uint16_t eggs, std::uint8_t origin_egg_id);
+// True for a row that belongs to another device line (a humulos Vital Bracelet card),
+// encoded as egg bit 15 with no Digitama bit. Such a row is published so the record
+// exists, but no pet can take it and the card must not offer it as a branch.
+bool evolution_egg_is_other_device(std::uint16_t eggs);
 // Human label for that scope: a family name, or the name of the one exact egg.
 const char* evolution_egg_label(std::uint16_t eggs);
 

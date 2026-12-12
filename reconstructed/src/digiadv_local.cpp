@@ -1825,6 +1825,10 @@ const char* egg_name_at(std::size_t index) {
   return index < sizeof(kEggs) / sizeof(kEggs[0]) ? kEggs[index] : nullptr;
 }
 
+bool evolution_egg_is_other_device(std::uint16_t eggs) {
+  return (eggs & 0x8000u) != 0 && (eggs & 0x7FFFu) == 0;
+}
+
 bool evolution_egg_allows(std::uint16_t eggs, std::uint8_t origin_egg_id) {
   // An unknown lineage (0xFF, old saves and console-built pets) stays permissive
   // instead of locking the player out of every branch.

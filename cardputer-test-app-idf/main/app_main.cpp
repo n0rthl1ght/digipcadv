@@ -3141,6 +3141,9 @@ void status() {
         const digiadv::EvolutionRule& r = digiadv::kEvolutionRules[i];
         if (s.species == nullptr) break;
         if (!same_species_name(r.from, s.species)) continue;
+        // A row from another device line is not a branch this pet can ever take, so it
+        // must not be counted: Coronamon's Vital Bracelet fusion is not a second form.
+        if (digiadv::evolution_egg_is_other_device(r.eggs)) continue;
         if (digiadv::evolution_is_jogress_row(r.flags)) {
           // Counted apart: a fusion needs a partner, but leaving it out of the heading
           // made a form with three published routes read as "1 forms".
@@ -3190,6 +3193,7 @@ void status() {
         // and one pair can also be a plain evolution (Garurumon -> Metal Mamemon on
         // Ver.2), so this has to be judged per row, not per pair name.
         if (digiadv::evolution_is_jogress_row(rule.flags)) continue;
+        if (digiadv::evolution_egg_is_other_device(rule.eggs)) continue;
         // A branch published as alternatives has one row per alternative; the name is
         // printed once and the rest read "or", so a five-way route does not look like
         // five different forms.
