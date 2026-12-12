@@ -3144,6 +3144,10 @@ void status() {
         // A row from another device line is not a branch this pet can ever take, so it
         // must not be counted: Coronamon's Vital Bracelet fusion is not a second form.
         if (digiadv::evolution_egg_is_other_device(r.eggs)) continue;
+        // Nor is a row published for a different Digitama: "not on your Digitama" read
+        // as a second form that was simply broken. The card now lists what THIS pet can
+        // take, and the count says the same.
+        if (!digiadv::evolution_egg_allows(r.eggs, s.origin_egg_id)) continue;
         if (digiadv::evolution_is_jogress_row(r.flags)) {
           // Counted apart: a fusion needs a partner, but leaving it out of the heading
           // made a form with three published routes read as "1 forms".
@@ -3194,6 +3198,7 @@ void status() {
         // Ver.2), so this has to be judged per row, not per pair name.
         if (digiadv::evolution_is_jogress_row(rule.flags)) continue;
         if (digiadv::evolution_egg_is_other_device(rule.eggs)) continue;
+        if (!digiadv::evolution_egg_allows(rule.eggs, s.origin_egg_id)) continue;
         // A branch published as alternatives has one row per alternative; the name is
         // printed once and the rest read "or", so a five-way route does not look like
         // five different forms.
@@ -3264,10 +3269,6 @@ void status() {
           push(buf);
           any = true;
         }
-        if (format_jogress_evolution_requirement(buf, sizeof(buf), rule)) {
-          push(buf);
-          any = true;
-        }
         // No evaluable term is not the same as "this branch is free": several routes
         // (every CWaC card among them) are published without any condition text at all,
         // and the old wording read as if the card had simply failed to print them.
@@ -3311,6 +3312,7 @@ void status() {
         for (std::size_t i = 0; i < digiadv::evolution_rule_count(); ++i) {
           const digiadv::EvolutionRule& r = digiadv::kEvolutionRules[i];
           if (!digiadv::evolution_is_jogress_row(r.flags)) continue;
+          if (!digiadv::evolution_egg_allows(r.eggs, s.origin_egg_id)) continue;
           if (!same_species_name(r.from, s.species)) continue;
           ++jogress_total;
         }
@@ -3318,6 +3320,7 @@ void status() {
              i < digiadv::evolution_rule_count() && jogress_shown < kMaxJogress; ++i) {
           const digiadv::EvolutionRule& rule = digiadv::kEvolutionRules[i];
           if (!digiadv::evolution_is_jogress_row(rule.flags)) continue;
+          if (!digiadv::evolution_egg_allows(rule.eggs, s.origin_egg_id)) continue;
           const char* a = rule.from;
           const char* b = s.species;
           while (*a != '\0' && *a == *b) { ++a; ++b; }
