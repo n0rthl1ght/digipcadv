@@ -7814,7 +7814,9 @@ void key(char k) {
           int& scroll = g_status_scroll[state.status_page < 3 ? state.status_page : 0];
           scroll += step;
           if (scroll < 0) scroll = 0;
-          if (scroll > 24) scroll = 24;   // status() clamps to the real length
+          // Same rule as the hold-to-scroll path: the page clamps to its own row count,
+          // this only guards the buffer. A fixed 24 hid the RECORD values.
+          if (scroll > 39) scroll = 39;
         }
         draw();
         return;
