@@ -1209,7 +1209,6 @@ void tick_evolution(LocalState& state, std::uint32_t dt_ms, WinRatioModel model,
   state.hunger_empty_count = 0;
   state.condition_bonus = 0;
   state.overfeed = 0;          // per-form, like mistakes and trainings
-  state.ev_earned_form = 0;    // the new form starts with its own training budget
   state.link_battles_form = 0;
   // "your number of Battles for Evolution" resets; wins and battles do not, so
   // the win ratio carries across evolutions exactly as the guide specifies.
@@ -1568,8 +1567,6 @@ std::size_t serialize_state(const LocalState& state, std::uint8_t* buffer,
   // v25: the lifetime training count, which evolution does not reset. Without it a pet
   // that trained before evolving looked like it had banked stats out of nowhere.
   put16(buffer + 214, state.lifetime_training_actions);
-  // v27: the per-form training budget, which the EV Reset item must not refund.
-  buffer[216] = state.ev_earned_form;
   return kSaveSize;
 }
 
@@ -1600,8 +1597,8 @@ bool deserialize_state(LocalState& state, const std::uint8_t* buffer, std::size_
   const std::uint16_t version = get16(buffer);
   if (version < kOldestReadableVersion || version > kSaveVersion) return false;
   // Minimum size per version, so a truncated file is still refused.
-  static const std::size_t kMinSize[19] = {169, 171, 175, 177, 183, 184, 184, 188, 189, 190,
-                                           193, 197, 197, 205, 206, 214, 216, 216, 217};
+  static const std::size_t kMinSize[18] = {169, 171, 175, 177, 183, 184, 184, 188, 189, 190,
+                                           193, 197, 197, 205, 206, 214, 216, 216};
   const std::size_t need = kMinSize[version - kOldestReadableVersion];
   if (size < need) return false;
 
@@ -1670,9 +1667,6 @@ bool deserialize_state(LocalState& state, const std::uint8_t* buffer, std::size_
   state.bond_mistake_seen = version >= 24 && size > 213 ? get32(buffer + 210) : 0;
   state.lifetime_training_actions = version >= 25 && size > 215 ? get16(buffer + 214)
                                                                 : state.training_actions;
-  // v27: a pet saved before the budget existed has already been paid for whatever its
-  // pools show, so the budget starts where the meter is rather than at zero.
-  state.ev_earned_form = version >= 27 && size > 216 ? buffer[216] : 0;
   state.perm_attack = get16(buffer + 91);
   state.perm_defense = get16(buffer + 93);
   state.clock_seconds = get32(buffer + 96);
@@ -1959,8 +1953,6 @@ bool use_item(LocalState& state, std::size_t index) {
     for (std::size_t i = 0; i < 6; ++i) state.stat_pool[i] = 0;
     for (std::size_t i = 0; i < 6; ++i) state.ev[i] = 0;
     state.last_ev_gain = 0;
-    // The pools are a meter, the budget is spent: ev_earned_form stays, so the reset
-    // reopens the evolution gates without reopening the stat growth.
     state.ev_reset_item_used = true;
     --state.items[index];
     return true;
@@ -2353,16 +2345,8 @@ void training_score(LocalState& state, std::uint8_t points) {
       const auto mode = static_cast<std::size_t>(state.training_mode) % 6u;
       static const std::uint8_t kPrimary[6] = {0, 1, 2, 3, 4, 5};
       const auto headroom = 100u - state.stat_pool[kPrimary[mode]];
-      // The EV Reset item clears the meter but not the budget this form has already
-      // been paid, so a reset cannot buy a second round of stat growth.
-      const auto budget = 100u - state.ev_earned_form;
-      const auto room = headroom < budget ? headroom : budget;
       const auto award = static_cast<unsigned>(reward);
-      state.last_ev_gain = static_cast<std::uint8_t>(award < room ? award : room);
-      if (state.last_ev_gain != 0) {
-        const unsigned spent = static_cast<unsigned>(state.ev_earned_form) + state.last_ev_gain;
-        state.ev_earned_form = static_cast<std::uint8_t>(spent > 100u ? 100u : spent);
-      }
+      state.last_ev_gain = static_cast<std::uint8_t>(award < headroom ? award : headroom);
     }
     // Measured on the device over JTAG (2026-11-17), verified against the RAM
     // settlement record (ev / pool_before / pool_after / stat_before /

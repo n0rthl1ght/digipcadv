@@ -476,28 +476,6 @@ extern "C" int run_tests() {
     check(pet.ev_reset_item_used && pet.items[7] == 0, 123);
     // And the item cannot be used twice.
     check(!use_item(pet, 7), 124);
-    // The reset clears the meter, not the budget: this form has already been paid its
-    // 100 EV, so a training run now awards nothing and the stat cannot grow again.
-    LocalState spent;
-    set_species(spent, "Agumon");
-    spent.stage = 3;
-    spent.ev_earned_form = 100;             // this form has been paid in full
-    const std::uint8_t stat_before = spent.battle_stat[1];
-    // A perfect Stamina run, played the way training_settlement_test plays it: the
-    // obstacle has to be jumped inside its window to grade 3.
-    spent.training_mode = TrainingMode::Stamina;
-    training_begin(spent);
-    for (int i = 0; i < 5000 && !spent.training_settled; ++i) {
-      const std::uint32_t impact_ms = spent.play.event_ms * 84u / 100u;
-      if (!spent.play.jumped && spent.play.elapsed_ms + 20 >= impact_ms) {
-        training_action(spent, 0);
-      }
-      training_update(spent, 20);
-    }
-    check(spent.training_settled, 125);
-    check(spent.last_ev_gain == 0, 126);              // no budget left to award
-    check(spent.stat_pool[1] == 0, 127);              // and the meter stays empty
-    check(spent.battle_stat[1] == stat_before, 128);  // so the stat cannot grow
   }
 
   return failures ? 1 : 0;
