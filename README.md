@@ -547,6 +547,12 @@ sample of one):
 
 Fights last 9–26 exchanges.
 
+The training budget is 100 EV per form, and the EV Reset item clears the visible meter
+without refunding it: `ev_earned_form` keeps counting, so a reset reopens the evolution
+gates that read Effort without reopening stat growth. Measured with a second budget
+allowed — what the item used to buy — a pet wins 100 % at every stage and fights last
+6–13 exchanges, which is why the budget exists.
+
 Speed is part of that: four points of Speed difference are one percentage point of hit
 chance, capped at ten points either way. The EV reset item zeroes the six EV meters and
 their mirrors so a pet can be retrained towards a branch that wants a low Effort, but it

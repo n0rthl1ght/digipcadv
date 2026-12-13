@@ -178,6 +178,11 @@ struct LocalState {
   std::uint16_t care_actions = 0;
   std::uint16_t training_actions = 0;         // since the last evolution
   std::uint16_t lifetime_training_actions = 0;  // never reset: what the stats banked
+  // EV already awarded to this form, 0..100. The EV pools are the visible meter and the
+  // EV Reset item zeroes them; this counter is the training budget that item must not
+  // refund, otherwise a reset simply doubles what one form can bank and a trained pet
+  // wins every fight. Cleared when the form changes.
+  std::uint8_t ev_earned_form = 0;
   std::uint16_t battle_damage = 0;
   // Transient battle presentation data (not persisted): one command exchange's
   // resolved actions, used by the handheld renderer for animation and feedback.
@@ -692,8 +697,8 @@ bool disturb_sleep(LocalState& state);
 // Fixed little-endian layout so a save can be tested on the host and stored in
 // NVS without depending on the struct in memory. Pointers are not stored: the
 // species name travels as a fixed 24-byte field.
-constexpr std::size_t kSaveSize = 216;
-constexpr std::uint16_t kSaveVersion = 26;
+constexpr std::size_t kSaveSize = 217;
+constexpr std::uint16_t kSaveVersion = 27;
 
 std::size_t serialize_state(const LocalState& state, std::uint8_t* buffer,
                             std::size_t size);
