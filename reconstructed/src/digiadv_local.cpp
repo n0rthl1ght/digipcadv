@@ -1220,9 +1220,13 @@ void tick_evolution(LocalState& state, std::uint32_t dt_ms, WinRatioModel model,
 void tick_home(LocalState& state, std::uint32_t dt_ms,
                std::int32_t walk_min_milli, std::int32_t walk_max_milli) {
   if (state.screen != LocalScreen::Home) return;
-  if (state.energy <= 10 && !state.sleeping) {
+  // Sleep begins when stamina is actually gone, not when it is merely low. The old
+  // threshold of ten points was left over from the strength meter and laid the pet down
+  // with a tenth of its stamina still in the tank, which reads as the pet collapsing
+  // early. This is also the state the exhaustion alert reports, so the two agree.
+  if (state.energy == 0 && !state.sleeping) {
     state.sleeping = true;
-    state.manual_sleep = true;
+    state.manual_sleep = false;
   }
   // Sleep freezes movement, direction, walk animation, and RNG, but the Z timer
   // must keep advancing so the home renderer can animate the sleep letters.

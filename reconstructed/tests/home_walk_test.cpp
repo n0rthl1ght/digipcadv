@@ -70,5 +70,28 @@ extern "C" int run_tests() {
   check(pet.pet_left_milli == asleep_x && pet.pet_dir == asleep_dir, 8);
   check(pet.pet_pause_ms == 12345 && pet.pet_hop == 0, 9);
   check(pet.sleep_z_ms == z_before + 80000u, 10);
+
+  // Low stamina is not the same as no stamina: the pet only lies down when the tank is
+  // empty. The old threshold of ten points put it to sleep with a tenth left, which read
+  // as collapsing early, and it also disagreed with the exhaustion alert that fires at
+  // zero alone.
+  LocalState rested = pet;
+  rested.sleeping = false;
+  rested.energy = 10;
+  tick_home(rested, 80);
+  check(!rested.sleeping, 11);
+
+  LocalState drained = pet;
+  drained.sleeping = false;
+  drained.energy = 1;
+  tick_home(drained, 80);
+  check(!drained.sleeping, 12);
+
+  LocalState spent = pet;
+  spent.sleeping = false;
+  spent.energy = 0;
+  tick_home(spent, 80);
+  check(spent.sleeping, 13);
+  check(!spent.manual_sleep, 14);  // exhaustion sleep, not the player's choice
   return failures ? 1 : 0;
 }
