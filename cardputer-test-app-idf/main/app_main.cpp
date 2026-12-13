@@ -78,13 +78,12 @@ void log_event(const char* fmt, ...);   // defined below; the evolution queue lo
 void set_display_off(bool off);
 void wake_display_for_led_indication();
 
-// Stamina is exhausted while the pet has no energy at all, and for as long as it is
-// sleeping off that exhaustion. The blue light used to fire on the single transition to
-// zero and went out the moment sleep restored the first point a minute later, so anyone
-// who looked at the device a little later saw nothing and reported the alert missing.
-// Tying it to the state instead of the transition keeps it visible for the whole rest.
+// Stamina is exhausted exactly while there is no energy at all. Owner's rule: the alert
+// stays until the first point comes back, then it goes out. It is checked as a state
+// rather than a transition so a pet that reached zero while the player was away still
+// shows the light when they look, instead of having fired once and been cleared.
 bool stamina_exhausted() {
-  return state.energy == 0 || (state.sleeping && !state.manual_sleep);
+  return state.energy == 0;
 }
 
 bool adv_indication_active() {
