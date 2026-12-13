@@ -62,11 +62,20 @@ extern "C" int run_tests() {
   check(!grace.training_blocked && grace.energy == 100 - kTrainingEnergyCost, 11);
   check(grace.energy_full_pause_ms == 3600000, 12);
 
-  // Insufficient energy blocks the attempt before energy is charged.
+  // A pet with less stamina than a run costs still gets the run: the price is whatever
+  // is left, so the pet lands on zero instead of sitting at one or two points where the
+  // home meter already looks empty but nothing else notices (owner rule: the exhaustion
+  // alert is tied to zero energy, so stamina has to be able to reach zero).
   LocalState low; low.stage = 3; low.energy = 2;
   training_begin(low);
-  check(low.training_blocked && low.training_finished, 26);
-  check(low.energy == 2, 27);
+  check(!low.training_blocked, 26);
+  check(low.energy == 0, 27);
+
+  // With no stamina at all the attempt is still refused and nothing is charged.
+  LocalState empty; empty.stage = 3; empty.energy = 0;
+  training_begin(empty);
+  check(empty.training_blocked && empty.training_finished, 31);
+  check(empty.energy == 0, 32);
 
   // Grade 2 (three successful trials out of four) pays EV +3; average 75 rounds
   // to a +2 stat gain under the Good rule.

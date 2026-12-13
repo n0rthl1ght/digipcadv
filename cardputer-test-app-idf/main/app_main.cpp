@@ -3933,9 +3933,9 @@ void training_game() {
   const char* title = titles[mode];
   if (state.training_blocked) {
     top(title, "");
-    const bool low_energy = state.energy < digiadv::kTrainingEnergyCost;
+    const bool low_energy = state.energy == 0;  // nothing left at all
     text(60, 48, low_energy ? "LOW ENERGY" : "NOT READY", YELLOW);
-    text(48, 64, low_energy ? "Training needs 3 energy" : "Training unavailable", PALE);
+    text(48, 64, low_energy ? "Out of stamina" : "Training unavailable", PALE);
     footer("ESC BACK");
     return;
   }
@@ -4057,7 +4057,7 @@ void battle_menu() {
   // An egg fights nothing: the same rule the home strip already applies to feeding and
   // training covers battles too, including the ones against another person.
   const bool blocked = state.stage <= 2 || state.hp == 0 || state.injured ||
-      state.energy < digiadv::BattleConfig{}.energy_cost;
+      state.energy == 0;
   for (int i = 0; i < 2; ++i) {
     const int y = 34 + i * 22;
     const bool off = blocked;
@@ -6036,9 +6036,8 @@ bool console_command(const char* line) {
     state.training_mode = static_cast<digiadv::TrainingMode>(mode - 1);
     digiadv::training_begin(state);
     if (state.training_blocked || state.training_finished) {
-      if (state.energy < digiadv::kTrainingEnergyCost)
-        console_addf("blocked (need %u energy)",
-                     static_cast<unsigned>(digiadv::kTrainingEnergyCost));
+      if (state.energy == 0)
+        console_add("blocked (out of stamina)");
       else
         console_add("training unavailable");
     } else {
@@ -6706,7 +6705,7 @@ void link_apply_result() {
 
 bool link_begin(bool local, bool host, bool lan = false) {
   link_ui.message[0] = '\0';
-  if (state.energy < digiadv::BattleConfig{}.energy_cost) {
+  if (state.energy == 0) {
     snprintf(link_ui.message, sizeof(link_ui.message), "need 5 energy to fight");
     return false;
   }
@@ -7317,8 +7316,8 @@ void link_tick() {
   digiadv::link_tick(link_ui.session, link_ui.transport, now);
   if (link_ui.phase == 1 && link_ui.session.state == digiadv::LinkState::Battle) {
     if (!link_ui.energy_charged) {
-      state.energy = state.energy >= digiadv::BattleConfig{}.energy_cost
-          ? state.energy - digiadv::BattleConfig{}.energy_cost : 0;
+      state.energy = state.energy > digiadv::BattleConfig{}.energy_cost
+          ? static_cast<std::uint8_t>(state.energy - digiadv::BattleConfig{}.energy_cost) : 0;
       link_ui.energy_charged = true;
       save_pets();
     }
@@ -7935,7 +7934,7 @@ void key(char k) {
     }
   } if (k == '\n' || k == ' ') {
     if (state.screen == LocalScreen::BattleMenu && state.cursor <= 1 &&
-        state.energy < digiadv::BattleConfig{}.energy_cost) {
+        state.energy == 0) {
       g_message = "NEED 10 ENERGY TO FIGHT";
       g_message_until = millis() + 1800;
       draw();
@@ -8048,7 +8047,7 @@ void key(char k) {
         g_guide_detail = false;
         state.screen = LocalScreen::Guide;
       }
-    } else if (state.screen == LocalScreen::Catalog) { const char* picked = digiadv::kSpeciesCatalog[state.catalog_cursor].name; g_ref_origin = LocalScreen::Catalog; if (open_reference(picked)) state.screen = LocalScreen::Reference; } else if (state.screen == LocalScreen::BattleMenu && state.cursor == 1) { link_ui.phase = 0; link_ui.cursor = 0; state.screen = LocalScreen::Link; } else if (state.screen == LocalScreen::BattleMenu) { if (state.cursor == 0 && state.stage > 2 && state.hp > 0 && !state.injured && state.energy >= digiadv::BattleConfig{}.energy_cost && !state.battle_active) { const std::uint32_t entropy = esp_random(); state.rng_state = entropy ? entropy : 0x2545F491u; } digiadv::select_current(state); } else if (state.screen == LocalScreen::Care) { const auto before = state.care_actions; digiadv::select_current(state); if (state.care_actions != before) { beep_twice(); save_pets(); } } else if (state.screen == LocalScreen::TrainingMenu) { digiadv::select_current(state); if (state.screen == LocalScreen::TrainingGame) { state.training_ready = true; g_agility_tilt_calibrated = false; g_agility_last_tilt_step_ms = 0; save_pets(); } } else if (state.screen == LocalScreen::BattleMenu || state.screen == LocalScreen::Wifi || state.screen == LocalScreen::Shop || state.screen == LocalScreen::Bag) { if (state.screen == LocalScreen::Shop) { if (digiadv::shop_buy(state, state.bag_item, g_shop_quantity)) { log_event("buy %u %s", static_cast<unsigned>(g_shop_quantity), digiadv::kItems[state.bag_item].name); beep_twice(); save_pets(); } } else if (state.screen == LocalScreen::Bag) { if (digiadv::use_item(state, state.bag_item)) { log_event("use %s", digiadv::kItems[state.bag_item].name); beep_twice(); save_pets(); } } else digiadv::select_current(state); } else if (state.screen == LocalScreen::TrainingGame) { if (state.training_finished) { const auto energy_before = state.energy; digiadv::training_begin(state); state.training_ready = true; if (state.energy != energy_before) save_pets(); } else digiadv::training_action(state, millis()); } else if (state.screen == LocalScreen::BattleGame) {
+    } else if (state.screen == LocalScreen::Catalog) { const char* picked = digiadv::kSpeciesCatalog[state.catalog_cursor].name; g_ref_origin = LocalScreen::Catalog; if (open_reference(picked)) state.screen = LocalScreen::Reference; } else if (state.screen == LocalScreen::BattleMenu && state.cursor == 1) { link_ui.phase = 0; link_ui.cursor = 0; state.screen = LocalScreen::Link; } else if (state.screen == LocalScreen::BattleMenu) { if (state.cursor == 0 && state.stage > 2 && state.hp > 0 && !state.injured && state.energy > 0 && !state.battle_active) { const std::uint32_t entropy = esp_random(); state.rng_state = entropy ? entropy : 0x2545F491u; } digiadv::select_current(state); } else if (state.screen == LocalScreen::Care) { const auto before = state.care_actions; digiadv::select_current(state); if (state.care_actions != before) { beep_twice(); save_pets(); } } else if (state.screen == LocalScreen::TrainingMenu) { digiadv::select_current(state); if (state.screen == LocalScreen::TrainingGame) { state.training_ready = true; g_agility_tilt_calibrated = false; g_agility_last_tilt_step_ms = 0; save_pets(); } } else if (state.screen == LocalScreen::BattleMenu || state.screen == LocalScreen::Wifi || state.screen == LocalScreen::Shop || state.screen == LocalScreen::Bag) { if (state.screen == LocalScreen::Shop) { if (digiadv::shop_buy(state, state.bag_item, g_shop_quantity)) { log_event("buy %u %s", static_cast<unsigned>(g_shop_quantity), digiadv::kItems[state.bag_item].name); beep_twice(); save_pets(); } } else if (state.screen == LocalScreen::Bag) { if (digiadv::use_item(state, state.bag_item)) { log_event("use %s", digiadv::kItems[state.bag_item].name); beep_twice(); save_pets(); } } else digiadv::select_current(state); } else if (state.screen == LocalScreen::TrainingGame) { if (state.training_finished) { const auto energy_before = state.energy; digiadv::training_begin(state); state.training_ready = true; if (state.energy != energy_before) save_pets(); } else digiadv::training_action(state, millis()); } else if (state.screen == LocalScreen::BattleGame) {
       if (g_battle_command == digiadv::BattleCommand::Skill && state.skill_charges == 0) {
         set_message("NO SKILL CHARGES - REST TO REFILL", 1500);
       } else {

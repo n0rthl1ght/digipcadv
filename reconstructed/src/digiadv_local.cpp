@@ -1403,8 +1403,11 @@ void feed(LocalState& state) {
 void train(LocalState& state) {
   if (state.sleeping) return;        // a sleeping pet cannot be trained
   if (state.stage == 0) return;      // an egg does not train
-  if (state.energy < kTrainingEnergyCost) return;
-  state.energy -= kTrainingEnergyCost;
+  // Same rule as the training session start: the last points are still spendable, so
+  // stamina reaches zero instead of stranding the pet at one or two.
+  if (state.energy == 0) return;
+  state.energy = state.energy > kTrainingEnergyCost
+      ? static_cast<std::uint8_t>(state.energy - kTrainingEnergyCost) : 0;
   state.bond = state.bond > 98 ? 100 : state.bond + kMoodPerTrainingRun;  // per session
   // NOTE: an earlier placeholder evolved the pet right here via a bond
   // threshold. That bypassed the whole gate table and fired independently of
@@ -2547,13 +2550,15 @@ void training_begin(LocalState& state) {
     state.training_finished = true;
     return;
   }
-  if (state.energy < kTrainingEnergyCost) {
+  if (state.energy == 0) {
     state.training_blocked = true;
     state.training_finished = true;
     return;
   }
-  // Durable debit before play; a failed save in the original aborts the start.
-  state.energy -= kTrainingEnergyCost;
+  // Durable debit before play; a failed save in the original aborts the start. The last
+  // run costs whatever is left, so stamina reaches zero instead of stranding at 1-2.
+  state.energy = state.energy > kTrainingEnergyCost
+      ? static_cast<std::uint8_t>(state.energy - kTrainingEnergyCost) : 0;
   reset_training_play(state.play);
   state.training_finished = false;
   state.training_failed = false;
@@ -2931,7 +2936,8 @@ void battle_action(LocalState& state, BattleCommand command) {
                                              state.ev_reset_item_used);
     const auto player_max_hp = battle_max_hp(*player, state.battle_stat[0]);
     battle.player_hp = battle_hp_from_percent(state.hp, player_max_hp);
-    state.energy -= config.energy_cost;
+    state.energy = state.energy > config.energy_cost
+      ? static_cast<std::uint8_t>(state.energy - config.energy_cost) : 0;
     state.battle_active = true;
     state.battle_is_link = state.battle_forced_enemy != nullptr;
     state.battle_player_name = player->name;

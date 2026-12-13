@@ -345,13 +345,21 @@ extern "C" int run_tests() {
     }
     check(all_finish, 72);
 
-    // Insufficient energy blocks training, and the screen says so.
+    // The last points of stamina are spendable: a pet with 2 still trains and lands on
+    // zero, so the exhaustion alert can fire. With none left the attempt is refused.
     LocalState broke = make_pet();
     broke.screen = LocalScreen::TrainingMenu;
     broke.energy = 2;
     training_begin(broke);
-    check(broke.training_blocked, 55);
-    check(broke.screen != LocalScreen::TrainingGame, 56);
+    check(!broke.training_blocked && broke.energy == 0, 55);
+    check(broke.screen == LocalScreen::TrainingGame, 56);
+
+    LocalState spent = make_pet();
+    spent.screen = LocalScreen::TrainingMenu;
+    spent.energy = 0;
+    training_begin(spent);
+    check(spent.training_blocked, 57);
+    check(spent.screen != LocalScreen::TrainingGame, 58);
   }
 
   // --- battle: opens without DP, refused for egg and low energy ----------
