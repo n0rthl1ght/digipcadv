@@ -2975,10 +2975,21 @@ void battle_action(LocalState& state, BattleCommand command) {
   // Trait power contributes to the same published hit-rate formula as form power.
   BattleForm boosted = *player_form;
   boosted.power = static_cast<std::uint16_t>(boosted.power + state.trait_power);
+  // Speed moves the chance to connect. The pet brings its trained value; the CPU has no
+  // training of its own, so it receives the same share of the surplus that attack and
+  // defence already hand over, and growing up raises this bar too.
+  const int player_speed = state.battle_stat[5] ? state.battle_stat[5] : speed_for(boosted);
+  const int seed_speed = speed_for(boosted);
+  const int trained_speed = player_speed > seed_speed ? player_speed - seed_speed : 0;
+  int enemy_speed = speed_for(*enemy_form);
+  if (player_form->stage >= 6) enemy_speed += trained_speed / 3;
+  else if (player_form->stage >= 4) enemy_speed += trained_speed / 4;
   const bool player_missed = command != BattleCommand::Defend &&
-      (next_random(state) % 100u >= battle_hit_rate(boosted, *enemy_form));
+      (next_random(state) % 100u >=
+       battle_hit_rate(boosted, *enemy_form, player_speed, enemy_speed));
   const bool enemy_missed = enemy_command != BattleCommand::Defend &&
-      (next_random(state) % 100u >= battle_hit_rate(*enemy_form, boosted));
+      (next_random(state) % 100u >=
+       battle_hit_rate(*enemy_form, boosted, enemy_speed, player_speed));
 
   // The two potions raise a STAT instead, which
   // is what their own description says ("permanent melee attack/defence +"): they are

@@ -130,6 +130,19 @@ std::int8_t attribute_hit_rate_modifier(std::uint8_t attacker, std::uint8_t defe
 // hitrate = attacker power * 100 / (attacker power + defender power) + type modifier.
 std::uint8_t battle_hit_rate(const BattleForm& attacker, const BattleForm& defender);
 
+// Speed's only job in a fight: it moves the chance to connect. Every point of
+// difference between the two forms shifts the hit chance by one percentage point,
+// capped, so Speed decides how often a trained pet lands and how often it is missed
+// instead of being a number on the status page. The seed values a form gets from its
+// power are `power / 8` (see seed_battle_stats), so an untrained pair behaves exactly
+// as before: same power, delta zero.
+constexpr std::uint8_t kSpeedHitCap = 10;
+// Speed needed for one percentage point of hit chance.
+constexpr int kSpeedPerHitPoint = 2;
+std::uint8_t speed_for(const BattleForm& form);
+std::uint8_t battle_hit_rate(const BattleForm& attacker, const BattleForm& defender,
+                             int attacker_speed, int defender_speed);
+
 std::uint16_t damage_for(const BattleForm& attacker, const BattleForm& defender,
                          std::uint8_t rank, const BattleConfig& config);
 

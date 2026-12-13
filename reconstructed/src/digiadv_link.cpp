@@ -125,12 +125,20 @@ void resolve_exchange(LinkSession& session) {
   const bool guest_skipped = static_cast<std::uint8_t>(guest_action) == kLinkActionSkipped;
   const std::uint8_t host_rank = session.host_combo > 4 ? 4 : session.host_combo;
   const std::uint8_t guest_rank = session.guest_combo > 4 ? 4 : session.guest_combo;
+  // A link battle must resolve identically on both machines, and only one end's trained
+  // stats travel, so Speed enters through the forms' own values: seed speed is a
+  // function of power, which both ends know. Adding the local pet's training here would
+  // make the host and the guest roll different odds for the same exchange.
+  const int host_speed = speed_for(*session.battle.player);
+  const int guest_speed = speed_for(*session.battle.enemy);
   const bool host_missed = host_action != BattleCommand::Defend &&
       link_hit_roll(session.seed, session.exchange_no, 0) >=
-          battle_hit_rate(*session.battle.player, *session.battle.enemy);
+          battle_hit_rate(*session.battle.player, *session.battle.enemy,
+                          host_speed, guest_speed);
   const bool guest_missed = guest_action != BattleCommand::Defend &&
       link_hit_roll(session.seed, session.exchange_no, 1) >=
-          battle_hit_rate(*session.battle.enemy, *session.battle.player);
+          battle_hit_rate(*session.battle.enemy, *session.battle.player,
+                          guest_speed, host_speed);
   battle_exchange(session.battle, host_action, host_rank,
                   guest_action, guest_rank, session.config.battle,
                   host_missed, guest_missed, host_skipped, guest_skipped);

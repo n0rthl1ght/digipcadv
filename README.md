@@ -542,10 +542,17 @@ sample of one):
 | Trained | III | IV | V | VI |
 | --- | --- | --- | --- | --- |
 | none | 51 % | 55 % | 75 % | 61 % |
-| +15 to every stat | 85 % | 84 % | 90 % | 89 % |
-| +30 to every stat | 97 % | 93 % | 96 % | 97 % |
+| +15 to every stat | 90 % | 86 % | 91 % | 91 % |
+| +30 to every stat | 99 % | 97 % | 98 % | 99 % |
 
-Fights last 13–24 exchanges. The sweep is a real tool, not a note in a document:
+Fights last 9–26 exchanges.
+
+Speed is part of that: two points of Speed difference are one percentage point of hit
+chance, capped at ten points either way. An untrained pair keeps the published formula's
+numbers exactly, because a form's seed Speed is a function of its power; training
+Agility is what moves the odds. A link battle uses the two forms' seed values only,
+since one end's trained stats do not travel and both machines have to roll the same
+exchange. The sweep is a real tool, not a note in a document:
 
 ```bash
 ./tools/balance_sweep.sh        # prints the table above

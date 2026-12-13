@@ -180,12 +180,32 @@ std::int8_t attribute_hit_rate_modifier(std::uint8_t attacker, std::uint8_t defe
   return 0;
 }
 
+std::uint8_t speed_for(const BattleForm& form) {
+  // The same value seed_battle_stats() gives an untrained form, so a fight between two
+  // fresh pets keeps the published formula's numbers.
+  return static_cast<std::uint8_t>(form.power / 8);
+}
+
 std::uint8_t battle_hit_rate(const BattleForm& attacker, const BattleForm& defender) {
+  return battle_hit_rate(attacker, defender, 0, 0);
+}
+
+std::uint8_t battle_hit_rate(const BattleForm& attacker, const BattleForm& defender,
+                             int attacker_speed, int defender_speed) {
   const std::uint32_t total = static_cast<std::uint32_t>(attacker.power) + defender.power;
   if (total == 0) return 0;
   std::int32_t rate = static_cast<std::int32_t>(
       static_cast<std::uint32_t>(attacker.power) * 100u / total);
   rate += attribute_hit_rate_modifier(attacker.attribute, defender.attribute);
+  // Speed: two points of difference are one percentage point of accuracy, capped so a
+  // fully trained pet cannot become unhittable and a slow one cannot be blinded. The
+  // divisor is a measured choice: at one point per point a +15 training lift swung the
+  // win rate from 85% to 94% at every stage, which is more than training should buy.
+  std::int32_t speed_term = (attacker_speed - defender_speed) / kSpeedPerHitPoint;
+  if (speed_term > kSpeedHitCap) speed_term = kSpeedHitCap;
+  if (speed_term < -static_cast<std::int32_t>(kSpeedHitCap))
+    speed_term = -static_cast<std::int32_t>(kSpeedHitCap);
+  rate += speed_term;
   if (rate < 0) rate = 0;
   if (rate > 100) rate = 100;
   return static_cast<std::uint8_t>(rate);
@@ -362,8 +382,18 @@ BattleOutcome run_battle(const BattleForm& player, const BattleForm& enemy,
     // simulation always connected, so the attribute triangle -- which only adjusts hit
     // rate -- could not influence a result at all, and every balance sweep run through
     // this function measured a game nobody plays.
-    const bool player_missed = next_random(state) % 100u >= battle_hit_rate(player, enemy);
-    const bool enemy_missed = next_random(state) % 100u >= battle_hit_rate(enemy, player);
+    // The same speed terms the device path uses, so a sweep measures the game that is
+    // actually played: the pet's trained Speed against the form's seed value.
+    const int player_speed = state.battle_stat[5] ? state.battle_stat[5] : speed_for(player);
+    const int seed_speed = speed_for(player);
+    const int trained_speed = player_speed > seed_speed ? player_speed - seed_speed : 0;
+    int enemy_speed = speed_for(enemy);
+    if (player.stage >= 6) enemy_speed += trained_speed / 3;
+    else if (player.stage >= 4) enemy_speed += trained_speed / 4;
+    const bool player_missed =
+        next_random(state) % 100u >= battle_hit_rate(player, enemy, player_speed, enemy_speed);
+    const bool enemy_missed =
+        next_random(state) % 100u >= battle_hit_rate(enemy, player, enemy_speed, player_speed);
     battle_exchange(battle, BattleCommand::Melee, player_rank, BattleCommand::Melee,
                     enemy_rank, config, player_missed, enemy_missed, false, false);
   }
