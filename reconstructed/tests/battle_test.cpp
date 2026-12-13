@@ -60,8 +60,8 @@ extern "C" int run_tests() {
   // Speed moves the chance to connect: one point of difference, one percentage point,
   // capped at kSpeedHitCap so training cannot make a form unhittable.
   check(battle_hit_rate(kAgumon, datamon, 10, 10) == 45, 34);
-  check(battle_hit_rate(kAgumon, datamon, 14, 10) == 47, 35);   // +4 speed -> +2 pp
-  check(battle_hit_rate(kAgumon, datamon, 6, 10) == 43, 36);
+  check(battle_hit_rate(kAgumon, datamon, 14, 10) == 46, 35);   // +4 speed -> +1 pp
+  check(battle_hit_rate(kAgumon, datamon, 6, 10) == 44, 36);
   check(battle_hit_rate(kAgumon, datamon, 90, 10) == 55, 37);   // 45 + cap 10
   check(battle_hit_rate(kAgumon, datamon, 0, 90) == 35, 38);    // 45 - cap 10
   check(speed_for(kAgumon) == kAgumon.power / 8, 39);

@@ -137,8 +137,9 @@ std::uint8_t battle_hit_rate(const BattleForm& attacker, const BattleForm& defen
 // power are `power / 8` (see seed_battle_stats), so an untrained pair behaves exactly
 // as before: same power, delta zero.
 constexpr std::uint8_t kSpeedHitCap = 10;
-// Speed needed for one percentage point of hit chance.
-constexpr int kSpeedPerHitPoint = 2;
+// Speed needed for one percentage point of hit chance (owner decision: four points
+// are one percent).
+constexpr int kSpeedPerHitPoint = 4;
 std::uint8_t speed_for(const BattleForm& form);
 std::uint8_t battle_hit_rate(const BattleForm& attacker, const BattleForm& defender,
                              int attacker_speed, int defender_speed);
