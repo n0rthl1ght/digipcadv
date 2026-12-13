@@ -2866,7 +2866,11 @@ void status_scroll_by(int step) {
   int& scroll = g_status_scroll[state.status_page < 3 ? state.status_page : 0];
   scroll += step;
   if (scroll < 0) scroll = 0;
-  if (scroll > 24) scroll = 24;
+  // The real limit is the row count, which only status() knows; it clamps to
+  // `count - kVisible` before drawing. A hard 24 here silently cut the tail off the
+  // page once a conditional row (Item bonus) pushed the RECORD block down: the block
+  // heading showed and its two values never did.
+  if (scroll > 39) scroll = 39;   // one less than the 40-row buffer
 }
 
 // The same hold-to-scroll serves every list: the status pages, the species
