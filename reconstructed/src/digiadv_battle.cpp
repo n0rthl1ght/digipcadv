@@ -181,9 +181,10 @@ std::int8_t attribute_hit_rate_modifier(std::uint8_t attacker, std::uint8_t defe
 }
 
 std::uint8_t speed_for(const BattleForm& form) {
-  // The same value seed_battle_stats() gives an untrained form, so a fight between two
-  // fresh pets keeps the published formula's numbers.
-  return static_cast<std::uint8_t>(form.power / 8);
+  // Exactly what seed_battle_stats() writes for an untrained form, including its floor:
+  // a value of zero becomes one, so a low-power Baby does not start below its own seed.
+  const std::uint16_t value = static_cast<std::uint16_t>(form.power / 8);
+  return static_cast<std::uint8_t>(value == 0 ? 1 : (value > 255 ? 255 : value));
 }
 
 std::uint8_t battle_hit_rate(const BattleForm& attacker, const BattleForm& defender) {

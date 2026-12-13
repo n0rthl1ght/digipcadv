@@ -65,6 +65,8 @@ extern "C" int run_tests() {
   check(battle_hit_rate(kAgumon, datamon, 90, 10) == 55, 37);   // 45 + cap 10
   check(battle_hit_rate(kAgumon, datamon, 0, 90) == 35, 38);    // 45 - cap 10
   check(speed_for(kAgumon) == kAgumon.power / 8, 39);
+  // The seed floors at one, exactly like seed_battle_stats, so a Baby is not below it.
+  check(speed_for(BattleForm{"Baby", 1, kAttrFree, 5, 5}) == 1, 40);
   check(battle_hit_rate(kAgumon, free) == 50, 33);    // Free is neutral
   check(damage_for(kAgumon, virus, kRankCritical, cfg) ==
         damage_for(kAgumon, datamon, kRankCritical, cfg), 34);

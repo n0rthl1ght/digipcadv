@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "digiadv_battle.h"
 #include "digiadv_items.h"
 #include "digiadv_local.h"
 
@@ -446,6 +447,35 @@ extern "C" int run_tests() {
     check(use_item(pet, 0), 84);
     check(pet.bond == mood_before, 85);
     check(pet.overfeed == overfeed_before + 1, 86);
+  }
+
+  // --- the EV reset item clears the meters, not the stats ---------------------
+  // The item zeroes the six EV pools and their per-run mirrors so the pet can be
+  // trained again towards a branch that asks for a low Effort, but it deliberately
+  // keeps the battle stats already earned. Speed therefore keeps its hit bonus through
+  // a reset, exactly like Melee and Ranged do.
+  {
+    LocalState pet;
+    set_species(pet, "Agumon");
+    pet.stage = 3;
+    pet.battle_stat[5] = static_cast<std::uint8_t>(speed_for(*battle_form_by_name("Agumon")) + 12);
+    const int speed_before = pet.battle_stat[5];
+    for (std::size_t i = 0; i < 6; ++i) {
+      pet.stat_pool[i] = 40;
+      pet.ev[i] = 40;
+    }
+    pet.ev_reset_item_bought = true;
+    pet.items[7] = 1;
+    check(use_item(pet, 7), 120);
+    bool pools_zero = true;
+    for (std::size_t i = 0; i < 6; ++i) {
+      if (pet.stat_pool[i] != 0 || pet.ev[i] != 0) pools_zero = false;
+    }
+    check(pools_zero, 121);
+    check(pet.battle_stat[5] == speed_before, 122);   // the earned Speed survives
+    check(pet.ev_reset_item_used && pet.items[7] == 0, 123);
+    // And the item cannot be used twice.
+    check(!use_item(pet, 7), 124);
   }
 
   return failures ? 1 : 0;

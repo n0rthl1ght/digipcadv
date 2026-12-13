@@ -548,7 +548,10 @@ sample of one):
 Fights last 9–26 exchanges.
 
 Speed is part of that: two points of Speed difference are one percentage point of hit
-chance, capped at ten points either way. An untrained pair keeps the published formula's
+chance, capped at ten points either way. The EV reset item zeroes the six EV meters and
+their mirrors so a pet can be retrained towards a branch that wants a low Effort, but it
+keeps the battle stats already earned — so Speed keeps its hit bonus through a reset,
+exactly like Melee and Ranged. An untrained pair keeps the published formula's
 numbers exactly, because a form's seed Speed is a function of its power; training
 Agility is what moves the odds. A link battle uses the two forms' seed values only,
 since one end's trained stats do not travel and both machines have to roll the same
