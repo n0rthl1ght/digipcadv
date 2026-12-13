@@ -66,7 +66,6 @@ LedEvent g_led_event = LedEvent::None;
 uint32_t g_led_event_start_ms = 0;
 int32_t g_led_last_color = -1;
 // Last energy reading, so running out is announced whichever spend did it.
-std::uint8_t g_last_energy = 0xFF;
 uint32_t g_led_last_write_ms = 0;
 bool g_led_was_indicating = false;
 extern bool g_sound;
@@ -78,6 +77,15 @@ uint32_t g_alert_beeps_next_ms = 0;
 void log_event(const char* fmt, ...);   // defined below; the evolution queue logs
 void set_display_off(bool off);
 void wake_display_for_led_indication();
+
+// Stamina is exhausted while the pet has no energy at all, and for as long as it is
+// sleeping off that exhaustion. The blue light used to fire on the single transition to
+// zero and went out the moment sleep restored the first point a minute later, so anyone
+// who looked at the device a little later saw nothing and reported the alert missing.
+// Tying it to the state instead of the transition keeps it visible for the whole rest.
+bool stamina_exhausted() {
+  return state.energy == 0 || (state.sleeping && !state.manual_sleep);
+}
 
 bool adv_indication_active() {
   const bool condition_alert = state.injured || dirt_total() > 0;
@@ -156,10 +164,10 @@ void acknowledge_event_led() {
       (state.injured || dirt_total() > 0)) {
     g_condition_led_acknowledged = true;
   }
-  // The stamina light is not acknowledged by a key: it stays while the pet has no
-  // energy, which is exactly when the player is pressing keys to get out of the
-  // fight that spent it. It goes out by itself once recovery has started.
-  if (g_led_event == LedEvent::Tired && state.energy == 0) return;
+  // The stamina light is not acknowledged by a key: it stays for as long as the pet is
+  // out of energy or sleeping off the exhaustion, which is exactly when the player is
+  // pressing keys. It goes out by itself when the pet is up again.
+  if (g_led_event == LedEvent::Tired && stamina_exhausted()) return;
   g_led_event = LedEvent::None;
   g_led_last_color = -1;
   g_led_last_write_ms = 0;
@@ -8469,16 +8477,19 @@ extern "C" void app_main() { printf("\n[BOOT] app_main enter\n"); fflush(stdout)
         // displayed value changes instead of relying on an unrelated screen event.
         if (!was_calling && digiadv::needs_calling(state)) { beep(); led_event(LedEvent::Need); }  // alarm
         // Stamina ran out — by decay, by a training session or by a battle: the model
-        // has already laid the pet down, and the blue light says why. Compared against
-        // the last observed value so every arrival at zero is caught, whichever action
-        // spent the last point.
-        if (state.energy > 0 && g_led_event == LedEvent::Tired) g_led_event = LedEvent::None;
-        if (g_last_energy != 0xFF && g_last_energy > 0 && state.energy == 0) {
-          led_event(LedEvent::Tired);
-          log_event("stamina empty: sleeping=%d, led=%d", state.sleeping ? 1 : 0,
-                    M5.Led.isEnabled() ? 1 : 0);
+        // has already laid the pet down, and the blue light says why. It follows the
+        // state rather than the single transition, so it is still there for whoever
+        // looks at the device after the pet has dozed off; sleep restoring the first
+        // point a minute later used to clear it before anyone saw it.
+        if (stamina_exhausted()) {
+          if (g_led_event != LedEvent::Tired) {
+            led_event(LedEvent::Tired);
+            log_event("stamina empty: sleeping=%d, led=%d", state.sleeping ? 1 : 0,
+                      M5.Led.isEnabled() ? 1 : 0);
+          }
+        } else if (g_led_event == LedEvent::Tired) {
+          g_led_event = LedEvent::None;
         }
-        g_last_energy = state.energy;
         // Anyone met in the arena joins the catalogue; its evolution data stays
         // locked until the player raises it (or evolves into it).
         if (state.battle_active && state.battle_enemy_name[0] != '\0' &&
