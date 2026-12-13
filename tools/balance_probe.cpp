@@ -71,7 +71,12 @@ int fight(LocalState& pet, int* exchanges) {
 }  // namespace
 
 extern "C" int run_tests() {
-  for (int trained = 0; trained <= 30; trained += 15) {
+  // 60 is the second EV budget a pet gets after using the EV Reset item, which zeroes
+  // the pools while keeping the stats already earned. It is measured so the cost of that
+  // shortcut is visible, not because it is the intended ceiling.
+  static const int kLadder[] = {0, 15, 30, 60};
+  for (int step = 0; step < 4; ++step) {
+    const int trained = kLadder[step];
     emit("== trained +");
     number(trained);
     emit("\n");

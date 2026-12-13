@@ -141,9 +141,11 @@ std::uint8_t battle_hit_rate(const BattleForm& attacker, const BattleForm& defen
 // power are `power / 8` (see seed_battle_stats), so an untrained pair behaves exactly
 // as before: same power, delta zero.
 constexpr std::uint8_t kSpeedHitCap = 10;
-// Speed needed for one percentage point of hit chance (owner decision: four points
-// are one percent).
-constexpr int kSpeedPerHitPoint = 4;
+// Speed needed for one percentage point of hit chance (owner decision: eight points
+// are one percent). One budget of 100 EV raises Speed by roughly 20-30, which at this
+// rate is 3-4 points of accuracy; a second budget from the EV Reset doubles that to 6-8,
+// still inside the cap, so the item stays a retraining tool rather than a shortcut.
+constexpr int kSpeedPerHitPoint = 8;
 std::uint8_t speed_for(const BattleForm& form);
 std::uint8_t battle_hit_rate(const BattleForm& attacker, const BattleForm& defender,
                              int attacker_speed, int defender_speed);

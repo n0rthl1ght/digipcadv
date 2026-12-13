@@ -542,12 +542,13 @@ sample of one):
 | Trained | III | IV | V | VI |
 | --- | --- | --- | --- | --- |
 | none | 51 % | 55 % | 75 % | 61 % |
-| +15 to every stat | 90 % | 85 % | 90 % | 90 % |
-| +30 to every stat | 98 % | 95 % | 98 % | 97 % |
+| +15 to every stat | 87 % | 84 % | 90 % | 89 % |
+| +30 to every stat | 98 % | 94 % | 98 % | 97 % |
+| +60 (a second budget, i.e. an EV Reset) | 100 % | 99 % | 100 % | 100 % |
 
 Fights last 9–26 exchanges.
 
-Speed is part of that: four points of Speed difference are one percentage point of hit
+Speed is part of that: eight points of Speed difference are one percentage point of hit
 chance, capped at ten points either way. The EV reset item zeroes the six EV meters and
 their mirrors so a pet can be retrained towards a branch that wants a low Effort, but it
 keeps the battle stats already earned — so Speed keeps its hit bonus through a reset,
