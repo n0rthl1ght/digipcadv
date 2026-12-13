@@ -162,18 +162,17 @@ constexpr int kSpeedPerHitPoint = 8;
 // How much of the pet's trained surplus the CPU opponent copies, as a fraction.
 // Without the EV Reset item the CPU only catches up late: nothing at Child, a quarter
 // from Adult, a third at Ultimate. Using the item hands out a second training budget,
-// so the opponent copies more from that point on -- a quarter even at Child, a third
-// from Adult and half at Ultimate -- which is what keeps a retrained pet from being
-// unbeatable without taking the retraining away.
+// so the opponent copies three quarters of it. The staged table the owner first
+// suggested (a quarter, a third, a half) was measured too and barely moved the win
+// rate -- 100/99/99/99 -- and the knee sits between two thirds and three quarters:
+// two thirds still gives 91 % at the top stage, three quarters gives 86 %.
 struct TrainedShare {
   int num;
   int den;
 };
 constexpr TrainedShare trained_stat_share(bool ev_reset_used, unsigned stage) {
   if (ev_reset_used) {
-    if (stage >= 6) return {1, 2};
-    if (stage >= 4) return {1, 3};
-    return {1, 4};
+    return {3, 4};
   }
   if (stage >= 6) return {1, 3};
   if (stage >= 4) return {1, 4};

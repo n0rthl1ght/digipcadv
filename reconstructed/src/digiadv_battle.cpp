@@ -134,7 +134,10 @@ std::uint16_t battle_opponent_max_hp(const BattleForm& form) {
 
 std::uint16_t battle_opponent_max_hp(const BattleForm& form, const BattleForm& player,
                                      std::uint8_t player_life, bool player_ev_reset) {
-  const std::uint8_t seed_life = static_cast<std::uint8_t>(player.power / 4 + 1);
+  // The surplus is measured against the PET's own life seed (power/2+1), not the
+  // opponent's (power/4+1). Using the opponent's seed made an untrained pet look
+  // trained and quietly lowered base difficulty.
+  const std::uint8_t seed_life = static_cast<std::uint8_t>(player.power / 2 + 1);
   const int surplus = player_life > seed_life ? player_life - seed_life : 0;
   const TrainedShare share = trained_stat_share(player_ev_reset, player.stage);
   const int copied = surplus * share.num / share.den;

@@ -542,9 +542,9 @@ sample of one):
 | Trained | III | IV | V | VI |
 | --- | --- | --- | --- | --- |
 | none | 51 % | 55 % | 75 % | 61 % |
-| +15 to every stat | 87 % | 84 % | 90 % | 89 % |
-| +30 to every stat | 98 % | 94 % | 98 % | 97 % |
-| +60 (a second budget, i.e. an EV Reset) | 100 % | 99 % | 99 % | 99 % |
+| +15 to every stat | 87 % | 84 % | 90 % | 88 % |
+| +30 to every stat | 98 % | 92 % | 96 % | 96 % |
+| +60 (a second budget, i.e. an EV Reset) | 83 % | 83 % | 90 % | 91 % |
 
 Fights last 9–26 exchanges.
 

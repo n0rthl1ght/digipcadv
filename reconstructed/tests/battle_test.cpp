@@ -73,9 +73,9 @@ extern "C" int run_tests() {
     const auto reset3 = trained_stat_share(true, 3);
     const auto reset4 = trained_stat_share(true, 4);
     const auto reset6 = trained_stat_share(true, 6);
-    check(reset3.num == 1 && reset3.den == 4, 43);
-    check(reset4.num == 1 && reset4.den == 3, 44);
-    check(reset6.num == 1 && reset6.den == 2, 45);
+    check(reset3.num == 3 && reset3.den == 4, 43);
+    check(reset4.num == 3 && reset4.den == 4, 44);
+    check(reset6.num == 3 && reset6.den == 4, 45);
     // The reset table must never be weaker than the plain one at the same stage.
     check(reset3.num * plain3.den >= plain3.num * reset3.den, 46);
     check(reset4.num * plain4.den >= plain4.num * reset4.den, 48);
@@ -87,7 +87,7 @@ extern "C" int run_tests() {
     const auto* form = battle_form_by_name("Agumon");
     const auto* foe = battle_form_by_name("Gabumon");
     if (form && foe) {
-      const std::uint8_t seed = static_cast<std::uint8_t>(form->power / 4 + 1);
+      const std::uint8_t seed = static_cast<std::uint8_t>(form->power / 2 + 1);
       const std::uint16_t plain = battle_opponent_max_hp(*foe, *form, seed, false);
       const std::uint16_t trained = battle_opponent_max_hp(*foe, *form, seed + 60, true);
       check(trained > plain, 50);
