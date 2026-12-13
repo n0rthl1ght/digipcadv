@@ -132,6 +132,23 @@ std::uint16_t battle_opponent_max_hp(const BattleForm& form) {
   return battle_max_hp(form, static_cast<std::uint8_t>(form.power / 4 + 1));
 }
 
+std::uint16_t battle_opponent_max_hp(const BattleForm& form, const BattleForm& player,
+                                     std::uint8_t player_life, bool player_ev_reset) {
+  const std::uint8_t seed_life = static_cast<std::uint8_t>(player.power / 4 + 1);
+  const int surplus = player_life > seed_life ? player_life - seed_life : 0;
+  const TrainedShare share = trained_stat_share(player_ev_reset, player.stage);
+  const int copied = surplus * share.num / share.den;
+  const unsigned enemy_life = static_cast<unsigned>(form.power / 4 + 1) +
+                              static_cast<unsigned>(copied);
+  return battle_max_hp(form, static_cast<std::uint8_t>(enemy_life > 255 ? 255 : enemy_life));
+}
+
+void battle_apply_enemy_life(Battle& battle) {
+  if (battle.player == nullptr || battle.enemy == nullptr) return;
+  battle.enemy_hp = battle_opponent_max_hp(*battle.enemy, *battle.player, battle.player_stat[0],
+                                           battle.player_ev_reset);
+}
+
 void battle_begin(Battle& battle, const BattleForm& player, const BattleForm& enemy) {
   battle.player = &player;
   battle.enemy = &enemy;
@@ -271,15 +288,9 @@ bool battle_exchange(Battle& battle, BattleCommand player_command, std::uint8_t 
   // Child gives the opponent nothing of what it trained: growing up should feel like a
   // real advantage there. From Adult the opponent takes a third, from Ultimate half — a
   // bar that rises with the stage instead of handing out free wins.
-  int share_num = 0;
-  int share_den = 1;
-  if (battle.player->stage >= 6) {
-    share_num = 1;
-    share_den = 3;
-  } else if (battle.player->stage >= 4) {
-    share_num = 1;
-    share_den = 4;
-  }
+  const TrainedShare share = trained_stat_share(battle.player_ev_reset, battle.player->stage);
+  const int share_num = share.num;
+  const int share_den = share.den;
   const int atk_surplus = player_melee_atk > static_cast<int>(battle.player->power) / 4
                               ? player_melee_atk - static_cast<int>(battle.player->power) / 4
                               : 0;
@@ -389,6 +400,9 @@ BattleOutcome run_battle(const BattleForm& player, const BattleForm& enemy,
 
   Battle battle;
   battle_begin(battle, player, enemy);
+  battle.player_ev_reset = state.ev_reset_item_used;
+  for (std::size_t i = 0; i < 6; ++i) battle.player_stat[i] = state.battle_stat[i];
+  battle_apply_enemy_life(battle);
   while (!battle.finished) {
     // The CPU draws its charge from the same RNG as everything else, so battles
     // stay reproducible in tests.
@@ -402,9 +416,9 @@ BattleOutcome run_battle(const BattleForm& player, const BattleForm& enemy,
     const int player_speed = state.battle_stat[5] ? state.battle_stat[5] : speed_for(player);
     const int seed_speed = speed_for(player);
     const int trained_speed = player_speed > seed_speed ? player_speed - seed_speed : 0;
+    const TrainedShare share = trained_stat_share(state.ev_reset_item_used, player.stage);
     int enemy_speed = speed_for(enemy);
-    if (player.stage >= 6) enemy_speed += trained_speed / 3;
-    else if (player.stage >= 4) enemy_speed += trained_speed / 4;
+    enemy_speed += trained_speed * share.num / share.den;
     const bool player_missed =
         next_random(state) % 100u >= battle_hit_rate(player, enemy, player_speed, enemy_speed);
     const bool enemy_missed =

@@ -49,6 +49,9 @@ struct Battle {
   // them). Zeroed means a CPU opponent: its attack, defence and Speed are derived from
   // its form's power, with the stage-based share of the player's training on top.
   std::uint8_t enemy_stat[6] = {};
+  // Set when the pet has used the EV Reset item: the CPU then copies a larger share of
+  // what the pet trained (see trained_stat_share).
+  bool player_ev_reset = false;
   const BattleForm* player = nullptr;
   const BattleForm* enemy = nullptr;
   std::uint16_t player_hp = 0;
@@ -86,6 +89,15 @@ std::uint16_t battle_max_hp(const BattleForm& form, std::uint8_t life);
 // opponent differ only in the life seed, and every screen that shows the opponent's
 // health has to ask this rather than the base `hp`, or the bar reads over 100%.
 std::uint16_t battle_opponent_max_hp(const BattleForm& form);
+// Same value once the pet's own training is known. Attack, defence and Speed already
+// hand the CPU a share of what the pet trained; health was the one term left out, so a
+// retrained pet doubled its HP while the opponent stayed at its seed. Call this after
+// `player_stat` is filled.
+std::uint16_t battle_opponent_max_hp(const BattleForm& form, const BattleForm& player,
+                                     std::uint8_t player_life, bool player_ev_reset);
+// Applies the above to a battle that is starting. Call once, after `player_stat` is set
+// and before the first exchange -- a fight in progress keeps its stored HP.
+void battle_apply_enemy_life(Battle& battle);
 
 // The care/status screen stores HP as 0..100; combat uses species-specific points.
 std::uint16_t battle_hp_from_percent(std::uint32_t hp_percent, std::uint16_t max_hp);
@@ -146,6 +158,27 @@ constexpr std::uint8_t kSpeedHitCap = 10;
 // rate is 3-4 points of accuracy; a second budget from the EV Reset doubles that to 6-8,
 // still inside the cap, so the item stays a retraining tool rather than a shortcut.
 constexpr int kSpeedPerHitPoint = 8;
+
+// How much of the pet's trained surplus the CPU opponent copies, as a fraction.
+// Without the EV Reset item the CPU only catches up late: nothing at Child, a quarter
+// from Adult, a third at Ultimate. Using the item hands out a second training budget,
+// so the opponent copies more from that point on -- a quarter even at Child, a third
+// from Adult and half at Ultimate -- which is what keeps a retrained pet from being
+// unbeatable without taking the retraining away.
+struct TrainedShare {
+  int num;
+  int den;
+};
+constexpr TrainedShare trained_stat_share(bool ev_reset_used, unsigned stage) {
+  if (ev_reset_used) {
+    if (stage >= 6) return {1, 2};
+    if (stage >= 4) return {1, 3};
+    return {1, 4};
+  }
+  if (stage >= 6) return {1, 3};
+  if (stage >= 4) return {1, 4};
+  return {0, 1};
+}
 std::uint8_t speed_for(const BattleForm& form);
 std::uint8_t battle_hit_rate(const BattleForm& attacker, const BattleForm& defender,
                              int attacker_speed, int defender_speed);

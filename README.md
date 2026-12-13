@@ -544,7 +544,7 @@ sample of one):
 | none | 51 % | 55 % | 75 % | 61 % |
 | +15 to every stat | 87 % | 84 % | 90 % | 89 % |
 | +30 to every stat | 98 % | 94 % | 98 % | 97 % |
-| +60 (a second budget, i.e. an EV Reset) | 100 % | 99 % | 100 % | 100 % |
+| +60 (a second budget, i.e. an EV Reset) | 100 % | 99 % | 99 % | 99 % |
 
 Fights last 9–26 exchanges.
 

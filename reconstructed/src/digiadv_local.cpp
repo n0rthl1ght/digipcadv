@@ -2924,6 +2924,11 @@ void battle_action(LocalState& state, BattleCommand command) {
     state.battle_started_below_half_hp = state.hp < 50;
     Battle battle;
     battle_begin(battle, *player, *enemy);
+    // The opponent fields its health once, here: a fight in progress keeps the value it
+    // started with, so the share must not be re-applied on every exchange.
+    battle.player_ev_reset = state.ev_reset_item_used;
+    battle.enemy_hp = battle_opponent_max_hp(*enemy, *player, state.battle_stat[0],
+                                             state.ev_reset_item_used);
     const auto player_max_hp = battle_max_hp(*player, state.battle_stat[0]);
     battle.player_hp = battle_hp_from_percent(state.hp, player_max_hp);
     state.energy -= config.energy_cost;
@@ -2981,9 +2986,9 @@ void battle_action(LocalState& state, BattleCommand command) {
   const int player_speed = state.battle_stat[5] ? state.battle_stat[5] : speed_for(boosted);
   const int seed_speed = speed_for(boosted);
   const int trained_speed = player_speed > seed_speed ? player_speed - seed_speed : 0;
+  const TrainedShare share = trained_stat_share(state.ev_reset_item_used, player_form->stage);
   int enemy_speed = speed_for(*enemy_form);
-  if (player_form->stage >= 6) enemy_speed += trained_speed / 3;
-  else if (player_form->stage >= 4) enemy_speed += trained_speed / 4;
+  enemy_speed += trained_speed * share.num / share.den;
   const bool player_missed = command != BattleCommand::Defend &&
       (next_random(state) % 100u >=
        battle_hit_rate(boosted, *enemy_form, player_speed, enemy_speed));
@@ -2998,6 +3003,7 @@ void battle_action(LocalState& state, BattleCommand command) {
   // read, so it did nothing at all.
   Battle battle;
   battle_begin(battle, boosted, *enemy_form);
+  battle.player_ev_reset = state.ev_reset_item_used;
   // The pet's trained stats ride along: this is what makes training mean something in
   // a fight, and what gives the defence command a real value.
   for (std::size_t i = 0; i < 6; ++i) battle.player_stat[i] = state.battle_stat[i];

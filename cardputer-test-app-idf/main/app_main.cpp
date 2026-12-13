@@ -4380,7 +4380,9 @@ void battle_game() {
           digiadv::battle_max_hp(*player_form, state.battle_stat[0])) : 0;
   const unsigned enemy_hp_pct = enemy_form
       ? digiadv::battle_hp_to_percent(static_cast<std::uint16_t>(shown_enemy_hp),
-                                      digiadv::battle_opponent_max_hp(*enemy_form)) : 0;
+                                      digiadv::battle_opponent_max_hp(*enemy_form, *player_form,
+                                                                     state.battle_stat[0],
+                                                                     state.ev_reset_item_used)) : 0;
   const auto hp_colour = [](unsigned pct) {
     return pct > 50 ? GREEN : (pct > 20 ? YELLOW : RED);
   };
@@ -4541,7 +4543,10 @@ void battle_game() {
   char foe_hp_damage[32];
   snprintf(foe_hp_damage, sizeof(foe_hp_damage), "FOE HP %u/%u DMG %u",
            shown_enemy_hp,
-           enemy_form ? digiadv::battle_opponent_max_hp(*enemy_form) : 0,
+           enemy_form && player_form
+               ? digiadv::battle_opponent_max_hp(*enemy_form, *player_form, state.battle_stat[0],
+                                                 state.ev_reset_item_used)
+               : 0,
            shown_enemy_damage);
   text_right(231, 106, foe_hp_damage, PALE);
   if (g_battle_visual.animating) {

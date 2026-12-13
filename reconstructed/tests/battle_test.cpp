@@ -60,6 +60,41 @@ extern "C" int run_tests() {
   // Speed moves the chance to connect: one point of difference, one percentage point,
   // capped at kSpeedHitCap so training cannot make a form unhittable.
   check(battle_hit_rate(kAgumon, datamon, 10, 10) == 45, 34);
+  // Opponent catch-up table: without the EV Reset item the CPU copies nothing at Child,
+  // a quarter from Adult and a third at Ultimate; using the item raises every rung to a
+  // quarter, a third and a half.
+  {
+    const auto plain3 = trained_stat_share(false, 3);
+    const auto plain4 = trained_stat_share(false, 4);
+    const auto plain6 = trained_stat_share(false, 6);
+    check(plain3.num == 0, 40);
+    check(plain4.num == 1 && plain4.den == 4, 41);
+    check(plain6.num == 1 && plain6.den == 3, 42);
+    const auto reset3 = trained_stat_share(true, 3);
+    const auto reset4 = trained_stat_share(true, 4);
+    const auto reset6 = trained_stat_share(true, 6);
+    check(reset3.num == 1 && reset3.den == 4, 43);
+    check(reset4.num == 1 && reset4.den == 3, 44);
+    check(reset6.num == 1 && reset6.den == 2, 45);
+    // The reset table must never be weaker than the plain one at the same stage.
+    check(reset3.num * plain3.den >= plain3.num * reset3.den, 46);
+    check(reset4.num * plain4.den >= plain4.num * reset4.den, 48);
+    check(reset6.num * plain6.den >= plain6.num * reset6.den, 49);
+  }
+  // Health is shared too: trained LIFE raises the opponent's bar, which is the term the
+  // catch-up used to leave out entirely.
+  {
+    const auto* form = battle_form_by_name("Agumon");
+    const auto* foe = battle_form_by_name("Gabumon");
+    if (form && foe) {
+      const std::uint8_t seed = static_cast<std::uint8_t>(form->power / 4 + 1);
+      const std::uint16_t plain = battle_opponent_max_hp(*foe, *form, seed, false);
+      const std::uint16_t trained = battle_opponent_max_hp(*foe, *form, seed + 60, true);
+      check(trained > plain, 50);
+      check(battle_opponent_max_hp(*foe, *form, seed, false) == battle_opponent_max_hp(*foe),
+            51);
+    }
+  }
   check(battle_hit_rate(kAgumon, datamon, 26, 10) == 47, 35);   // +16 speed -> +2 pp
   check(battle_hit_rate(kAgumon, datamon, 2, 10) == 44, 36);    // -8 speed -> -1 pp
   check(battle_hit_rate(kAgumon, datamon, 90, 10) == 55, 37);   // 45 + cap 10

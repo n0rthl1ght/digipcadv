@@ -88,6 +88,9 @@ extern "C" int run_tests() {
       set_species(pet, name);
       pet.stage = stage;
       pet.skill_charges = skill_charges_max(pet.stage);
+      // The +60 rung is the EV Reset case: the item zeroes the pools so a second budget
+      // can be trained, and it also flips the CPU's catch-up share to the higher table.
+      pet.ev_reset_item_used = trained >= 60;
       for (int i = 0; i < 6 && trained > 0; ++i) {
         const int value = pet.battle_stat[i] + trained;
         pet.battle_stat[i] = static_cast<std::uint8_t>(value > 255 ? 255 : value);
