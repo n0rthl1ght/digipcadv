@@ -2758,7 +2758,20 @@ void text_marquee(int x, int y, const char* s, std::uint16_t colour, int width,
   const int text_w = static_cast<int>(strlen(s)) * 6;      // built-in font is 6 px wide
   ui.fillRect(x, y - 1, width, 10, bg);
   if (!active || text_w <= width) {
-    text(x, y, s, colour);
+    // Clip at the field edge rather than drawing the whole string: TFT_eSPI wraps text
+    // at the screen border, so an unselected long row (the Jogress line with an egg
+    // name, for one) spilled its tail onto the next row and painted over it.
+    const int right_edge = x + width;
+    const int fits = width / 6;
+    const int len = static_cast<int>(strlen(s));
+    const int keep = len > fits ? (fits > 2 ? fits - 2 : fits) : len;
+    for (int i = 0; i < keep; ++i) {
+      const char glyph[2] = {s[i], '\0'};
+      text(x + i * 6, y, glyph, colour);
+    }
+    // A cut row says so: without the dots a truncated egg name looks like the whole
+    // answer, and the rest only appears once the row is selected.
+    if (len > fits && fits > 2) text(x + (fits - 2) * 6, y, "..", colour);
     return;
   }
   // Do not rely on TFT_eSPI's text clipping: on Cardputer it clips primitives
