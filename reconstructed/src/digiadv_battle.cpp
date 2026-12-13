@@ -244,6 +244,10 @@ bool battle_exchange(Battle& battle, BattleCommand player_command, std::uint8_t 
   //
   // The opponent has no stat array, so its values come from its form's power using the
   // same ratios a fresh pet is seeded with.
+  // A link battle hands over the opponent's real values; a CPU fight leaves them zero
+  // and falls back to the form's power below.
+  const bool enemy_has_stats = battle.enemy_stat[1] || battle.enemy_stat[2] ||
+                               battle.enemy_stat[3] || battle.enemy_stat[4];
   const int player_melee_atk = battle.player_stat[1] ? battle.player_stat[1] : battle.player->power / 4;
   const int player_melee_def = battle.player_stat[2] ? battle.player_stat[2] : battle.player->power / 5;
   const int player_ranged_atk = battle.player_stat[3] ? battle.player_stat[3] : battle.player->power / 5;
@@ -293,10 +297,20 @@ bool battle_exchange(Battle& battle, BattleCommand player_command, std::uint8_t 
                                      : 0;
   const int trained_ranged_atk = ranged_atk_surplus * share_num / share_den;
   const int trained_ranged_def = ranged_def_surplus * share_num / share_den;
-  const int enemy_melee_atk = battle.enemy->power / 4 + stage_term + trained_atk;
-  const int enemy_melee_def = battle.enemy->power / 5 + stage_term + trained_def;
-  const int enemy_ranged_atk = battle.enemy->power / 5 + stage_term + trained_ranged_atk;
-  const int enemy_ranged_def = battle.enemy->power / 6 + stage_term + trained_ranged_def;
+  // With a real stat array the opponent fights on its own training — no stage bonus and
+  // no share of the player's, because it earned those numbers itself.
+  const int enemy_melee_atk = enemy_has_stats
+      ? (battle.enemy_stat[1] ? battle.enemy_stat[1] : battle.enemy->power / 4)
+      : battle.enemy->power / 4 + stage_term + trained_atk;
+  const int enemy_melee_def = enemy_has_stats
+      ? (battle.enemy_stat[2] ? battle.enemy_stat[2] : battle.enemy->power / 5)
+      : battle.enemy->power / 5 + stage_term + trained_def;
+  const int enemy_ranged_atk = enemy_has_stats
+      ? (battle.enemy_stat[3] ? battle.enemy_stat[3] : battle.enemy->power / 5)
+      : battle.enemy->power / 5 + stage_term + trained_ranged_atk;
+  const int enemy_ranged_def = enemy_has_stats
+      ? (battle.enemy_stat[4] ? battle.enemy_stat[4] : battle.enemy->power / 6)
+      : battle.enemy->power / 6 + stage_term + trained_ranged_def;
 
   const bool player_guards = player_command == BattleCommand::Defend;
   const bool enemy_guards = enemy_command == BattleCommand::Defend;

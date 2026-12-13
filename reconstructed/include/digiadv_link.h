@@ -108,16 +108,26 @@ struct LinkSnapshot {
   std::uint16_t form_index = 0;  // index into kBattleForms, identical on both
   std::uint16_t hp = 0;          // current health
   std::uint16_t max_hp = 0;
-  std::uint16_t power = 0;
+  std::uint16_t power = 0;       // form power plus the pet's trait, as it fights
   std::uint8_t stage = 0;
   std::uint8_t attribute = 0;
   std::uint8_t life = 0;
+  // The peer's trained values, in the status-screen order (LIFE, MEL ATK, MEL DEF,
+  // RNG ATK, RNG DEF, SPEED), already carrying the permanent potion bonuses. They
+  // travel so both machines can resolve the same exchange: without them each side
+  // guessed the other from its form's power, and a trained pet fought a shadow of
+  // itself in a link battle.
+  std::uint8_t stats[6] = {};
 };
 
 // Version 8 uses attributes for hit-rate modifiers instead of damage changes. Bump this whenever
 // deterministic battle rules change, so mixed builds fail at handshake.
-constexpr std::uint8_t kLinkProtocolVersion = 8;
-constexpr std::size_t kLinkSnapshotBytes = 5;
+// 9 sends the trained stats, so both ends resolve damage and hit chance from the same
+// numbers. An older build fails the handshake instead of silently fighting a different
+// battle.
+constexpr std::uint8_t kLinkProtocolVersion = 9;
+// form index (2) + current HP (2) + effective power (2) + six trained stats.
+constexpr std::size_t kLinkSnapshotBytes = 12;
 
 struct LinkResult {
   bool won = false;
@@ -243,8 +253,13 @@ bool link_build_is_canonical();
 
 // Builds a snapshot from a battle form and the pet's current health, refusing
 // forms that never fight (Baby I/II, eggs).
+// `stats` may be null: the snapshot then carries the values a fresh pet of this form is
+// seeded with, which is what a caller without a LocalState has. `trait_power` rides on
+// top of the form's power, because the trait is part of what the pet fights with.
 bool link_snapshot_for(const BattleForm& form, std::uint16_t hp,
-                       LinkSnapshot* snapshot, std::uint8_t life = 0);
+                       LinkSnapshot* snapshot, std::uint8_t life = 0,
+                       const std::uint8_t* stats = nullptr,
+                       std::uint16_t trait_power = 0);
 
 // Advances the protocol. Safe to call every frame; `now_ms` is monotonic.
 void link_tick(LinkSession& session, LinkTransport& transport,

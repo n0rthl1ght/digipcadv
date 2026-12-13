@@ -188,13 +188,19 @@ extern "C" int run_tests() {
 
     std::uint8_t bytes[kLinkSnapshotBytes];
     link_snapshot_encode(snap, bytes);
-    check(kLinkSnapshotBytes == 5, 55);   // species index, current HP and Life
+    check(kLinkSnapshotBytes == 12, 55);  // index, HP, effective power, six stats
     LinkSnapshot again;
     again.hp = 7;                          // overwritten by the transmitted HP
     check(link_snapshot_decode(bytes, sizeof(bytes), &again), 17);
     check(again.form_index == snap.form_index, 18);
-    // The wire carries current HP, but no maximum HP or power; those remain local.
-    check(again.hp == snap.hp && again.power == 0 && again.max_hp == 0, 19);
+    // The wire carries the form's effective power and the trained stats so both ends
+    // fight the same battle; the maximum HP stays local, derived from the form.
+    check(again.hp == snap.hp && again.power == snap.power && again.max_hp == 0, 19);
+    bool stats_match = true;
+    for (std::size_t i = 0; i < 6; ++i) {
+      if (again.stats[i] != snap.stats[i]) stats_match = false;
+    }
+    check(stats_match, 20);
     check(!link_snapshot_decode(bytes, 1, &again), 21);
 
     // The frame carries an index, not a name: every index must lead back to its
@@ -275,6 +281,64 @@ extern "C" int run_tests() {
     // above while proving nothing, so require real combat.
     check(host.result.exchanges > 0, 53);
     check(host.result.exchanges == host.battle.exchanges, 54);
+  }
+
+  // --- the trained stats travel, so both ends fight the same pet -----------
+  // Owner decision 2026-12-13: a link battle must not fight a shadow of the other
+  // pet. The snapshot carries the six trained values, and each side starts the canonical
+  // battle from the pair it received. An asymmetric pair — one pet trained in Agility,
+  // the other not — is the case that used to be impossible to represent.
+  {
+    const BattleForm* a = known("Agumon");
+    const BattleForm* b = known("Gabumon");
+    std::uint8_t strong[6] = {20, 20, 20, 20, 20, 30};
+    std::uint8_t weak[6] = {20, 20, 20, 20, 20, 10};
+    LinkSnapshot snap_a, snap_b;
+    check(link_snapshot_for(*a, a->hp, &snap_a, strong[0], strong), 100);
+    check(link_snapshot_for(*b, b->hp, &snap_b, weak[0], weak), 101);
+    check(snap_a.stats[5] == 30 && snap_b.stats[5] == 10, 102);
+
+    // The trained pet connects more often than a form-only reading would give it.
+    const std::uint8_t trained_rate =
+        battle_hit_rate(*a, *b, strong[5], weak[5]);
+    const std::uint8_t seeded_rate = battle_hit_rate(*a, *b, speed_for(*a), speed_for(*b));
+    check(trained_rate > seeded_rate, 103);
+
+    wire_together();
+    LinkSession host, guest;
+    link_start(host, LinkRole::Host, snap_a, 0x5EED1234u);
+    link_start(guest, LinkRole::Guest, snap_b, 0);
+    std::uint32_t now = 1;
+    for (int step = 0; step < 20000; ++step, now += 20) {
+      link_tick(host, host_tx, now);
+      link_tick(guest, guest_tx, now);
+      if (host.state == LinkState::Battle && !host.my_action_ready)
+        link_set_action(host, BattleCommand::Melee);
+      if (guest.state == LinkState::Battle && !guest.my_action_ready)
+        link_set_action(guest, BattleCommand::Melee);
+      if ((host.state == LinkState::Done && guest.state == LinkState::Done) ||
+          host.state == LinkState::Failed || guest.state == LinkState::Failed) break;
+    }
+    check(host.state == LinkState::Done && guest.state == LinkState::Done, 104);
+    // Both machines loaded the exchanged numbers, not their own guesses.
+    bool host_loaded = true;
+    for (std::size_t i = 0; i < 6; ++i) {
+      if (host.battle.player_stat[i] != strong[i] ||
+          host.battle.enemy_stat[i] != weak[i]) host_loaded = false;
+    }
+    check(host_loaded, 105);
+    // The host pet is always the canonical "player" side, on both machines, so the
+    // guest holds the same orientation rather than a mirrored one.
+    bool guest_loaded = true;
+    for (std::size_t i = 0; i < 6; ++i) {
+      if (guest.battle.player_stat[i] != strong[i] ||
+          guest.battle.enemy_stat[i] != weak[i]) guest_loaded = false;
+    }
+    check(guest_loaded, 106);
+    // Mirror images of one battle: same length, one winner, mirrored health.
+    check(host.result.exchanges == guest.result.exchanges, 107);
+    check(host.result.won != guest.result.won, 108);
+    check(host.result.my_hp_left == guest.result.peer_hp_left, 109);
   }
 
   // --- a diverged simulation is caught, not silently accepted -------------

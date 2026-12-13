@@ -1370,7 +1370,7 @@ def battle_form_rows(db: dict) -> tuple[list[tuple], list[str]]:
     return fields, text
 
 
-LINK_PROTOCOL_VERSION = 8  # fingerprints the active battle-rule set as well
+LINK_PROTOCOL_VERSION = 9  # fingerprints the active battle-rule set as well
 
 
 def link_build_fingerprint(fields: list[tuple]) -> int:

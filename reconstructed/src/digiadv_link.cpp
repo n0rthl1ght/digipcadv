@@ -54,11 +54,14 @@ bool same_text(const char* a, const char* b) {
 }
 
 bool derive_peer(LinkSession& session, std::uint16_t index, std::uint16_t hp,
-                 std::uint8_t life) {
+                 std::uint8_t life, const std::uint8_t* stats = nullptr,
+                 std::uint16_t power = 0) {
   if (index >= form_count()) return false;
   const BattleForm& form = kBattleForms[index];
   if (hp == 0 || hp > battle_max_hp(form, life) ||
-      !link_snapshot_for(form, hp, &session.peer, life)) return false;
+      !link_snapshot_for(form, hp, &session.peer, life, stats,
+                         static_cast<std::uint16_t>(power > form.power ? power - form.power : 0u)))
+    return false;
   session.peer_form = &form;
   session.peer_known = true;
   return true;
@@ -89,10 +92,20 @@ void fail(LinkSession& session, std::uint8_t reason) {
 // side. Simulating twice, deterministically, is what keeps the wire small.
 void begin_canonical_battle(LinkSession& session) {
   session.battle = Battle{};
-  if (session.role == LinkRole::Host) {
+  const bool host = session.role == LinkRole::Host;
+  if (host) {
     battle_begin(session.battle, *session.my_form, *session.peer_form);
   } else {
     battle_begin(session.battle, *session.peer_form, *session.my_form);
+  }
+  // The host is always the "player" side. Each side's trained values come from the
+  // snapshot it received, so damage and hit chance use the same numbers on both
+  // machines instead of a power-derived guess.
+  const LinkSnapshot& player_snap = host ? session.mine : session.peer;
+  const LinkSnapshot& enemy_snap = host ? session.peer : session.mine;
+  for (std::size_t i = 0; i < 6; ++i) {
+    session.battle.player_stat[i] = player_snap.stats[i];
+    session.battle.enemy_stat[i] = enemy_snap.stats[i];
   }
   if (session.role == LinkRole::Host) {
     session.battle.player_hp = session.mine.hp;
@@ -125,12 +138,14 @@ void resolve_exchange(LinkSession& session) {
   const bool guest_skipped = static_cast<std::uint8_t>(guest_action) == kLinkActionSkipped;
   const std::uint8_t host_rank = session.host_combo > 4 ? 4 : session.host_combo;
   const std::uint8_t guest_rank = session.guest_combo > 4 ? 4 : session.guest_combo;
-  // A link battle must resolve identically on both machines, and only one end's trained
-  // stats travel, so Speed enters through the forms' own values: seed speed is a
-  // function of power, which both ends know. Adding the local pet's training here would
-  // make the host and the guest roll different odds for the same exchange.
-  const int host_speed = speed_for(*session.battle.player);
-  const int guest_speed = speed_for(*session.battle.enemy);
+  // Both pets' trained Speed travelled in the handshake, so a link battle now uses the
+  // real numbers on both ends: an Agility-trained pet connects more often and is missed
+  // more often, and both machines still resolve the exchange identically because each
+  // reads the same pair from the snapshots.
+  const int host_speed = session.battle.player_stat[5] ? session.battle.player_stat[5]
+                                                       : speed_for(*session.battle.player);
+  const int guest_speed = session.battle.enemy_stat[5] ? session.battle.enemy_stat[5]
+                                                       : speed_for(*session.battle.enemy);
   const bool host_missed = host_action != BattleCommand::Defend &&
       link_hit_roll(session.seed, session.exchange_no, 0) >=
           battle_hit_rate(*session.battle.player, *session.battle.enemy,
@@ -258,7 +273,10 @@ void handle_frame(LinkSession& session, LinkTransport& transport, LinkFrameKind 
         fail(session, kLinkFailBuildMismatch);
         return;
       }
-      if (!derive_peer(session, get16(payload + 8), get16(payload + 10), payload[12])) {
+      LinkSnapshot announced;
+      if (!link_snapshot_decode(payload + 8, len - 8, &announced) ||
+          !derive_peer(session, announced.form_index, announced.hp, announced.life,
+                       announced.stats, announced.power)) {
         fail(session, kLinkFailBadSnapshot);
         return;
       }
@@ -292,7 +310,8 @@ void handle_frame(LinkSession& session, LinkTransport& transport, LinkFrameKind 
       }
       LinkSnapshot snapshot;
       if (!link_snapshot_decode(payload + 4, len - 4, &snapshot) ||
-          !derive_peer(session, snapshot.form_index, snapshot.hp, snapshot.life)) {
+          !derive_peer(session, snapshot.form_index, snapshot.hp, snapshot.life,
+                       snapshot.stats, snapshot.power)) {
         fail(session, kLinkFailBadSnapshot);
         return;
       }
@@ -527,14 +546,17 @@ std::size_t link_decode(const std::uint8_t* frame, std::size_t len, LinkFrameKin
 void link_snapshot_encode(const LinkSnapshot& snapshot, std::uint8_t* out) {
   put16(out + 0, snapshot.form_index);
   put16(out + 2, snapshot.hp);
-  out[4] = snapshot.life;
+  put16(out + 4, snapshot.power);
+  for (std::size_t i = 0; i < 6; ++i) out[6 + i] = snapshot.stats[i];
 }
 
 bool link_snapshot_decode(const std::uint8_t* in, std::size_t len, LinkSnapshot* snapshot) {
   if (len < kLinkSnapshotBytes || snapshot == nullptr) return false;
   snapshot->form_index = get16(in + 0);
   snapshot->hp = get16(in + 2);
-  snapshot->life = in[4];
+  snapshot->power = get16(in + 4);
+  for (std::size_t i = 0; i < 6; ++i) snapshot->stats[i] = in[6 + i];
+  snapshot->life = snapshot->stats[0];
   return true;
 }
 
@@ -564,7 +586,7 @@ std::uint32_t link_build_fingerprint() {
 bool link_build_is_canonical() { return link_build_fingerprint() == kExpectedBuildFingerprint; }
 
 bool link_snapshot_for(const BattleForm& form, std::uint16_t hp, LinkSnapshot* snapshot,
-                       std::uint8_t life) {
+                       std::uint8_t life, const std::uint8_t* stats, std::uint16_t trait_power) {
   if (snapshot == nullptr) return false;
   if (form.power == 0) return false;          // never fights
   if (form.stage < kFirstBattleStage) return false;  // Baby I/II are out
@@ -586,10 +608,22 @@ bool link_snapshot_for(const BattleForm& form, std::uint16_t hp, LinkSnapshot* s
   const auto max_hp = battle_max_hp(form, life);
   snapshot->hp = hp > max_hp ? max_hp : hp;
   snapshot->max_hp = max_hp;
-  snapshot->power = form.power;
+  snapshot->power = static_cast<std::uint16_t>(form.power + trait_power);
   snapshot->stage = form.stage;
   snapshot->attribute = form.attribute;
   snapshot->life = life;
+  if (stats != nullptr) {
+    for (std::size_t i = 0; i < 6; ++i) snapshot->stats[i] = stats[i];
+  } else {
+    // No LocalState behind this call: send what a fresh pet of the form is seeded with,
+    // so the peer still gets a complete picture instead of zeros.
+    snapshot->stats[0] = life;
+    snapshot->stats[1] = static_cast<std::uint8_t>(form.power / 4);
+    snapshot->stats[2] = static_cast<std::uint8_t>(form.power / 5);
+    snapshot->stats[3] = static_cast<std::uint8_t>(form.power / 5);
+    snapshot->stats[4] = static_cast<std::uint8_t>(form.power / 6);
+    snapshot->stats[5] = speed_for(form);
+  }
   return true;
 }
 

@@ -45,6 +45,10 @@ struct Battle {
   // RNG ATK, RNG DEF, SPEED). Zeroed means "nothing trained": the code then falls back
   // to values derived from the form's power, so a battle always works.
   std::uint8_t player_stat[6] = {};
+  // The opponent's trained values, when the fight has them (a link battle exchanges
+  // them). Zeroed means a CPU opponent: its attack, defence and Speed are derived from
+  // its form's power, with the stage-based share of the player's training on top.
+  std::uint8_t enemy_stat[6] = {};
   const BattleForm* player = nullptr;
   const BattleForm* enemy = nullptr;
   std::uint16_t player_hp = 0;

@@ -6703,7 +6703,19 @@ bool link_begin(bool local, bool host, bool lan = false) {
   digiadv::LinkSnapshot snapshot;
   const auto max_hp = digiadv::battle_max_hp(*mine, state.battle_stat[0]);
   const std::uint16_t current_hp = digiadv::battle_hp_from_percent(state.hp, max_hp);
-  if (!digiadv::link_snapshot_for(*mine, current_hp, &snapshot, state.battle_stat[0])) {
+  // What the pet actually fights with: the trained values plus the permanent potion
+  // bonuses, the same numbers the local battle loads. They travel to the other device so
+  // it can resolve damage and hit chance from the real pet, not from its form.
+  std::uint8_t fight_stats[6];
+  for (std::size_t i = 0; i < 6; ++i) fight_stats[i] = state.battle_stat[i];
+  const auto add_bonus = [&](std::size_t index, std::uint16_t bonus) {
+    const unsigned sum = static_cast<unsigned>(fight_stats[index]) + bonus;
+    fight_stats[index] = static_cast<std::uint8_t>(sum > 255u ? 255u : sum);
+  };
+  add_bonus(1, state.perm_attack);
+  add_bonus(2, state.perm_defense);
+  if (!digiadv::link_snapshot_for(*mine, current_hp, &snapshot, state.battle_stat[0],
+                                 fight_stats, state.trait_power)) {
     snprintf(link_ui.message, sizeof(link_ui.message), "%s cannot fight", mine->name);
     return false;
   }
